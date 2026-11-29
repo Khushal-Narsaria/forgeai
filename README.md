@@ -13,6 +13,18 @@ brief + docs ─▶ 1 intake (≤5 questions) ─▶ 2 groundability guard ─�
                                                     8 generic chat runner (CLI + web) loads any agent.json
 ```
 
+## Screenshots
+
+All taken from the running app with the committed demo builds (no mock data).
+
+| | |
+|---|---|
+| **Factory Overview** ![](docs/screenshots/01-overview.png) | **New Agent Build** (11 real stages) ![](docs/screenshots/02-new-build.png) |
+| **Evaluation Lab** ![](docs/screenshots/05-evaluation-lab.png) | **Optimization Trace** ![](docs/screenshots/06-optimization-trace.png) |
+| **Agent Configurations: tool decisions** ![](docs/screenshots/07-agent-config.png) | **Agent Playground** ![](docs/screenshots/08-playground.png) |
+| **Build History** ![](docs/screenshots/03-build-history.png) | **Final report** ![](docs/screenshots/04-build-report.png) |
+| **Tool Registry** ![](docs/screenshots/09-tool-registry.png) | **Regression mode** ![](docs/screenshots/10-regression.png) |
+
 ## Quick start
 
 ```powershell
