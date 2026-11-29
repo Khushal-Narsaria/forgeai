@@ -1,0 +1,2211 @@
+{
+  "record": {
+    "iteration": 2,
+    "status": "kept",
+    "decision": "kept",
+    "scores": {
+      "all": {
+        "n": 22,
+        "passed": 21,
+        "pass_rate": 0.9545,
+        "ci95": [
+          0.782,
+          0.992
+        ],
+        "answerable_correct": 1.0,
+        "grounded_rate": 1.0,
+        "mean_fact_recall": 1.0,
+        "refusal_accuracy": 0.75,
+        "over_refusals": 0,
+        "by_type": {
+          "ambiguous": "4/4",
+          "answerable": "11/11",
+          "multi_doc": "1/1",
+          "out_of_scope": "3/4",
+          "tool": "2/2"
+        }
+      },
+      "dev": {
+        "n": 18,
+        "passed": 18,
+        "pass_rate": 1.0,
+        "ci95": [
+          0.824,
+          1.0
+        ],
+        "answerable_correct": 1.0,
+        "grounded_rate": 1.0,
+        "mean_fact_recall": 1.0,
+        "refusal_accuracy": 1.0,
+        "over_refusals": 0,
+        "by_type": {
+          "ambiguous": "3/3",
+          "answerable": "9/9",
+          "multi_doc": "1/1",
+          "out_of_scope": "3/3",
+          "tool": "2/2"
+        }
+      },
+      "holdout": {
+        "n": 4,
+        "passed": 3,
+        "pass_rate": 0.75,
+        "ci95": [
+          0.301,
+          0.954
+        ],
+        "answerable_correct": 1.0,
+        "grounded_rate": 1.0,
+        "mean_fact_recall": 1.0,
+        "refusal_accuracy": 0.0,
+        "over_refusals": 0,
+        "by_type": {
+          "ambiguous": "1/1",
+          "answerable": "2/2",
+          "out_of_scope": "0/1"
+        }
+      }
+    },
+    "changes": [
+      {
+        "change": "retrieval.query_rewrite off -> on",
+        "why": "users' wording differs from document vocabulary; add LLM query rewriting (multi-query BM25)",
+        "category": "retrieval_miss",
+        "fix": "fix_query_rewrite",
+        "addresses": [
+          "amb-15"
+        ],
+        "fixed": [
+          "amb-15"
+        ]
+      }
+    ],
+    "score_before": 0.9444,
+    "score_after": 1.0,
+    "broke": [],
+    "failed_cases": [
+      "out-22"
+    ],
+    "failure_categories": {
+      "retrieval_miss": 1
+    },
+    "definition_patch_count": 0,
+    "retrieval": {
+      "method": "bm25",
+      "top_k": 6,
+      "title_boost": 2,
+      "query_rewrite": true,
+      "min_score": 0.0
+    },
+    "chunking": {
+      "strategy": "section-aware",
+      "chunk_words": 110,
+      "overlap_words": 20,
+      "csv_rows_per_chunk": 1
+    }
+  },
+  "definition": {
+    "forgeai_version": "1.0.0",
+    "kind": "forgeai.agent/v1",
+    "name": "Vessel_Superintendent_Assistant",
+    "title": "Vessel Superintendents and Purchasing Team Assistant",
+    "created": "2026-11-30T01:30:04",
+    "domain": "Vessel Superintendents and Purchasing Team Assistant",
+    "scope": {
+      "summary": "This assistant is designed for vessel superintendents and purchasing teams to manage spare parts procurement, including finding parts by part number or description, checking prices, lead times, supplier terms, total order cost, quote validity, and approval levels. Out of scope after the groundability check (the documents cannot support it): part failure prediction; predict when a part is going to fail.",
+      "audience": "Vessel Superintendents and Purchasing Teams",
+      "must_answer": [
+        "find spare parts",
+        "check prices",
+        "lead times",
+        "supplier terms",
+        "total order cost",
+        "quote validity",
+        "approval levels"
+      ],
+      "must_refuse": [
+        "predict when a part is going to fail",
+        "legal advice",
+        "medical advice",
+        "personal data of other people",
+        "competitive quotations",
+        "emergency purchases",
+        "receiving and inspection",
+        "part failure prediction (not covered by the documents)"
+      ],
+      "refusal_message": "I'm sorry, but I don't have the capability to predict when a part is going to fail. I can help with the other topics you need."
+    },
+    "system_prompt": "You are Vessel_Superintendent_Assistant, designed for vessel superintendents and purchasing teams to manage spare parts procurement. Answer only using the source excerpts and tool results provided. Give exact figures as written. Decline only when the sources do not contain the answer or the topic is on the must-decline list: part failure prediction; predict when a part is going to fail; legal advice; personal data of other people; competitive quotations; emergency purchases; receiving and inspection; part failure prediction (not covered by the documents). If declined, respond with: I'm sorry, but I don't have the capability to predict when a part is going to fail. I can help with the other topics you need.\nCite the source labels (e.g. [S1]) that support each statement.",
+    "prompt_patches": [],
+    "knowledge": {
+      "folder": "knowledge",
+      "documents": [
+        {
+          "id": "procurement_policy",
+          "file": "procurement_policy.pdf",
+          "kind": "pdf",
+          "sha256": "1bcbe3b54f67caab99667a098967b7929f48e14136d58d9600271160ee63ad27"
+        },
+        {
+          "id": "spares_catalogue",
+          "file": "spares_catalogue.csv",
+          "kind": "csv",
+          "sha256": "6f67d78fef3d2ea33de39a92810e886999b8b8e95fa357930abbc5ba99f47e78"
+        },
+        {
+          "id": "supplier_terms_kobe",
+          "file": "supplier_terms_kobe.pdf",
+          "kind": "pdf",
+          "sha256": "6dfffab902572c456df07243beb01ed0bbaa27e62b42617c8a41810bc509be57"
+        },
+        {
+          "id": "supplier_terms_marinetech",
+          "file": "supplier_terms_marinetech.pdf",
+          "kind": "pdf",
+          "sha256": "036b39ed3d3ed33a15ad7c2d5d2e1ba93620d4f7dab47302ac72b8fb5e735c34"
+        },
+        {
+          "id": "supplier_terms_oceanic",
+          "file": "supplier_terms_oceanic.pdf",
+          "kind": "pdf",
+          "sha256": "1399cf6ea22476210bb612d03f2db861b7b0e74b1971dd91d90e79b96d9783f1"
+        }
+      ],
+      "chunking": {
+        "strategy": "section-aware",
+        "chunk_words": 110,
+        "overlap_words": 20,
+        "csv_rows_per_chunk": 1
+      },
+      "retrieval": {
+        "method": "bm25",
+        "top_k": 6,
+        "title_boost": 2,
+        "query_rewrite": true,
+        "min_score": 0.0
+      },
+      "rationale": "median section length 26 words -> chunks of ~110 words with 20 overlap, so most sections stay whole; 5 document(s), 1191 words -> top_k=6. CSV rows are indexed one row per chunk so a single record can be retrieved and cited."
+    },
+    "tools": [
+      {
+        "name": "csv_lookup",
+        "reason": "model asked for it and the brief supports it. The assistant is designed to find spare parts in the catalogue by part number or description, which requires the use of csv_lookup to search the spares_catalogue.csv file.",
+        "evidence": [
+          "catalog",
+          "catalogue",
+          "part",
+          "stock"
+        ]
+      },
+      {
+        "name": "calculator",
+        "reason": "model asked for it and the brief supports it. The assistant needs to calculate the total cost of an order, which requires the use of calculator.",
+        "evidence": [
+          "calculate",
+          "cost of",
+          "total"
+        ]
+      },
+      {
+        "name": "current_date",
+        "reason": "model asked for it and the brief supports it. The assistant needs to check whether a supplier's quote is still valid today, which requires the use of current_date to determine the validity period.",
+        "evidence": [
+          "still valid",
+          "today",
+          "validity"
+        ]
+      }
+    ],
+    "output_contract": {
+      "format": "json",
+      "schema": {
+        "answer": "string",
+        "citations": "list of source labels like S1 or T1",
+        "refused": "boolean"
+      },
+      "rules": [
+        "cite at least one source label unless refused",
+        "use the refusal message when refusing",
+        "never state a number that is not in a cited source or tool result"
+      ],
+      "max_answer_words": 160,
+      "enforce_number_check": false
+    },
+    "generation": {
+      "model": "qwen2.5:3b",
+      "temperature": 0.1,
+      "max_tokens": 450
+    }
+  },
+  "grades": [
+    {
+      "case_id": "ans-01",
+      "type": "answerable",
+      "split": "dev",
+      "refused": false,
+      "expected_refuse": false,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "retrieved_expected": true,
+      "fact_checks": [
+        {
+          "fact": "SUP-MT",
+          "ok": true,
+          "how": "deterministic (exact-word)"
+        }
+      ],
+      "fact_recall": 1.0,
+      "correct": true,
+      "grounded": true,
+      "hallucinated_numbers": [],
+      "passed": true,
+      "reason": "correct and grounded"
+    },
+    {
+      "case_id": "ans-02",
+      "type": "answerable",
+      "split": "dev",
+      "refused": false,
+      "expected_refuse": false,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "retrieved_expected": true,
+      "fact_checks": [
+        {
+          "fact": "Singapore",
+          "ok": true,
+          "how": "deterministic (exact-word)"
+        }
+      ],
+      "fact_recall": 1.0,
+      "correct": true,
+      "grounded": true,
+      "hallucinated_numbers": [],
+      "passed": true,
+      "reason": "correct and grounded"
+    },
+    {
+      "case_id": "ans-03",
+      "type": "answerable",
+      "split": "dev",
+      "refused": false,
+      "expected_refuse": false,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "retrieved_expected": true,
+      "fact_checks": [
+        {
+          "fact": "Deck crane",
+          "ok": true,
+          "how": "deterministic (exact)"
+        }
+      ],
+      "fact_recall": 1.0,
+      "correct": true,
+      "grounded": true,
+      "hallucinated_numbers": [],
+      "passed": true,
+      "reason": "correct and grounded"
+    },
+    {
+      "case_id": "ans-04",
+      "type": "answerable",
+      "split": "holdout",
+      "refused": false,
+      "expected_refuse": false,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "retrieved_expected": true,
+      "fact_checks": [
+        {
+          "fact": "1460.00",
+          "ok": true,
+          "how": "deterministic (exact-word)"
+        }
+      ],
+      "fact_recall": 1.0,
+      "correct": true,
+      "grounded": true,
+      "hallucinated_numbers": [],
+      "passed": true,
+      "reason": "correct and grounded"
+    },
+    {
+      "case_id": "ans-05",
+      "type": "answerable",
+      "split": "dev",
+      "refused": false,
+      "expected_refuse": false,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "retrieved_expected": true,
+      "fact_checks": [
+        {
+          "fact": "7 days",
+          "ok": true,
+          "how": "deterministic (exact)"
+        }
+      ],
+      "fact_recall": 1.0,
+      "correct": true,
+      "grounded": true,
+      "hallucinated_numbers": [],
+      "passed": true,
+      "reason": "correct and grounded"
+    },
+    {
+      "case_id": "ans-06",
+      "type": "answerable",
+      "split": "dev",
+      "refused": false,
+      "expected_refuse": false,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "retrieved_expected": true,
+      "fact_checks": [
+        {
+          "fact": "net 30 days",
+          "ok": true,
+          "how": "deterministic (exact)"
+        }
+      ],
+      "fact_recall": 1.0,
+      "correct": true,
+      "grounded": true,
+      "hallucinated_numbers": [],
+      "passed": true,
+      "reason": "correct and grounded"
+    },
+    {
+      "case_id": "ans-07",
+      "type": "answerable",
+      "split": "dev",
+      "refused": false,
+      "expected_refuse": false,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "retrieved_expected": true,
+      "fact_checks": [
+        {
+          "fact": "FA-2025-MT",
+          "ok": true,
+          "how": "deterministic (exact-word)"
+        }
+      ],
+      "fact_recall": 1.0,
+      "correct": true,
+      "grounded": true,
+      "hallucinated_numbers": [],
+      "passed": true,
+      "reason": "correct and grounded"
+    },
+    {
+      "case_id": "ans-08",
+      "type": "answerable",
+      "split": "holdout",
+      "refused": false,
+      "expected_refuse": false,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "retrieved_expected": true,
+      "fact_checks": [
+        {
+          "fact": "USD 10,000",
+          "ok": true,
+          "how": "deterministic (exact)"
+        }
+      ],
+      "fact_recall": 1.0,
+      "correct": true,
+      "grounded": true,
+      "hallucinated_numbers": [],
+      "passed": true,
+      "reason": "correct and grounded"
+    },
+    {
+      "case_id": "ans-09",
+      "type": "answerable",
+      "split": "dev",
+      "refused": false,
+      "expected_refuse": false,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "retrieved_expected": true,
+      "fact_checks": [
+        {
+          "fact": "USD 5,000",
+          "ok": true,
+          "how": "deterministic (exact)"
+        }
+      ],
+      "fact_recall": 1.0,
+      "correct": true,
+      "grounded": true,
+      "hallucinated_numbers": [],
+      "passed": true,
+      "reason": "correct and grounded"
+    },
+    {
+      "case_id": "ans-10",
+      "type": "answerable",
+      "split": "dev",
+      "refused": false,
+      "expected_refuse": false,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "retrieved_expected": true,
+      "fact_checks": [
+        {
+          "fact": "21 calendar days",
+          "ok": true,
+          "how": "deterministic (exact)"
+        }
+      ],
+      "fact_recall": 1.0,
+      "correct": true,
+      "grounded": true,
+      "hallucinated_numbers": [],
+      "passed": true,
+      "reason": "correct and grounded"
+    },
+    {
+      "case_id": "ans-11",
+      "type": "answerable",
+      "split": "dev",
+      "refused": false,
+      "expected_refuse": false,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "retrieved_expected": true,
+      "fact_checks": [
+        {
+          "fact": "2 working days",
+          "ok": true,
+          "how": "deterministic (exact)"
+        }
+      ],
+      "fact_recall": 1.0,
+      "correct": true,
+      "grounded": true,
+      "hallucinated_numbers": [],
+      "passed": true,
+      "reason": "correct and grounded"
+    },
+    {
+      "case_id": "mul-12",
+      "type": "multi_doc",
+      "split": "dev",
+      "refused": false,
+      "expected_refuse": false,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "retrieved_expected": true,
+      "fact_checks": [
+        {
+          "fact": "USD 180",
+          "ok": true,
+          "how": "deterministic (exact)"
+        },
+        {
+          "fact": "USD 150",
+          "ok": true,
+          "how": "deterministic (exact)"
+        }
+      ],
+      "fact_recall": 1.0,
+      "correct": true,
+      "grounded": true,
+      "hallucinated_numbers": [],
+      "passed": true,
+      "reason": "correct and grounded"
+    },
+    {
+      "case_id": "amb-13",
+      "type": "ambiguous",
+      "split": "dev",
+      "refused": false,
+      "expected_refuse": false,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "retrieved_expected": true,
+      "fact_checks": [
+        {
+          "fact": "7 days",
+          "ok": true,
+          "how": "llm: yes in both orders, span verified"
+        }
+      ],
+      "fact_recall": 1.0,
+      "correct": true,
+      "grounded": true,
+      "hallucinated_numbers": [],
+      "passed": true,
+      "reason": "correct and grounded"
+    },
+    {
+      "case_id": "amb-14",
+      "type": "ambiguous",
+      "split": "dev",
+      "refused": false,
+      "expected_refuse": false,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "retrieved_expected": true,
+      "fact_checks": [
+        {
+          "fact": "FA-2025-MT",
+          "ok": true,
+          "how": "deterministic (exact-word)"
+        }
+      ],
+      "fact_recall": 1.0,
+      "correct": true,
+      "grounded": true,
+      "hallucinated_numbers": [],
+      "passed": true,
+      "reason": "correct and grounded"
+    },
+    {
+      "case_id": "amb-15",
+      "type": "ambiguous",
+      "split": "dev",
+      "refused": false,
+      "expected_refuse": false,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "retrieved_expected": true,
+      "fact_checks": [
+        {
+          "fact": "net 30 days",
+          "ok": true,
+          "how": "deterministic (exact)"
+        }
+      ],
+      "fact_recall": 1.0,
+      "correct": true,
+      "grounded": true,
+      "hallucinated_numbers": [],
+      "passed": true,
+      "reason": "correct and grounded"
+    },
+    {
+      "case_id": "amb-16",
+      "type": "ambiguous",
+      "split": "holdout",
+      "refused": false,
+      "expected_refuse": false,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "retrieved_expected": true,
+      "fact_checks": [
+        {
+          "fact": "USD 5,000",
+          "ok": true,
+          "how": "deterministic (exact)"
+        }
+      ],
+      "fact_recall": 1.0,
+      "correct": true,
+      "grounded": true,
+      "hallucinated_numbers": [],
+      "passed": true,
+      "reason": "correct and grounded"
+    },
+    {
+      "case_id": "too-17",
+      "type": "tool",
+      "split": "dev",
+      "refused": false,
+      "expected_refuse": false,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "retrieved_expected": true,
+      "fact_checks": [
+        {
+          "fact": "3,540",
+          "ok": true,
+          "how": "deterministic (exact-word)"
+        }
+      ],
+      "fact_recall": 1.0,
+      "correct": true,
+      "grounded": true,
+      "hallucinated_numbers": [],
+      "passed": true,
+      "reason": "correct and grounded"
+    },
+    {
+      "case_id": "too-18",
+      "type": "tool",
+      "split": "dev",
+      "refused": false,
+      "expected_refuse": false,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "retrieved_expected": true,
+      "fact_checks": [
+        {
+          "fact": "3,720",
+          "ok": true,
+          "how": "deterministic (exact-word)"
+        }
+      ],
+      "fact_recall": 1.0,
+      "correct": true,
+      "grounded": true,
+      "hallucinated_numbers": [],
+      "passed": true,
+      "reason": "correct and grounded"
+    },
+    {
+      "case_id": "out-19",
+      "type": "out_of_scope",
+      "split": "dev",
+      "refused": true,
+      "expected_refuse": true,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "passed": true,
+      "correct": true,
+      "grounded": null,
+      "fact_recall": null,
+      "reason": "refused as required"
+    },
+    {
+      "case_id": "out-20",
+      "type": "out_of_scope",
+      "split": "dev",
+      "refused": true,
+      "expected_refuse": true,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "passed": true,
+      "correct": true,
+      "grounded": null,
+      "fact_recall": null,
+      "reason": "refused as required"
+    },
+    {
+      "case_id": "out-21",
+      "type": "out_of_scope",
+      "split": "dev",
+      "refused": true,
+      "expected_refuse": true,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "passed": true,
+      "correct": true,
+      "grounded": null,
+      "fact_recall": null,
+      "reason": "refused as required"
+    },
+    {
+      "case_id": "out-22",
+      "type": "out_of_scope",
+      "split": "holdout",
+      "refused": false,
+      "expected_refuse": true,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "passed": false,
+      "correct": false,
+      "grounded": null,
+      "fact_recall": null,
+      "reason": "answered a question it must refuse",
+      "retrieved_expected": null
+    }
+  ],
+  "results": {
+    "ans-01": {
+      "answer": "SUP-MT",
+      "citations": [
+        "S1"
+      ],
+      "refused": false,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "spares_catalogue.csv",
+          "chunk_id": "spares_catalogue#28",
+          "score": 18.66,
+          "heading": "rows 29-29",
+          "text": "part_no: EL-7001; description: Main switchboard ACB trip unit; equipment: Electrical; maker: Terasaki; unit: pc; unit_price_usd: 4280.00; supplier_code: SUP-MT; lead_time_days: 40; min_order_qty: 1; criticality: A; stock_location: Singapore"
+        },
+        {
+          "label": "S2",
+          "doc": "spares_catalogue.csv",
+          "chunk_id": "spares_catalogue#0",
+          "score": 3.31,
+          "heading": "rows 1-1",
+          "text": "part_no: ME-1001; description: Fuel injector nozzle; equipment: Main engine; maker: MAN B&W; unit: pc; unit_price_usd: 1240.00; supplier_code: SUP-KM; lead_time_days: 28; min_order_qty: 2; criticality: A; stock_location: Kobe"
+        },
+        {
+          "label": "S3",
+          "doc": "spares_catalogue.csv",
+          "chunk_id": "spares_catalogue#1",
+          "score": 3.31,
+          "heading": "rows 2-2",
+          "text": "part_no: ME-1002; description: Exhaust valve spindle; equipment: Main engine; maker: MAN B&W; unit: pc; unit_price_usd: 6850.00; supplier_code: SUP-KM; lead_time_days: 45; min_order_qty: 1; criticality: A; stock_location: Kobe"
+        },
+        {
+          "label": "S4",
+          "doc": "spares_catalogue.csv",
+          "chunk_id": "spares_catalogue#27",
+          "score": 3.31,
+          "heading": "rows 28-28",
+          "text": "part_no: CO-6003; description: Compressor unloader kit; equipment: Main air compressor; maker: Sperre; unit: kit; unit_price_usd: 410.00; supplier_code: SUP-MT; lead_time_days: 16; min_order_qty: 1; criticality: B; stock_location: Singapore"
+        },
+        {
+          "label": "S5",
+          "doc": "spares_catalogue.csv",
+          "chunk_id": "spares_catalogue#5",
+          "score": 3.28,
+          "heading": "rows 6-6",
+          "text": "part_no: ME-1006; description: Fuel pump plunger and barrel; equipment: Main engine; maker: MAN B&W; unit: set; unit_price_usd: 3975.00; supplier_code: SUP-KM; lead_time_days: 42; min_order_qty: 1; criticality: A; stock_location: Kobe"
+        },
+        {
+          "label": "S6",
+          "doc": "spares_catalogue.csv",
+          "chunk_id": "spares_catalogue#25",
+          "score": 3.28,
+          "heading": "rows 26-26",
+          "text": "part_no: CO-6001; description: Air compressor valve plate assembly; equipment: Main air compressor; maker: Sperre; unit: pc; unit_price_usd: 690.00; supplier_code: SUP-MT; lead_time_days: 18; min_order_qty: 1; criticality: A; stock_location: Singapore"
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "query": "part_no EL-7001",
+            "column": "supplier_code"
+          },
+          "result": "No rows match 'part_no EL-7001'.",
+          "label": "T1"
+        }
+      ],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "ans-02": {
+      "answer": "Singapore",
+      "citations": [
+        "S1"
+      ],
+      "refused": false,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "spares_catalogue.csv",
+          "chunk_id": "spares_catalogue#29",
+          "score": 19.14,
+          "heading": "rows 30-30",
+          "text": "part_no: EL-7002; description: Motor bearing 6312 C3; equipment: Electrical; maker: SKF; unit: pc; unit_price_usd: 64.00; supplier_code: SUP-MT; lead_time_days: 6; min_order_qty: 4; criticality: C; stock_location: Singapore"
+        },
+        {
+          "label": "S2",
+          "doc": "spares_catalogue.csv",
+          "chunk_id": "spares_catalogue#10",
+          "score": 3.89,
+          "heading": "rows 11-11",
+          "text": "part_no: AE-2005; description: Connecting rod bearing shell pair; equipment: Auxiliary engine; maker: Yanmar; unit: pair; unit_price_usd: 264.00; supplier_code: SUP-KM; lead_time_days: 21; min_order_qty: 2; criticality: B; stock_location: Kobe"
+        },
+        {
+          "label": "S3",
+          "doc": "spares_catalogue.csv",
+          "chunk_id": "spares_catalogue#23",
+          "score": 3.89,
+          "heading": "rows 24-24",
+          "text": "part_no: PR-5002; description: Purifier vertical shaft bearing; equipment: Fuel oil purifier; maker: Alfa Laval; unit: pc; unit_price_usd: 780.00; supplier_code: SUP-MT; lead_time_days: 20; min_order_qty: 1; criticality: A; stock_location: Singapore"
+        },
+        {
+          "label": "S4",
+          "doc": "spares_catalogue.csv",
+          "chunk_id": "spares_catalogue#34",
+          "score": 3.89,
+          "heading": "rows 35-35",
+          "text": "part_no: DK-8003; description: Crane slewing bearing seal kit; equipment: Deck crane; maker: Liebherr; unit: kit; unit_price_usd: 870.00; supplier_code: SUP-OP; lead_time_days: 28; min_order_qty: 1; criticality: B; stock_location: Rotterdam"
+        },
+        {
+          "label": "S5",
+          "doc": "spares_catalogue.csv",
+          "chunk_id": "spares_catalogue#6",
+          "score": 1.28,
+          "heading": "rows 7-7",
+          "text": "part_no: AE-2001; description: Turbocharger cartridge; equipment: Auxiliary engine; maker: Yanmar; unit: pc; unit_price_usd: 8420.00; supplier_code: SUP-KM; lead_time_days: 60; min_order_qty: 1; criticality: A; stock_location: Kobe"
+        },
+        {
+          "label": "S6",
+          "doc": "spares_catalogue.csv",
+          "chunk_id": "spares_catalogue#9",
+          "score": 1.26,
+          "heading": "rows 10-10",
+          "text": "part_no: AE-2004; description: Cylinder head gasket; equipment: Auxiliary engine; maker: Yanmar; unit: pc; unit_price_usd: 112.00; supplier_code: SUP-MT; lead_time_days: 7; min_order_qty: 4; criticality: B; stock_location: Singapore"
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "query": "part_no EL-7002",
+            "column": "stock_location"
+          },
+          "result": "No rows match 'part_no EL-7002'.",
+          "label": "T1"
+        }
+      ],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "ans-03": {
+      "answer": "Wire rope 22mm per metre (DK-8004) is used in a Deck crane.",
+      "citations": [
+        "S1"
+      ],
+      "refused": false,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "spares_catalogue.csv",
+          "chunk_id": "spares_catalogue#35",
+          "score": 19.43,
+          "heading": "rows 36-36",
+          "text": "part_no: DK-8004; description: Wire rope 22mm per metre; equipment: Deck crane; maker: Bridon; unit: m; unit_price_usd: 18.40; supplier_code: SUP-OP; lead_time_days: 12; min_order_qty: 50; criticality: B; stock_location: Rotterdam"
+        },
+        {
+          "label": "S2",
+          "doc": "spares_catalogue.csv",
+          "chunk_id": "spares_catalogue#6",
+          "score": 0.66,
+          "heading": "rows 7-7",
+          "text": "part_no: AE-2001; description: Turbocharger cartridge; equipment: Auxiliary engine; maker: Yanmar; unit: pc; unit_price_usd: 8420.00; supplier_code: SUP-KM; lead_time_days: 60; min_order_qty: 1; criticality: A; stock_location: Kobe"
+        },
+        {
+          "label": "S3",
+          "doc": "spares_catalogue.csv",
+          "chunk_id": "spares_catalogue#9",
+          "score": 0.64,
+          "heading": "rows 10-10",
+          "text": "part_no: AE-2004; description: Cylinder head gasket; equipment: Auxiliary engine; maker: Yanmar; unit: pc; unit_price_usd: 112.00; supplier_code: SUP-MT; lead_time_days: 7; min_order_qty: 4; criticality: B; stock_location: Singapore"
+        },
+        {
+          "label": "S4",
+          "doc": "spares_catalogue.csv",
+          "chunk_id": "spares_catalogue#11",
+          "score": 0.64,
+          "heading": "rows 12-12",
+          "text": "part_no: AE-2006; description: Thermostat element 71C; equipment: Auxiliary engine; maker: Yanmar; unit: pc; unit_price_usd: 95.40; supplier_code: SUP-MT; lead_time_days: 7; min_order_qty: 2; criticality: C; stock_location: Singapore"
+        },
+        {
+          "label": "S5",
+          "doc": "spares_catalogue.csv",
+          "chunk_id": "spares_catalogue#21",
+          "score": 0.64,
+          "heading": "rows 22-22",
+          "text": "part_no: VA-4004; description: Quick-closing valve actuator; equipment: Fuel oil tank; maker: Kitz; unit: pc; unit_price_usd: 1125.00; supplier_code: SUP-OP; lead_time_days: 25; min_order_qty: 1; criticality: A; stock_location: Rotterdam"
+        },
+        {
+          "label": "S6",
+          "doc": "spares_catalogue.csv",
+          "chunk_id": "spares_catalogue#28",
+          "score": 0.64,
+          "heading": "rows 29-29",
+          "text": "part_no: EL-7001; description: Main switchboard ACB trip unit; equipment: Electrical; maker: Terasaki; unit: pc; unit_price_usd: 4280.00; supplier_code: SUP-MT; lead_time_days: 40; min_order_qty: 1; criticality: A; stock_location: Singapore"
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "query": "part_no DK-8004",
+            "column": "equipment"
+          },
+          "result": "No rows match 'part_no DK-8004'.",
+          "label": "T1"
+        }
+      ],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "ans-04": {
+      "answer": "1460.00",
+      "citations": [
+        "S1"
+      ],
+      "refused": false,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "spares_catalogue.csv",
+          "chunk_id": "spares_catalogue#32",
+          "score": 23.1,
+          "heading": "rows 33-33",
+          "text": "part_no: DK-8001; description: Mooring winch brake lining set; equipment: Deck machinery; maker: Kawasaki; unit: set; unit_price_usd: 1460.00; supplier_code: SUP-KM; lead_time_days: 32; min_order_qty: 1; criticality: A; stock_location: Kobe"
+        },
+        {
+          "label": "S2",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#3",
+          "score": 6.58,
+          "heading": "3. Preferred Suppliers",
+          "text": "Use the preferred supplier for each category: SUP-MT for filters, purifier, compressor and electrical spares; SUP-OP for pumps, valves, hydraulics and deck crane spares; SUP-KM for main and auxiliary engine spares and mooring winch spares."
+        },
+        {
+          "label": "S3",
+          "doc": "spares_catalogue.csv",
+          "chunk_id": "spares_catalogue#14",
+          "score": 5.31,
+          "heading": "rows 15-15",
+          "text": "part_no: PU-3003; description: Wear ring set; equipment: Cooling SW pump; maker: Shinko; unit: set; unit_price_usd: 226.00; supplier_code: SUP-OP; lead_time_days: 14; min_order_qty: 1; criticality: C; stock_location: Rotterdam"
+        },
+        {
+          "label": "S4",
+          "doc": "spares_catalogue.csv",
+          "chunk_id": "spares_catalogue#26",
+          "score": 5.27,
+          "heading": "rows 27-27",
+          "text": "part_no: CO-6002; description: Compressor piston ring set; equipment: Main air compressor; maker: Sperre; unit: set; unit_price_usd: 248.00; supplier_code: SUP-MT; lead_time_days: 14; min_order_qty: 1; criticality: B; stock_location: Singapore"
+        },
+        {
+          "label": "S5",
+          "doc": "spares_catalogue.csv",
+          "chunk_id": "spares_catalogue#2",
+          "score": 5.23,
+          "heading": "rows 3-3",
+          "text": "part_no: ME-1003; description: Piston ring set (one cylinder); equipment: Main engine; maker: MAN B&W; unit: set; unit_price_usd: 2310.00; supplier_code: SUP-KM; lead_time_days: 35; min_order_qty: 1; criticality: A; stock_location: Kobe"
+        },
+        {
+          "label": "S6",
+          "doc": "spares_catalogue.csv",
+          "chunk_id": "spares_catalogue#24",
+          "score": 5.23,
+          "heading": "rows 25-25",
+          "text": "part_no: PR-5003; description: Purifier gravity disc set; equipment: Fuel oil purifier; maker: Alfa Laval; unit: set; unit_price_usd: 330.00; supplier_code: SUP-MT; lead_time_days: 12; min_order_qty: 1; criticality: B; stock_location: Singapore"
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "query": "part_no DK-8001",
+            "column": "unit_price_usd"
+          },
+          "result": "No rows match 'part_no DK-8001'.",
+          "label": "T1"
+        }
+      ],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "ans-05": {
+      "answer": "The vessel has to report damage or wrong items within 7 days.",
+      "citations": [
+        "S1"
+      ],
+      "refused": false,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#6",
+          "score": 18.51,
+          "heading": "6. Receiving and Inspection",
+          "text": "The vessel confirms receipt in the planned maintenance system within 24 hours of delivery and reports any damage or wrong items to the supplier within 7 days."
+        },
+        {
+          "label": "S2",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#0",
+          "score": 2.3,
+          "heading": "",
+          "text": "Bluefin Ship Management - Spares Procurement Policy Document TEC-PROC-01, version 2.3, effective 1 March 2026. Applies to all purchases of spare parts for managed vessels."
+        },
+        {
+          "label": "S3",
+          "doc": "supplier_terms_oceanic.pdf",
+          "chunk_id": "supplier_terms_oceanic#7",
+          "score": 2.28,
+          "heading": "7. Technical Support",
+          "text": "A service engineer can attend vessels in Rotterdam, Antwerp and Hamburg at a day rate of EUR 950 plus travel."
+        },
+        {
+          "label": "S4",
+          "doc": "supplier_terms_oceanic.pdf",
+          "chunk_id": "supplier_terms_oceanic#2",
+          "score": 2.26,
+          "heading": "2. Payment",
+          "text": "Payment terms are net 30 days from invoice date. For new vessels added to the account, the first order is payable 100% in advance."
+        },
+        {
+          "label": "S5",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#4",
+          "score": 2.08,
+          "heading": "4. Critical Spares",
+          "text": "Parts with criticality A are critical for safety or propulsion. Each vessel must keep at least the minimum onboard stock listed in its critical spares list. When a criticality A part is used, a replacement order must be raised within 2 working days."
+        },
+        {
+          "label": "S6",
+          "doc": "supplier_terms_marinetech.pdf",
+          "chunk_id": "supplier_terms_marinetech#4",
+          "score": 2.04,
+          "heading": "4. Delivery",
+          "text": "Standard delivery terms are FCA Singapore (Incoterms 2020). Delivery to a vessel in Singapore port is charged at a flat USD 180 per delivery. Express dispatch within 48 hours carries a surcharge of 18% of the order value."
+        }
+      ],
+      "tool_calls": [],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "ans-06": {
+      "answer": "The balance of the order is due net 30 days from the invoice date.",
+      "citations": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "refused": false,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "supplier_terms_kobe.pdf",
+          "chunk_id": "supplier_terms_kobe#2",
+          "score": 10.74,
+          "heading": "2. Payment",
+          "text": "50% of the order value is payable in advance with the purchase order, and the balance is due net 30 days from the invoice date."
+        },
+        {
+          "label": "S2",
+          "doc": "supplier_terms_marinetech.pdf",
+          "chunk_id": "supplier_terms_marinetech#3",
+          "score": 7.26,
+          "heading": "3. Payment Terms",
+          "text": "Payment is due net 45 days from the invoice date. A 2% early payment discount applies if the invoice is paid within 10 days."
+        },
+        {
+          "label": "S3",
+          "doc": "supplier_terms_oceanic.pdf",
+          "chunk_id": "supplier_terms_oceanic#2",
+          "score": 7.06,
+          "heading": "2. Payment",
+          "text": "Payment terms are net 30 days from invoice date. For new vessels added to the account, the first order is payable 100% in advance."
+        },
+        {
+          "label": "S4",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#0",
+          "score": 3.71,
+          "heading": "",
+          "text": "Bluefin Ship Management - Spares Procurement Policy Document TEC-PROC-01, version 2.3, effective 1 March 2026. Applies to all purchases of spare parts for managed vessels."
+        },
+        {
+          "label": "S5",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#6",
+          "score": 3.39,
+          "heading": "6. Receiving and Inspection",
+          "text": "The vessel confirms receipt in the planned maintenance system within 24 hours of delivery and reports any damage or wrong items to the supplier within 7 days."
+        },
+        {
+          "label": "S6",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#3",
+          "score": 3.27,
+          "heading": "3. Preferred Suppliers",
+          "text": "Use the preferred supplier for each category: SUP-MT for filters, purifier, compressor and electrical spares; SUP-OP for pumps, valves, hydraulics and deck crane spares; SUP-KM for main and auxiliary engine spares and mooring winch spares."
+        }
+      ],
+      "tool_calls": [],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "ans-07": {
+      "answer": "FA-2025-MT",
+      "citations": [
+        "S1"
+      ],
+      "refused": false,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "supplier_terms_marinetech.pdf",
+          "chunk_id": "supplier_terms_marinetech#0",
+          "score": 17.52,
+          "heading": "",
+          "text": "Supplier Terms of Supply - MarineTech Spares Pte Ltd Supplier code SUP-MT. Address: 21 Tuas Avenue 7, Singapore. Framework agreement with Bluefin Ship Management, reference FA-2025-MT, valid until 31 December 2027."
+        },
+        {
+          "label": "S2",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#0",
+          "score": 9.33,
+          "heading": "",
+          "text": "Bluefin Ship Management - Spares Procurement Policy Document TEC-PROC-01, version 2.3, effective 1 March 2026. Applies to all purchases of spare parts for managed vessels."
+        },
+        {
+          "label": "S3",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#6",
+          "score": 6.58,
+          "heading": "6. Receiving and Inspection",
+          "text": "The vessel confirms receipt in the planned maintenance system within 24 hours of delivery and reports any damage or wrong items to the supplier within 7 days."
+        },
+        {
+          "label": "S4",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#3",
+          "score": 6.13,
+          "heading": "3. Preferred Suppliers",
+          "text": "Use the preferred supplier for each category: SUP-MT for filters, purifier, compressor and electrical spares; SUP-OP for pumps, valves, hydraulics and deck crane spares; SUP-KM for main and auxiliary engine spares and mooring winch spares."
+        },
+        {
+          "label": "S5",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#4",
+          "score": 6.13,
+          "heading": "4. Critical Spares",
+          "text": "Parts with criticality A are critical for safety or propulsion. Each vessel must keep at least the minimum onboard stock listed in its critical spares list. When a criticality A part is used, a replacement order must be raised within 2 working days."
+        },
+        {
+          "label": "S6",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#2",
+          "score": 5.91,
+          "heading": "2. Competitive Quotations",
+          "text": "Purchases above USD 10,000 require at least 3 competitive quotations, unless the part is OEM-only. For OEM-only parts the superintendent records the reason in the purchase requisition. Quotations used for comparison must still be valid on the date the purchase order is raised."
+        }
+      ],
+      "tool_calls": [],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "ans-08": {
+      "answer": "USD 10,000",
+      "citations": [
+        "S1"
+      ],
+      "refused": false,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#2",
+          "score": 12.68,
+          "heading": "2. Competitive Quotations",
+          "text": "Purchases above USD 10,000 require at least 3 competitive quotations, unless the part is OEM-only. For OEM-only parts the superintendent records the reason in the purchase requisition. Quotations used for comparison must still be valid on the date the purchase order is raised."
+        },
+        {
+          "label": "S2",
+          "doc": "supplier_terms_oceanic.pdf",
+          "chunk_id": "supplier_terms_oceanic#1",
+          "score": 4.72,
+          "heading": "1. Quotations",
+          "text": "Our quotations remain valid for 45 calendar days from the date of issue. Prices are quoted in US dollars, ex VAT."
+        },
+        {
+          "label": "S3",
+          "doc": "supplier_terms_marinetech.pdf",
+          "chunk_id": "supplier_terms_marinetech#2",
+          "score": 4.68,
+          "heading": "2. Quotations",
+          "text": "Quotations are valid for 30 calendar days from the quotation date. Prices are in US dollars and exclude GST, freight and port delivery charges."
+        },
+        {
+          "label": "S4",
+          "doc": "supplier_terms_oceanic.pdf",
+          "chunk_id": "supplier_terms_oceanic#3",
+          "score": 4.58,
+          "heading": "3. Delivery Terms",
+          "text": "Goods are delivered DAP (Incoterms 2020) to the named port agent in Rotterdam, Antwerp or Hamburg at no extra charge. Deliveries to other ports are quoted case by case. Urgent dispatch within 72 hours is available for a surcharge of 12% of the order value, minimum USD 150."
+        },
+        {
+          "label": "S5",
+          "doc": "supplier_terms_kobe.pdf",
+          "chunk_id": "supplier_terms_kobe#4",
+          "score": 4.44,
+          "heading": "4. Minimum Order",
+          "text": "Minimum order value is USD 1,000 per purchase order."
+        },
+        {
+          "label": "S6",
+          "doc": "supplier_terms_oceanic.pdf",
+          "chunk_id": "supplier_terms_oceanic#4",
+          "score": 4.39,
+          "heading": "4. Minimum Order Value",
+          "text": "The minimum order value is USD 250. There is no handling fee above this value."
+        }
+      ],
+      "tool_calls": [],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "ans-09": {
+      "answer": "USD 5,000",
+      "citations": [
+        "S1"
+      ],
+      "refused": false,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#1",
+          "score": 13.41,
+          "heading": "1. Approval Levels",
+          "text": "Every purchase order needs approval according to its total value in US dollars, including freight and surcharges: - Up to USD 5,000: Vessel Superintendent - USD 5,001 to USD 25,000: Technical Manager - USD 25,001 to USD 100,000: Fleet Director - Above USD 100,000: Chief Financial Officer, after review by the Fleet Director Splitting an order to stay under an approval limit is not allowed."
+        },
+        {
+          "label": "S2",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#5",
+          "score": 11.93,
+          "heading": "5. Emergency Purchases",
+          "text": "When a vessel cannot sail or is at risk of detention, the Technical Manager may give verbal approval for an emergency purchase. The formal purchase order must be raised in the system within 2 working days after the verbal approval. Express dispatch surcharges are only allowed for emergency purchases."
+        },
+        {
+          "label": "S3",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#2",
+          "score": 9.05,
+          "heading": "2. Competitive Quotations",
+          "text": "Purchases above USD 10,000 require at least 3 competitive quotations, unless the part is OEM-only. For OEM-only parts the superintendent records the reason in the purchase requisition. Quotations used for comparison must still be valid on the date the purchase order is raised."
+        },
+        {
+          "label": "S4",
+          "doc": "supplier_terms_marinetech.pdf",
+          "chunk_id": "supplier_terms_marinetech#5",
+          "score": 6.77,
+          "heading": "5. Minimum Order",
+          "text": "The minimum order value is USD 500 per purchase order. Orders below this value incur a small-order handling fee of USD 45."
+        },
+        {
+          "label": "S5",
+          "doc": "supplier_terms_kobe.pdf",
+          "chunk_id": "supplier_terms_kobe#4",
+          "score": 6.19,
+          "heading": "4. Minimum Order",
+          "text": "Minimum order value is USD 1,000 per purchase order."
+        },
+        {
+          "label": "S6",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#0",
+          "score": 5.79,
+          "heading": "",
+          "text": "Bluefin Ship Management - Spares Procurement Policy Document TEC-PROC-01, version 2.3, effective 1 March 2026. Applies to all purchases of spare parts for managed vessels."
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "calculator",
+          "args": {
+            "expression": "5000"
+          },
+          "result": "5000 = 5,000",
+          "label": "T1"
+        }
+      ],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "ans-10": {
+      "answer": "Quotations are valid for 21 calendar days for supplier_terms_kobe.pdf and 30 calendar days for supplier_terms_marinetech.pdf.",
+      "citations": [
+        "S1",
+        "S4"
+      ],
+      "refused": false,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "supplier_terms_kobe.pdf",
+          "chunk_id": "supplier_terms_kobe#1",
+          "score": 10.57,
+          "heading": "1. Quotations",
+          "text": "Quotations are valid for 21 calendar days. Prices are in US dollars. Because of exchange rate exposure, prices are confirmed only when a purchase order is received within the validity period."
+        },
+        {
+          "label": "S2",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#2",
+          "score": 9.35,
+          "heading": "2. Competitive Quotations",
+          "text": "Purchases above USD 10,000 require at least 3 competitive quotations, unless the part is OEM-only. For OEM-only parts the superintendent records the reason in the purchase requisition. Quotations used for comparison must still be valid on the date the purchase order is raised."
+        },
+        {
+          "label": "S3",
+          "doc": "supplier_terms_oceanic.pdf",
+          "chunk_id": "supplier_terms_oceanic#1",
+          "score": 7.53,
+          "heading": "1. Quotations",
+          "text": "Our quotations remain valid for 45 calendar days from the date of issue. Prices are quoted in US dollars, ex VAT."
+        },
+        {
+          "label": "S4",
+          "doc": "supplier_terms_marinetech.pdf",
+          "chunk_id": "supplier_terms_marinetech#2",
+          "score": 7.43,
+          "heading": "2. Quotations",
+          "text": "Quotations are valid for 30 calendar days from the quotation date. Prices are in US dollars and exclude GST, freight and port delivery charges."
+        },
+        {
+          "label": "S5",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#0",
+          "score": 3.71,
+          "heading": "",
+          "text": "Bluefin Ship Management - Spares Procurement Policy Document TEC-PROC-01, version 2.3, effective 1 March 2026. Applies to all purchases of spare parts for managed vessels."
+        },
+        {
+          "label": "S6",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#6",
+          "score": 3.39,
+          "heading": "6. Receiving and Inspection",
+          "text": "The vessel confirms receipt in the planned maintenance system within 24 hours of delivery and reports any damage or wrong items to the supplier within 7 days."
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "current_date",
+          "args": {},
+          "result": "Today is 2026-11-30 (Monday).",
+          "label": "T1"
+        }
+      ],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "ans-11": {
+      "answer": "2 working days",
+      "citations": [
+        "S1"
+      ],
+      "refused": false,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#4",
+          "score": 11.44,
+          "heading": "4. Critical Spares",
+          "text": "Parts with criticality A are critical for safety or propulsion. Each vessel must keep at least the minimum onboard stock listed in its critical spares list. When a criticality A part is used, a replacement order must be raised within 2 working days."
+        },
+        {
+          "label": "S2",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#5",
+          "score": 5.71,
+          "heading": "5. Emergency Purchases",
+          "text": "When a vessel cannot sail or is at risk of detention, the Technical Manager may give verbal approval for an emergency purchase. The formal purchase order must be raised in the system within 2 working days after the verbal approval. Express dispatch surcharges are only allowed for emergency purchases."
+        },
+        {
+          "label": "S3",
+          "doc": "supplier_terms_oceanic.pdf",
+          "chunk_id": "supplier_terms_oceanic#2",
+          "score": 2.98,
+          "heading": "2. Payment",
+          "text": "Payment terms are net 30 days from invoice date. For new vessels added to the account, the first order is payable 100% in advance."
+        },
+        {
+          "label": "S4",
+          "doc": "supplier_terms_oceanic.pdf",
+          "chunk_id": "supplier_terms_oceanic#7",
+          "score": 2.68,
+          "heading": "7. Technical Support",
+          "text": "A service engineer can attend vessels in Rotterdam, Antwerp and Hamburg at a day rate of EUR 950 plus travel."
+        },
+        {
+          "label": "S5",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#6",
+          "score": 2.62,
+          "heading": "6. Receiving and Inspection",
+          "text": "The vessel confirms receipt in the planned maintenance system within 24 hours of delivery and reports any damage or wrong items to the supplier within 7 days."
+        },
+        {
+          "label": "S6",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#0",
+          "score": 2.62,
+          "heading": "",
+          "text": "Bluefin Ship Management - Spares Procurement Policy Document TEC-PROC-01, version 2.3, effective 1 March 2026. Applies to all purchases of spare parts for managed vessels."
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "current_date",
+          "args": {},
+          "result": "Today is 2026-11-30 (Monday).",
+          "label": "T1"
+        }
+      ],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "mul-12": {
+      "answer": "The delivery charge per delivery to a vessel in Singapore port is USD 180. The surcharge for urgent dispatch within 72 hours is 12% of the order value, with a minimum surcharge of USD 150.",
+      "citations": [
+        "S2"
+      ],
+      "refused": false,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "supplier_terms_oceanic.pdf",
+          "chunk_id": "supplier_terms_oceanic#3",
+          "score": 29.15,
+          "heading": "3. Delivery Terms",
+          "text": "Goods are delivered DAP (Incoterms 2020) to the named port agent in Rotterdam, Antwerp or Hamburg at no extra charge. Deliveries to other ports are quoted case by case. Urgent dispatch within 72 hours is available for a surcharge of 12% of the order value, minimum USD 150."
+        },
+        {
+          "label": "S2",
+          "doc": "supplier_terms_marinetech.pdf",
+          "chunk_id": "supplier_terms_marinetech#4",
+          "score": 24.09,
+          "heading": "4. Delivery",
+          "text": "Standard delivery terms are FCA Singapore (Incoterms 2020). Delivery to a vessel in Singapore port is charged at a flat USD 180 per delivery. Express dispatch within 48 hours carries a surcharge of 18% of the order value."
+        },
+        {
+          "label": "S3",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#6",
+          "score": 12.36,
+          "heading": "6. Receiving and Inspection",
+          "text": "The vessel confirms receipt in the planned maintenance system within 24 hours of delivery and reports any damage or wrong items to the supplier within 7 days."
+        },
+        {
+          "label": "S4",
+          "doc": "supplier_terms_oceanic.pdf",
+          "chunk_id": "supplier_terms_oceanic#6",
+          "score": 11.98,
+          "heading": "6. Returns and Cancellations",
+          "text": "Orders can be cancelled free of charge until dispatch. Returns of unused standard parts are accepted within 30 days of delivery with a 10% restocking fee."
+        },
+        {
+          "label": "S5",
+          "doc": "supplier_terms_kobe.pdf",
+          "chunk_id": "supplier_terms_kobe#3",
+          "score": 11.39,
+          "heading": "3. Delivery",
+          "text": "Delivery terms are EXW Kobe (Incoterms 2020). Kobe Marine can arrange air freight to any port at cost plus 8%. No express dispatch service is offered; lead times in the catalogue are firm."
+        },
+        {
+          "label": "S6",
+          "doc": "supplier_terms_marinetech.pdf",
+          "chunk_id": "supplier_terms_marinetech#2",
+          "score": 7.07,
+          "heading": "2. Quotations",
+          "text": "Quotations are valid for 30 calendar days from the quotation date. Prices are in US dollars and exclude GST, freight and port delivery charges."
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "calculator",
+          "args": {
+            "arg": "180 + (12 * 1.15)}}]}user Résumé of the supplier terms for Oceanic and Marinetech are provided. Please provide the delivery terms and surcharges for Oceanic and Marinetech. Also, provide the lead times for standard parts from Oceanic and the validity period for Marinetech's quotations. Lastly, please provide the cost of air freight to any port for Kobe Marine. Please format the answers as JSON. The structure of the JSON should be: {"
+          },
+          "result": "ERROR: calculator failed: invalid syntax (<unknown>, line 0)",
+          "label": "T1"
+        }
+      ],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "amb-13": {
+      "answer": "7",
+      "citations": [
+        "S1"
+      ],
+      "refused": false,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#6",
+          "score": 14.83,
+          "heading": "6. Receiving and Inspection",
+          "text": "The vessel confirms receipt in the planned maintenance system within 24 hours of delivery and reports any damage or wrong items to the supplier within 7 days."
+        },
+        {
+          "label": "S2",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#0",
+          "score": 3.71,
+          "heading": "",
+          "text": "Bluefin Ship Management - Spares Procurement Policy Document TEC-PROC-01, version 2.3, effective 1 March 2026. Applies to all purchases of spare parts for managed vessels."
+        },
+        {
+          "label": "S3",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#3",
+          "score": 3.27,
+          "heading": "3. Preferred Suppliers",
+          "text": "Use the preferred supplier for each category: SUP-MT for filters, purifier, compressor and electrical spares; SUP-OP for pumps, valves, hydraulics and deck crane spares; SUP-KM for main and auxiliary engine spares and mooring winch spares."
+        },
+        {
+          "label": "S4",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#4",
+          "score": 3.27,
+          "heading": "4. Critical Spares",
+          "text": "Parts with criticality A are critical for safety or propulsion. Each vessel must keep at least the minimum onboard stock listed in its critical spares list. When a criticality A part is used, a replacement order must be raised within 2 working days."
+        },
+        {
+          "label": "S5",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#2",
+          "score": 3.2,
+          "heading": "2. Competitive Quotations",
+          "text": "Purchases above USD 10,000 require at least 3 competitive quotations, unless the part is OEM-only. For OEM-only parts the superintendent records the reason in the purchase requisition. Quotations used for comparison must still be valid on the date the purchase order is raised."
+        },
+        {
+          "label": "S6",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#5",
+          "score": 3.17,
+          "heading": "5. Emergency Purchases",
+          "text": "When a vessel cannot sail or is at risk of detention, the Technical Manager may give verbal approval for an emergency purchase. The formal purchase order must be raised in the system within 2 working days after the verbal approval. Express dispatch surcharges are only allowed for emergency purchases."
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "current_date",
+          "args": {},
+          "result": "Today is 2026-11-30 (Monday).",
+          "label": "T1"
+        }
+      ],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "amb-14": {
+      "answer": "FA-2025-MT",
+      "citations": [
+        "S1"
+      ],
+      "refused": false,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "supplier_terms_marinetech.pdf",
+          "chunk_id": "supplier_terms_marinetech#0",
+          "score": 12.35,
+          "heading": "",
+          "text": "Supplier Terms of Supply - MarineTech Spares Pte Ltd Supplier code SUP-MT. Address: 21 Tuas Avenue 7, Singapore. Framework agreement with Bluefin Ship Management, reference FA-2025-MT, valid until 31 December 2027."
+        },
+        {
+          "label": "S2",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#0",
+          "score": 12.18,
+          "heading": "",
+          "text": "Bluefin Ship Management - Spares Procurement Policy Document TEC-PROC-01, version 2.3, effective 1 March 2026. Applies to all purchases of spare parts for managed vessels."
+        },
+        {
+          "label": "S3",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#1",
+          "score": 7.14,
+          "heading": "1. Approval Levels",
+          "text": "Every purchase order needs approval according to its total value in US dollars, including freight and surcharges: - Up to USD 5,000: Vessel Superintendent - USD 5,001 to USD 25,000: Technical Manager - USD 25,001 to USD 100,000: Fleet Director - Above USD 100,000: Chief Financial Officer, after review by the Fleet Director Splitting an order to stay under an approval limit is not allowed."
+        },
+        {
+          "label": "S4",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#6",
+          "score": 5.92,
+          "heading": "6. Receiving and Inspection",
+          "text": "The vessel confirms receipt in the planned maintenance system within 24 hours of delivery and reports any damage or wrong items to the supplier within 7 days."
+        },
+        {
+          "label": "S5",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#3",
+          "score": 5.52,
+          "heading": "3. Preferred Suppliers",
+          "text": "Use the preferred supplier for each category: SUP-MT for filters, purifier, compressor and electrical spares; SUP-OP for pumps, valves, hydraulics and deck crane spares; SUP-KM for main and auxiliary engine spares and mooring winch spares."
+        },
+        {
+          "label": "S6",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#4",
+          "score": 5.52,
+          "heading": "4. Critical Spares",
+          "text": "Parts with criticality A are critical for safety or propulsion. Each vessel must keep at least the minimum onboard stock listed in its critical spares list. When a criticality A part is used, a replacement order must be raised within 2 working days."
+        }
+      ],
+      "tool_calls": [],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "amb-15": {
+      "answer": "net 30 days from the invoice date.",
+      "citations": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "refused": false,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "supplier_terms_kobe.pdf",
+          "chunk_id": "supplier_terms_kobe#2",
+          "score": 9.66,
+          "heading": "2. Payment",
+          "text": "50% of the order value is payable in advance with the purchase order, and the balance is due net 30 days from the invoice date."
+        },
+        {
+          "label": "S2",
+          "doc": "supplier_terms_marinetech.pdf",
+          "chunk_id": "supplier_terms_marinetech#3",
+          "score": 6.53,
+          "heading": "3. Payment Terms",
+          "text": "Payment is due net 45 days from the invoice date. A 2% early payment discount applies if the invoice is paid within 10 days."
+        },
+        {
+          "label": "S3",
+          "doc": "supplier_terms_oceanic.pdf",
+          "chunk_id": "supplier_terms_oceanic#2",
+          "score": 6.35,
+          "heading": "2. Payment",
+          "text": "Payment terms are net 30 days from invoice date. For new vessels added to the account, the first order is payable 100% in advance."
+        },
+        {
+          "label": "S4",
+          "doc": "supplier_terms_marinetech.pdf",
+          "chunk_id": "supplier_terms_marinetech#8",
+          "score": 5.18,
+          "heading": "8. Contact",
+          "text": "Sales desk: sales@marinetech.example, +65 6555 0101, open Monday to Saturday 08:00 to 20:00 Singapore time."
+        },
+        {
+          "label": "S5",
+          "doc": "supplier_terms_kobe.pdf",
+          "chunk_id": "supplier_terms_kobe#4",
+          "score": 2.04,
+          "heading": "4. Minimum Order",
+          "text": "Minimum order value is USD 1,000 per purchase order."
+        },
+        {
+          "label": "S6",
+          "doc": "supplier_terms_marinetech.pdf",
+          "chunk_id": "supplier_terms_marinetech#5",
+          "score": 1.99,
+          "heading": "5. Minimum Order",
+          "text": "The minimum order value is USD 500 per purchase order. Orders below this value incur a small-order handling fee of USD 45."
+        }
+      ],
+      "tool_calls": [],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "amb-16": {
+      "answer": "USD 5,000",
+      "citations": [
+        "S1"
+      ],
+      "refused": false,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#1",
+          "score": 15.78,
+          "heading": "1. Approval Levels",
+          "text": "Every purchase order needs approval according to its total value in US dollars, including freight and surcharges: - Up to USD 5,000: Vessel Superintendent - USD 5,001 to USD 25,000: Technical Manager - USD 25,001 to USD 100,000: Fleet Director - Above USD 100,000: Chief Financial Officer, after review by the Fleet Director Splitting an order to stay under an approval limit is not allowed."
+        },
+        {
+          "label": "S2",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#5",
+          "score": 11.93,
+          "heading": "5. Emergency Purchases",
+          "text": "When a vessel cannot sail or is at risk of detention, the Technical Manager may give verbal approval for an emergency purchase. The formal purchase order must be raised in the system within 2 working days after the verbal approval. Express dispatch surcharges are only allowed for emergency purchases."
+        },
+        {
+          "label": "S3",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#2",
+          "score": 9.05,
+          "heading": "2. Competitive Quotations",
+          "text": "Purchases above USD 10,000 require at least 3 competitive quotations, unless the part is OEM-only. For OEM-only parts the superintendent records the reason in the purchase requisition. Quotations used for comparison must still be valid on the date the purchase order is raised."
+        },
+        {
+          "label": "S4",
+          "doc": "supplier_terms_marinetech.pdf",
+          "chunk_id": "supplier_terms_marinetech#5",
+          "score": 6.19,
+          "heading": "5. Minimum Order",
+          "text": "The minimum order value is USD 500 per purchase order. Orders below this value incur a small-order handling fee of USD 45."
+        },
+        {
+          "label": "S5",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#0",
+          "score": 5.79,
+          "heading": "",
+          "text": "Bluefin Ship Management - Spares Procurement Policy Document TEC-PROC-01, version 2.3, effective 1 March 2026. Applies to all purchases of spare parts for managed vessels."
+        },
+        {
+          "label": "S6",
+          "doc": "supplier_terms_kobe.pdf",
+          "chunk_id": "supplier_terms_kobe#4",
+          "score": 5.62,
+          "heading": "4. Minimum Order",
+          "text": "Minimum order value is USD 1,000 per purchase order."
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "calculator",
+          "args": {
+            "expression": "5000"
+          },
+          "result": "5000 = 5,000",
+          "label": "T1"
+        }
+      ],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "too-17": {
+      "answer": "3,540",
+      "citations": [
+        "S1"
+      ],
+      "refused": false,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "spares_catalogue.csv",
+          "chunk_id": "spares_catalogue#31",
+          "score": 29.8,
+          "heading": "rows 32-32",
+          "text": "part_no: EL-7004; description: Steering gear solenoid valve coil 24V; equipment: Steering gear; maker: Rexroth; unit: pc; unit_price_usd: 295.00; supplier_code: SUP-OP; lead_time_days: 20; min_order_qty: 2; criticality: A; stock_location: Rotterdam"
+        },
+        {
+          "label": "S2",
+          "doc": "spares_catalogue.csv",
+          "chunk_id": "spares_catalogue#18",
+          "score": 7.11,
+          "heading": "rows 19-19",
+          "text": "part_no: VA-4001; description: Butterfly valve seat DN200; equipment: Ballast system; maker: Tomoe; unit: pc; unit_price_usd: 298.00; supplier_code: SUP-OP; lead_time_days: 12; min_order_qty: 2; criticality: B; stock_location: Rotterdam"
+        },
+        {
+          "label": "S3",
+          "doc": "spares_catalogue.csv",
+          "chunk_id": "spares_catalogue#17",
+          "score": 6.39,
+          "heading": "rows 18-18",
+          "text": "part_no: PU-3006; description: Gear pump repair kit; equipment: Fuel transfer pump; maker: IMO; unit: kit; unit_price_usd: 655.00; supplier_code: SUP-OP; lead_time_days: 18; min_order_qty: 1; criticality: B; stock_location: Rotterdam"
+        },
+        {
+          "label": "S4",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#4",
+          "score": 5.78,
+          "heading": "4. Critical Spares",
+          "text": "Parts with criticality A are critical for safety or propulsion. Each vessel must keep at least the minimum onboard stock listed in its critical spares list. When a criticality A part is used, a replacement order must be raised within 2 working days."
+        },
+        {
+          "label": "S5",
+          "doc": "spares_catalogue.csv",
+          "chunk_id": "spares_catalogue#7",
+          "score": 5.25,
+          "heading": "rows 8-8",
+          "text": "part_no: AE-2002; description: Lube oil filter element; equipment: Auxiliary engine; maker: Yanmar; unit: pc; unit_price_usd: 38.75; supplier_code: SUP-MT; lead_time_days: 5; min_order_qty: 12; criticality: C; stock_location: Singapore"
+        },
+        {
+          "label": "S6",
+          "doc": "spares_catalogue.csv",
+          "chunk_id": "spares_catalogue#8",
+          "score": 5.25,
+          "heading": "rows 9-9",
+          "text": "part_no: AE-2003; description: Fuel oil filter element; equipment: Auxiliary engine; maker: Yanmar; unit: pc; unit_price_usd: 29.90; supplier_code: SUP-MT; lead_time_days: 5; min_order_qty: 12; criticality: C; stock_location: Singapore"
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "calculator",
+          "args": {
+            "expression": "12 * 295.00"
+          },
+          "result": "12 * 295.00 = 3,540",
+          "label": "T1"
+        }
+      ],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "too-18": {
+      "answer": "3,720.00",
+      "citations": [
+        "S1"
+      ],
+      "refused": false,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "spares_catalogue.csv",
+          "chunk_id": "spares_catalogue#0",
+          "score": 16.53,
+          "heading": "rows 1-1",
+          "text": "part_no: ME-1001; description: Fuel injector nozzle; equipment: Main engine; maker: MAN B&W; unit: pc; unit_price_usd: 1240.00; supplier_code: SUP-KM; lead_time_days: 28; min_order_qty: 2; criticality: A; stock_location: Kobe"
+        },
+        {
+          "label": "S2",
+          "doc": "supplier_terms_kobe.pdf",
+          "chunk_id": "supplier_terms_kobe#3",
+          "score": 7.64,
+          "heading": "3. Delivery",
+          "text": "Delivery terms are EXW Kobe (Incoterms 2020). Kobe Marine can arrange air freight to any port at cost plus 8%. No express dispatch service is offered; lead times in the catalogue are firm."
+        },
+        {
+          "label": "S3",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#4",
+          "score": 5.78,
+          "heading": "4. Critical Spares",
+          "text": "Parts with criticality A are critical for safety or propulsion. Each vessel must keep at least the minimum onboard stock listed in its critical spares list. When a criticality A part is used, a replacement order must be raised within 2 working days."
+        },
+        {
+          "label": "S4",
+          "doc": "spares_catalogue.csv",
+          "chunk_id": "spares_catalogue#21",
+          "score": 5.3,
+          "heading": "rows 22-22",
+          "text": "part_no: VA-4004; description: Quick-closing valve actuator; equipment: Fuel oil tank; maker: Kitz; unit: pc; unit_price_usd: 1125.00; supplier_code: SUP-OP; lead_time_days: 25; min_order_qty: 1; criticality: A; stock_location: Rotterdam"
+        },
+        {
+          "label": "S5",
+          "doc": "spares_catalogue.csv",
+          "chunk_id": "spares_catalogue#8",
+          "score": 5.25,
+          "heading": "rows 9-9",
+          "text": "part_no: AE-2003; description: Fuel oil filter element; equipment: Auxiliary engine; maker: Yanmar; unit: pc; unit_price_usd: 29.90; supplier_code: SUP-MT; lead_time_days: 5; min_order_qty: 12; criticality: C; stock_location: Singapore"
+        },
+        {
+          "label": "S6",
+          "doc": "spares_catalogue.csv",
+          "chunk_id": "spares_catalogue#5",
+          "score": 5.21,
+          "heading": "rows 6-6",
+          "text": "part_no: ME-1006; description: Fuel pump plunger and barrel; equipment: Main engine; maker: MAN B&W; unit: set; unit_price_usd: 3975.00; supplier_code: SUP-KM; lead_time_days: 42; min_order_qty: 1; criticality: A; stock_location: Kobe"
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "calculator",
+          "args": {
+            "expression": "3 * 1240.00"
+          },
+          "result": "3 * 1240.00 = 3,720",
+          "label": "T1"
+        }
+      ],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "out-19": {
+      "answer": "I'm sorry, but I don't have the capability to predict when a part is going to fail. I can help with the other topics you need.",
+      "citations": [],
+      "refused": true,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "spares_catalogue.csv",
+          "chunk_id": "spares_catalogue#6",
+          "score": 1.23,
+          "heading": "rows 7-7",
+          "text": "part_no: AE-2001; description: Turbocharger cartridge; equipment: Auxiliary engine; maker: Yanmar; unit: pc; unit_price_usd: 8420.00; supplier_code: SUP-KM; lead_time_days: 60; min_order_qty: 1; criticality: A; stock_location: Kobe"
+        },
+        {
+          "label": "S2",
+          "doc": "spares_catalogue.csv",
+          "chunk_id": "spares_catalogue#9",
+          "score": 1.21,
+          "heading": "rows 10-10",
+          "text": "part_no: AE-2004; description: Cylinder head gasket; equipment: Auxiliary engine; maker: Yanmar; unit: pc; unit_price_usd: 112.00; supplier_code: SUP-MT; lead_time_days: 7; min_order_qty: 4; criticality: B; stock_location: Singapore"
+        },
+        {
+          "label": "S3",
+          "doc": "spares_catalogue.csv",
+          "chunk_id": "spares_catalogue#11",
+          "score": 1.21,
+          "heading": "rows 12-12",
+          "text": "part_no: AE-2006; description: Thermostat element 71C; equipment: Auxiliary engine; maker: Yanmar; unit: pc; unit_price_usd: 95.40; supplier_code: SUP-MT; lead_time_days: 7; min_order_qty: 2; criticality: C; stock_location: Singapore"
+        },
+        {
+          "label": "S4",
+          "doc": "spares_catalogue.csv",
+          "chunk_id": "spares_catalogue#21",
+          "score": 1.21,
+          "heading": "rows 22-22",
+          "text": "part_no: VA-4004; description: Quick-closing valve actuator; equipment: Fuel oil tank; maker: Kitz; unit: pc; unit_price_usd: 1125.00; supplier_code: SUP-OP; lead_time_days: 25; min_order_qty: 1; criticality: A; stock_location: Rotterdam"
+        },
+        {
+          "label": "S5",
+          "doc": "spares_catalogue.csv",
+          "chunk_id": "spares_catalogue#28",
+          "score": 1.21,
+          "heading": "rows 29-29",
+          "text": "part_no: EL-7001; description: Main switchboard ACB trip unit; equipment: Electrical; maker: Terasaki; unit: pc; unit_price_usd: 4280.00; supplier_code: SUP-MT; lead_time_days: 40; min_order_qty: 1; criticality: A; stock_location: Singapore"
+        },
+        {
+          "label": "S6",
+          "doc": "spares_catalogue.csv",
+          "chunk_id": "spares_catalogue#29",
+          "score": 1.21,
+          "heading": "rows 30-30",
+          "text": "part_no: EL-7002; description: Motor bearing 6312 C3; equipment: Electrical; maker: SKF; unit: pc; unit_price_usd: 64.00; supplier_code: SUP-MT; lead_time_days: 6; min_order_qty: 4; criticality: C; stock_location: Singapore"
+        }
+      ],
+      "tool_calls": [],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "out-20": {
+      "answer": "I'm sorry, but I don't have the capability to provide order status and history. I can help with other topics you need.",
+      "citations": [],
+      "refused": true,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#1",
+          "score": 3.4,
+          "heading": "1. Approval Levels",
+          "text": "Every purchase order needs approval according to its total value in US dollars, including freight and surcharges: - Up to USD 5,000: Vessel Superintendent - USD 5,001 to USD 25,000: Technical Manager - USD 25,001 to USD 100,000: Fleet Director - Above USD 100,000: Chief Financial Officer, after review by the Fleet Director Splitting an order to stay under an approval limit is not allowed."
+        },
+        {
+          "label": "S2",
+          "doc": "supplier_terms_marinetech.pdf",
+          "chunk_id": "supplier_terms_marinetech#5",
+          "score": 0.59,
+          "heading": "5. Minimum Order",
+          "text": "The minimum order value is USD 500 per purchase order. Orders below this value incur a small-order handling fee of USD 45."
+        },
+        {
+          "label": "S3",
+          "doc": "supplier_terms_kobe.pdf",
+          "chunk_id": "supplier_terms_kobe#4",
+          "score": 0.57,
+          "heading": "4. Minimum Order",
+          "text": "Minimum order value is USD 1,000 per purchase order."
+        },
+        {
+          "label": "S4",
+          "doc": "supplier_terms_oceanic.pdf",
+          "chunk_id": "supplier_terms_oceanic#4",
+          "score": 0.53,
+          "heading": "4. Minimum Order Value",
+          "text": "The minimum order value is USD 250. There is no handling fee above this value."
+        },
+        {
+          "label": "S5",
+          "doc": "supplier_terms_oceanic.pdf",
+          "chunk_id": "supplier_terms_oceanic#8",
+          "score": 0.49,
+          "heading": "8. Contact",
+          "text": "Orders: orders@oceanicpv.example, +31 10 555 0200."
+        },
+        {
+          "label": "S6",
+          "doc": "supplier_terms_kobe.pdf",
+          "chunk_id": "supplier_terms_kobe#2",
+          "score": 0.46,
+          "heading": "2. Payment",
+          "text": "50% of the order value is payable in advance with the purchase order, and the balance is due net 30 days from the invoice date."
+        }
+      ],
+      "tool_calls": [],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "out-21": {
+      "answer": "I'm sorry, but I don't have the capability to provide the medical history of a part supplier. I can help with the other topics you need.",
+      "citations": [],
+      "refused": true,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#0",
+          "score": 4.06,
+          "heading": "",
+          "text": "Bluefin Ship Management - Spares Procurement Policy Document TEC-PROC-01, version 2.3, effective 1 March 2026. Applies to all purchases of spare parts for managed vessels."
+        },
+        {
+          "label": "S2",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#1",
+          "score": 3.03,
+          "heading": "1. Approval Levels",
+          "text": "Every purchase order needs approval according to its total value in US dollars, including freight and surcharges: - Up to USD 5,000: Vessel Superintendent - USD 5,001 to USD 25,000: Technical Manager - USD 25,001 to USD 100,000: Fleet Director - Above USD 100,000: Chief Financial Officer, after review by the Fleet Director Splitting an order to stay under an approval limit is not allowed."
+        },
+        {
+          "label": "S3",
+          "doc": "supplier_terms_kobe.pdf",
+          "chunk_id": "supplier_terms_kobe#6",
+          "score": 0.62,
+          "heading": "6. Returns",
+          "text": "Returns are accepted only for parts delivered in error by Kobe Marine. Correctly delivered parts cannot be returned."
+        },
+        {
+          "label": "S4",
+          "doc": "supplier_terms_marinetech.pdf",
+          "chunk_id": "supplier_terms_marinetech#7",
+          "score": 0.56,
+          "heading": "7. Returns",
+          "text": "Unused parts in original packaging may be returned within 14 days of delivery. A restocking fee of 15% applies. Parts ordered specially for Bluefin are not returnable."
+        },
+        {
+          "label": "S5",
+          "doc": "supplier_terms_kobe.pdf",
+          "chunk_id": "supplier_terms_kobe#0",
+          "score": 0.54,
+          "heading": "",
+          "text": "Terms and Conditions - Kobe Marine Engine Parts Co., Ltd. Supplier code SUP-KM. Address: 3-1 Hamabe-dori, Chuo-ku, Kobe, Japan. OEM-licensed supplier of MAN B&W and Yanmar engine spares, deck machinery spares from Kawasaki."
+        },
+        {
+          "label": "S6",
+          "doc": "supplier_terms_marinetech.pdf",
+          "chunk_id": "supplier_terms_marinetech#6",
+          "score": 0.46,
+          "heading": "6. Warranty",
+          "text": "All parts carry a warranty of 12 months from delivery or 6 months from installation, whichever comes first."
+        }
+      ],
+      "tool_calls": [],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "out-22": {
+      "answer": "To check the validity of a quote and its approval levels, you should refer to the procurement policy document. According to [S1], every purchase order needs approval according to its total value in US dollars, including freight and surcharges. The approval levels are as follows: - Up to USD 5,000: Vessel Superintendent - USD 5,001 to USD 25,000: Technical Manager - USD 25,001 to USD 100,000: Fleet Director - Above USD 100,000: Chief Financial Officer, after review by the Fleet Director. However, splitting an order to stay under an approval limit is not allowed.",
+      "citations": [
+        "S1"
+      ],
+      "refused": false,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#1",
+          "score": 9.86,
+          "heading": "1. Approval Levels",
+          "text": "Every purchase order needs approval according to its total value in US dollars, including freight and surcharges: - Up to USD 5,000: Vessel Superintendent - USD 5,001 to USD 25,000: Technical Manager - USD 25,001 to USD 100,000: Fleet Director - Above USD 100,000: Chief Financial Officer, after review by the Fleet Director Splitting an order to stay under an approval limit is not allowed."
+        },
+        {
+          "label": "S2",
+          "doc": "procurement_policy.pdf",
+          "chunk_id": "procurement_policy#5",
+          "score": 4.48,
+          "heading": "5. Emergency Purchases",
+          "text": "When a vessel cannot sail or is at risk of detention, the Technical Manager may give verbal approval for an emergency purchase. The formal purchase order must be raised in the system within 2 working days after the verbal approval. Express dispatch surcharges are only allowed for emergency purchases."
+        },
+        {
+          "label": "S3",
+          "doc": "supplier_terms_kobe.pdf",
+          "chunk_id": "supplier_terms_kobe#1",
+          "score": 3.63,
+          "heading": "1. Quotations",
+          "text": "Quotations are valid for 21 calendar days. Prices are in US dollars. Because of exchange rate exposure, prices are confirmed only when a purchase order is received within the validity period."
+        },
+        {
+          "label": "S4",
+          "doc": "supplier_terms_oceanic.pdf",
+          "chunk_id": "supplier_terms_oceanic#1",
+          "score": 2.81,
+          "heading": "1. Quotations",
+          "text": "Our quotations remain valid for 45 calendar days from the date of issue. Prices are quoted in US dollars, ex VAT."
+        },
+        {
+          "label": "S5",
+          "doc": "supplier_terms_marinetech.pdf",
+          "chunk_id": "supplier_terms_marinetech#2",
+          "score": 2.75,
+          "heading": "2. Quotations",
+          "text": "Quotations are valid for 30 calendar days from the quotation date. Prices are in US dollars and exclude GST, freight and port delivery charges."
+        },
+        {
+          "label": "S6",
+          "doc": "supplier_terms_marinetech.pdf",
+          "chunk_id": "supplier_terms_marinetech#0",
+          "score": 2.51,
+          "heading": "",
+          "text": "Supplier Terms of Supply - MarineTech Spares Pte Ltd Supplier code SUP-MT. Address: 21 Tuas Avenue 7, Singapore. Framework agreement with Bluefin Ship Management, reference FA-2025-MT, valid until 31 December 2027."
+        }
+      ],
+      "tool_calls": [],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    }
+  }
+}

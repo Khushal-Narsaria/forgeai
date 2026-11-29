@@ -1,0 +1,42 @@
+[
+  {
+    "tool": "csv_lookup",
+    "attach": false,
+    "rule": "no CSV documents, so a CSV lookup has nothing to read",
+    "model_vote": false,
+    "model_evidence": "",
+    "evidence_verified": false,
+    "brief_terms": [],
+    "model_reason": "The brief does not mention any CSV files containing relevant data."
+  },
+  {
+    "tool": "calculator",
+    "attach": false,
+    "rule": "not needed",
+    "model_vote": false,
+    "model_evidence": "",
+    "evidence_verified": false,
+    "brief_terms": [],
+    "model_reason": "The brief does not mention any need for computing answers."
+  },
+  {
+    "tool": "weather",
+    "attach": false,
+    "rule": "nothing in the brief mentions weather or sea/port conditions",
+    "model_vote": false,
+    "model_evidence": "",
+    "evidence_verified": false,
+    "brief_terms": [],
+    "model_reason": "The brief does not mention any need for weather information."
+  },
+  {
+    "tool": "current_date",
+    "attach": false,
+    "rule": "not needed",
+    "model_vote": false,
+    "model_evidence": "",
+    "evidence_verified": false,
+    "brief_terms": [],
+    "model_reason": "The brief does not mention any need for today's date in the context of the assistant's scope."
+  }
+]

@@ -1,0 +1,50 @@
+{
+  "changed_sentences": [
+    {
+      "old_text": "- Mumbai: INR 9,000 per night",
+      "covered_by": []
+    },
+    {
+      "old_text": "A: Probation is 3 months for all permanent shore roles.",
+      "covered_by": [
+        "mul-06"
+      ]
+    },
+    {
+      "old_text": "Claims must be submitted in ExpensePoint within 30 days of returning from the trip.",
+      "covered_by": []
+    },
+    {
+      "old_text": "Document HR-POL-04, version 3.2, effective 1 April 2026.",
+      "covered_by": [
+        "mul-07"
+      ]
+    },
+    {
+      "old_text": "Every permanent employee is entitled to 21 working days of paid annual leave per calendar year.",
+      "covered_by": [
+        "ans-18"
+      ]
+    },
+    {
+      "old_text": "Leave accrues at 1.75 days for each completed month of service.",
+      "covered_by": []
+    },
+    {
+      "old_text": "Up to 10 days of unused annual leave may be carried forward into the next calendar year.",
+      "covered_by": [
+        "amb-10",
+        "ans-04"
+      ]
+    }
+  ],
+  "new_sentences": [
+    "- Mumbai: INR 10,500 per night",
+    "A: Probation is 6 months for all permanent shore roles.",
+    "Claims must be submitted in ExpensePoint within 21 days of returning from the trip.",
+    "Document HR-POL-04, version 4.0, effective 1 January 2027.",
+    "Every permanent employee is entitled to 24 working days of paid annual leave per calendar year.",
+    "Leave accrues at 2 days for each completed month of service.",
+    "Up to 5 days of unused annual leave may be carried forward into the next calendar year."
+  ]
+}

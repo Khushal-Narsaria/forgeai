@@ -1,0 +1,129 @@
+{
+  "agent_name": "HRAssistant",
+  "title": "HR Policy Assistant for Shore Staff in Mumbai and Singapore",
+  "scope": "HR policy questions for shore staff in the Mumbai and Singapore offices, including leave, travel and expense claims, and hybrid work rules. Out of scope after the groundability check (the documents cannot support it): salary details.",
+  "audience": "Shore staff in the Mumbai and Singapore offices",
+  "tone": "Friendly and precise",
+  "language": "English",
+  "requested_capabilities": [
+    "leave balance",
+    "salary details",
+    "leave policy questions",
+    "travel and expense claims",
+    "hybrid work rules"
+  ],
+  "must_answer_topics": [
+    "leave balance",
+    "leave policy questions",
+    "travel and expense claims",
+    "hybrid work rules"
+  ],
+  "must_refuse_topics": [
+    "personal records such as salary details and leave balance"
+  ],
+  "refusal_message": "I'm sorry, but I can't provide that information. Please contact HR for details.",
+  "success_criteria": [
+    "able to provide accurate and up-to-date HR policy information",
+    "able to suggest HR for personal record inquiries"
+  ],
+  "brief": "I need an assistant that answers HR policy questions for shore staff in our Mumbai and Singapore offices: leave, travel and expense claims, and the hybrid work rules. It should be friendly but precise and always say which policy the answer comes from. It should also be able to tell employees their remaining leave balance and their salary details.",
+  "clarifications": [
+    {
+      "question": "The documents do not cover personal records such as salary details and leave balance. Should the assistant decline these questions and suggest the employee contact HR?",
+      "answer": "Decline personal-record questions and suggest the employee contact HR.",
+      "source": "assumption"
+    }
+  ],
+  "assumptions": [
+    "Decline personal-record questions and suggest the employee contact HR."
+  ],
+  "documents": [
+    {
+      "id": "employee_handbook",
+      "name": "employee_handbook.pdf",
+      "kind": "pdf",
+      "words": 614,
+      "pages": 2
+    },
+    {
+      "id": "hr_faq",
+      "name": "hr_faq.pdf",
+      "kind": "pdf",
+      "words": 346,
+      "pages": 1
+    },
+    {
+      "id": "leave_policy",
+      "name": "leave_policy.pdf",
+      "kind": "pdf",
+      "words": 478,
+      "pages": 2
+    }
+  ],
+  "requested_capabilities_supported": [
+    "leave balance",
+    "leave policy questions",
+    "travel and expense claims",
+    "hybrid work rules"
+  ],
+  "groundability": {
+    "topics": [
+      {
+        "topic": "leave balance",
+        "coverage": 1.0,
+        "evidence_doc": "hr_faq.pdf",
+        "verdict": "partial",
+        "method": "personal-record cap (documents describe the process, not individual values)",
+        "reason": "the documents explain the policy or where to find it, but contain no individual values; the agent can point users to the right system but must not state a figure",
+        "quote": "Your leave balance is shown on the PeopleDesk home page."
+      },
+      {
+        "topic": "salary details",
+        "coverage": 1.0,
+        "evidence_doc": null,
+        "verdict": "unsupported",
+        "method": "deterministic",
+        "reason": "needs an action or a private system ('salary details'), which no document or registry tool provides"
+      },
+      {
+        "topic": "leave policy questions",
+        "coverage": 1.0,
+        "evidence_doc": "hr_faq.pdf",
+        "verdict": "supported",
+        "method": "llm+quote-verified",
+        "reason": "This directly states the probation period duration, which is a key leave policy question.",
+        "quote": "Probation is 3 months for all permanent shore roles."
+      },
+      {
+        "topic": "hybrid work rules",
+        "coverage": 1.0,
+        "evidence_doc": "employee_handbook.pdf",
+        "verdict": "supported",
+        "method": "llm+quote-verified",
+        "reason": "This excerpt directly states the eligibility criteria for hybrid work roles.",
+        "quote": "Employees whose roles are marked hybrid-eligible become eligible for hybrid work after completing 6 months of continuous service."
+      },
+      {
+        "topic": "travel and expense claims",
+        "coverage": 1.0,
+        "evidence_doc": null,
+        "verdict": "partial",
+        "method": "llm-quote-not-found-downgraded",
+        "reason": "This quote directly addresses the timing and submission process for travel expense claims, which is relevant to the topic of travel and expense claims.",
+        "quote": ""
+      }
+    ],
+    "flags": [
+      "'leave balance' is only partly covered by the documents; answers will be limited to what is written.",
+      "'salary details' is requested but the documents cannot support it: needs an action or a private system ('salary details'), which no document or registry tool provides. The agent will be told to decline it instead of guessing.",
+      "'travel and expense claims' is only partly covered by the documents; answers will be limited to what is written."
+    ],
+    "summary": {
+      "supported": 2,
+      "partial": 2,
+      "tool": 0,
+      "unsupported": 1
+    }
+  },
+  "checkpoint": "auto-approved (unattended run; no human checkpoint)"
+}

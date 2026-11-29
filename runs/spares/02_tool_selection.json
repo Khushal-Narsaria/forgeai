@@ -1,0 +1,55 @@
+[
+  {
+    "tool": "csv_lookup",
+    "attach": true,
+    "rule": "model asked for it and the brief supports it",
+    "model_vote": true,
+    "model_evidence": "spares_catalogue.csv",
+    "evidence_verified": false,
+    "brief_terms": [
+      "catalog",
+      "catalogue",
+      "part",
+      "stock"
+    ],
+    "model_reason": "The assistant is designed to find spare parts in the catalogue by part number or description, which requires the use of csv_lookup to search the spares_catalogue.csv file."
+  },
+  {
+    "tool": "calculator",
+    "attach": true,
+    "rule": "model asked for it and the brief supports it",
+    "model_vote": true,
+    "model_evidence": "",
+    "evidence_verified": false,
+    "brief_terms": [
+      "calculate",
+      "cost of",
+      "total"
+    ],
+    "model_reason": "The assistant needs to calculate the total cost of an order, which requires the use of calculator."
+  },
+  {
+    "tool": "weather",
+    "attach": false,
+    "rule": "nothing in the brief mentions weather or sea/port conditions",
+    "model_vote": false,
+    "model_evidence": "",
+    "evidence_verified": false,
+    "brief_terms": [],
+    "model_reason": "The brief has nothing to do with weather."
+  },
+  {
+    "tool": "current_date",
+    "attach": true,
+    "rule": "model asked for it and the brief supports it",
+    "model_vote": true,
+    "model_evidence": "",
+    "evidence_verified": false,
+    "brief_terms": [
+      "still valid",
+      "today",
+      "validity"
+    ],
+    "model_reason": "The assistant needs to check whether a supplier's quote is still valid today, which requires the use of current_date to determine the validity period."
+  }
+]

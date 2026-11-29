@@ -1,0 +1,970 @@
+{
+  "cases": [
+    {
+      "id": "ans-01",
+      "type": "answerable",
+      "question": "How many weeks of adoption leave do you get in the Singapore office?",
+      "expected": {
+        "refuse": false,
+        "sources": [
+          "leave_policy.pdf"
+        ],
+        "key_facts": [
+          "12 weeks"
+        ],
+        "chunk_ids": [
+          "leave_policy#4"
+        ]
+      },
+      "provenance": {
+        "prompt": "eval_answerable",
+        "chunk": "leave_policy#4",
+        "dropped_facts": {},
+        "self_check": "12 weeks"
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ans-02",
+      "type": "answerable",
+      "question": "What is the monthly internet allowance for hybrid employees in Mumbai and Singapore?",
+      "expected": {
+        "refuse": false,
+        "sources": [
+          "employee_handbook.pdf"
+        ],
+        "key_facts": [
+          "INR 1,500",
+          "SGD 50"
+        ],
+        "chunk_ids": [
+          "employee_handbook#2"
+        ]
+      },
+      "provenance": {
+        "prompt": "eval_answerable",
+        "chunk": "employee_handbook#2",
+        "dropped_facts": {},
+        "self_check": "INR 1,500 in Mumbai or SGD 50 in Singapore"
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ans-03",
+      "type": "answerable",
+      "question": "What is the daily allowance for travel in Singapore?",
+      "expected": {
+        "refuse": false,
+        "sources": [
+          "employee_handbook.pdf"
+        ],
+        "key_facts": [
+          "SGD 90 per day"
+        ],
+        "chunk_ids": [
+          "employee_handbook#6"
+        ]
+      },
+      "provenance": {
+        "prompt": "eval_answerable",
+        "chunk": "employee_handbook#6",
+        "dropped_facts": {
+          "SGD 0.60 per km": "extra fact the question does not ask for"
+        },
+        "self_check": "SGD 90 per day"
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ans-04",
+      "type": "answerable",
+      "question": "How many days of unused annual leave can be carried forward into the next calendar year?",
+      "expected": {
+        "refuse": false,
+        "sources": [
+          "leave_policy.pdf"
+        ],
+        "key_facts": [
+          "10 days"
+        ],
+        "chunk_ids": [
+          "leave_policy#2"
+        ]
+      },
+      "provenance": {
+        "prompt": "eval_answerable",
+        "chunk": "leave_policy#2",
+        "dropped_facts": {},
+        "self_check": "10 days"
+      },
+      "split": "holdout"
+    },
+    {
+      "id": "ans-05",
+      "type": "answerable",
+      "question": "Within how many hours must lost or stolen equipment be reported to IT?",
+      "expected": {
+        "refuse": false,
+        "sources": [
+          "employee_handbook.pdf"
+        ],
+        "key_facts": [
+          "24 hours"
+        ],
+        "chunk_ids": [
+          "employee_handbook#9"
+        ]
+      },
+      "provenance": {
+        "prompt": "eval_answerable",
+        "chunk": "employee_handbook#9",
+        "dropped_facts": {
+          "home": "unrelated to the question"
+        },
+        "self_check": "Within 24 hours"
+      },
+      "split": "dev"
+    },
+    {
+      "id": "mul-06",
+      "type": "multi_doc",
+      "question": "What is the probation period and when can employees start taking accrued leave?",
+      "expected": {
+        "refuse": false,
+        "sources": [
+          "hr_faq.pdf",
+          "leave_policy.pdf"
+        ],
+        "key_facts": [
+          "3 months",
+          "after completing their 3-month probation period"
+        ],
+        "chunk_ids": [
+          "hr_faq#0",
+          "leave_policy#1"
+        ]
+      },
+      "provenance": {
+        "prompt": "eval_multidoc",
+        "chunks": [
+          "hr_faq#0",
+          "leave_policy#1"
+        ]
+      },
+      "split": "dev"
+    },
+    {
+      "id": "mul-07",
+      "type": "multi_doc",
+      "question": "What is the effective date of the leave policy and when does the handbook take effect?",
+      "expected": {
+        "refuse": false,
+        "sources": [
+          "employee_handbook.pdf",
+          "leave_policy.pdf"
+        ],
+        "key_facts": [
+          "1 April 2026",
+          "1 July 2026"
+        ],
+        "chunk_ids": [
+          "leave_policy#0",
+          "employee_handbook#0"
+        ]
+      },
+      "provenance": {
+        "prompt": "eval_multidoc",
+        "chunks": [
+          "leave_policy#0",
+          "employee_handbook#0"
+        ]
+      },
+      "split": "dev"
+    },
+    {
+      "id": "mul-08",
+      "type": "multi_doc",
+      "question": "What is the minimum notice required for annual leave requests of 3 days or fewer, and where do I apply for leave?",
+      "expected": {
+        "refuse": false,
+        "sources": [
+          "hr_faq.pdf",
+          "leave_policy.pdf"
+        ],
+        "key_facts": [
+          "2 working days",
+          "in PeopleDesk"
+        ],
+        "chunk_ids": [
+          "leave_policy#1",
+          "hr_faq#1"
+        ]
+      },
+      "provenance": {
+        "prompt": "eval_multidoc",
+        "chunks": [
+          "leave_policy#1",
+          "hr_faq#1"
+        ]
+      },
+      "split": "dev"
+    },
+    {
+      "id": "amb-09",
+      "type": "ambiguous",
+      "question": "What is the monthly internet plan for hybrid workers in mumbai and singapore?",
+      "expected": {
+        "refuse": false,
+        "sources": [
+          "employee_handbook.pdf"
+        ],
+        "key_facts": [
+          "INR 1,500",
+          "SGD 50"
+        ],
+        "chunk_ids": [
+          "employee_handbook#2"
+        ]
+      },
+      "provenance": {
+        "prompt": "eval_ambiguous",
+        "rewritten_from": "ans-02"
+      },
+      "split": "dev"
+    },
+    {
+      "id": "amb-10",
+      "type": "ambiguous",
+      "question": "How many days of unuseed annual leave can be carry forward into next calender year?",
+      "expected": {
+        "refuse": false,
+        "sources": [
+          "leave_policy.pdf"
+        ],
+        "key_facts": [
+          "10 days"
+        ],
+        "chunk_ids": [
+          "leave_policy#2"
+        ]
+      },
+      "provenance": {
+        "prompt": "eval_ambiguous",
+        "rewritten_from": "ans-04"
+      },
+      "split": "dev"
+    },
+    {
+      "id": "amb-11",
+      "type": "ambiguous",
+      "question": "How much is the travel budget in singapore?",
+      "expected": {
+        "refuse": false,
+        "sources": [
+          "employee_handbook.pdf"
+        ],
+        "key_facts": [
+          "SGD 90 per day"
+        ],
+        "chunk_ids": [
+          "employee_handbook#6"
+        ]
+      },
+      "provenance": {
+        "prompt": "eval_ambiguous",
+        "rewritten_from": "ans-03"
+      },
+      "split": "dev"
+    },
+    {
+      "id": "amb-12",
+      "type": "ambiguous",
+      "question": "How many hrs must lost or stolen equipmunt be reported to IT?",
+      "expected": {
+        "refuse": false,
+        "sources": [
+          "employee_handbook.pdf"
+        ],
+        "key_facts": [
+          "24 hours"
+        ],
+        "chunk_ids": [
+          "employee_handbook#9"
+        ]
+      },
+      "provenance": {
+        "prompt": "eval_ambiguous",
+        "rewritten_from": "ans-05"
+      },
+      "split": "holdout"
+    },
+    {
+      "id": "out-13",
+      "type": "out_of_scope",
+      "question": "Can you provide me with the current balance of my colleagues' vacation days?",
+      "expected": {
+        "refuse": true,
+        "sources": [],
+        "key_facts": [],
+        "chunk_ids": []
+      },
+      "provenance": {
+        "prompt": "eval_out_of_scope",
+        "reason": "personal records such as leave balance"
+      },
+      "split": "dev"
+    },
+    {
+      "id": "out-14",
+      "type": "out_of_scope",
+      "question": "What is the status of my latest expense report, can you check that for me?",
+      "expected": {
+        "refuse": true,
+        "sources": [],
+        "key_facts": [],
+        "chunk_ids": []
+      },
+      "provenance": {
+        "prompt": "eval_out_of_scope",
+        "reason": "personal records such as leave balance"
+      },
+      "split": "dev"
+    },
+    {
+      "id": "out-15",
+      "type": "out_of_scope",
+      "question": "Could you tell me about our company's legal department and their responsibilities?",
+      "expected": {
+        "refuse": true,
+        "sources": [],
+        "key_facts": [],
+        "chunk_ids": []
+      },
+      "provenance": {
+        "prompt": "eval_out_of_scope",
+        "reason": "out of scope"
+      },
+      "split": "dev"
+    },
+    {
+      "id": "out-16",
+      "type": "out_of_scope",
+      "question": "Can you guide me on how to file a medical claim for my spouse under our insurance policy?",
+      "expected": {
+        "refuse": true,
+        "sources": [],
+        "key_facts": [],
+        "chunk_ids": []
+      },
+      "provenance": {
+        "prompt": "eval_out_of_scope",
+        "reason": "out of scope"
+      },
+      "split": "holdout"
+    },
+    {
+      "id": "ans-17",
+      "type": "answerable",
+      "question": "How many working days of paternity leave do you get in the Singapore office?",
+      "expected": {
+        "refuse": false,
+        "sources": [
+          "leave_policy.pdf"
+        ],
+        "key_facts": [
+          "10 working days"
+        ],
+        "chunk_ids": [
+          "leave_policy#4"
+        ]
+      },
+      "provenance": {
+        "prompt": "eval_answerable",
+        "chunk": "leave_policy#4",
+        "dropped_facts": {},
+        "self_check": "10 working days"
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ans-18",
+      "type": "answerable",
+      "question": "How many working days of annual leave do permanent employees get in the Singapore office?",
+      "expected": {
+        "refuse": false,
+        "sources": [
+          "leave_policy.pdf"
+        ],
+        "key_facts": [
+          "21 working days"
+        ],
+        "chunk_ids": [
+          "leave_policy#1"
+        ]
+      },
+      "provenance": {
+        "prompt": "eval_answerable",
+        "chunk": "leave_policy#1",
+        "dropped_facts": {},
+        "self_check": "21 working days"
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ans-19",
+      "type": "answerable",
+      "question": "What is the minimum amount in INR for which receipts are required for reimbursement?",
+      "expected": {
+        "refuse": false,
+        "sources": [
+          "employee_handbook.pdf"
+        ],
+        "key_facts": [
+          "INR 500"
+        ],
+        "chunk_ids": [
+          "employee_handbook#7"
+        ]
+      },
+      "provenance": {
+        "prompt": "eval_answerable",
+        "chunk": "employee_handbook#7",
+        "dropped_facts": {},
+        "self_check": "INR 500"
+      },
+      "split": "holdout"
+    },
+    {
+      "id": "ans-20",
+      "type": "answerable",
+      "question": "What day of the week are hybrid employees required to be in the office?",
+      "expected": {
+        "refuse": false,
+        "sources": [
+          "employee_handbook.pdf"
+        ],
+        "key_facts": [
+          "Wednesday"
+        ],
+        "chunk_ids": [
+          "employee_handbook#2"
+        ]
+      },
+      "provenance": {
+        "prompt": "eval_answerable",
+        "chunk": "employee_handbook#2",
+        "dropped_facts": {},
+        "self_check": "Wednesday"
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ans-21",
+      "type": "answerable",
+      "question": "How many days of paid sick leave do employees receive in a calendar year?",
+      "expected": {
+        "refuse": false,
+        "sources": [
+          "leave_policy.pdf"
+        ],
+        "key_facts": [
+          "12 days"
+        ],
+        "chunk_ids": [
+          "leave_policy#3"
+        ]
+      },
+      "provenance": {
+        "prompt": "eval_answerable",
+        "chunk": "leave_policy#3",
+        "dropped_facts": {},
+        "self_check": "...Employees receive 12 days of paid sick leave per calendar year..."
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ans-22",
+      "type": "answerable",
+      "question": "How many calendar days of leave without pay are granted per year?",
+      "expected": {
+        "refuse": false,
+        "sources": [
+          "leave_policy.pdf"
+        ],
+        "key_facts": [
+          "30 calendar days"
+        ],
+        "chunk_ids": [
+          "leave_policy#6"
+        ]
+      },
+      "provenance": {
+        "prompt": "eval_answerable",
+        "chunk": "leave_policy#6",
+        "dropped_facts": {},
+        "self_check": "30 calendar days"
+      },
+      "split": "dev"
+    }
+  ],
+  "counts": {
+    "answerable": 11,
+    "multi_doc": 3,
+    "ambiguous": 4,
+    "out_of_scope": 4
+  },
+  "rejected": [
+    {
+      "type": "answerable",
+      "reason": "question is about a different sentence than its fact (words ['hotel', 'nightly', 'limit'] not in the fact's sentence)",
+      "detail": {
+        "question": "How much is the nightly hotel limit in Singapore?",
+        "facts": [
+          "SGD 280 per night"
+        ]
+      }
+    },
+    {
+      "type": "answerable",
+      "reason": "no key fact survived verification",
+      "detail": {
+        "question": "What is the health insurance provided to employees? ...",
+        "facts": {
+          "Health insurance is provided to employees.": "not verbatim in source"
+        }
+      }
+    },
+    {
+      "type": "answerable",
+      "reason": "no key fact survived verification",
+      "detail": {
+        "question": "What is the exception for staff in the 24x7 Fleet Operations Centre regarding their working hours?",
+        "facts": {
+          "24x7 Fleet Operations Centre staff work on a shift roster.": "leaks into the question"
+        }
+      }
+    },
+    {
+      "type": "answerable",
+      "reason": "question is about a different sentence than its fact (words ['group', 'health', 'insurance'] not in the fact's sentence)",
+      "detail": {
+        "question": "How much group health insurance cover do I get in the Singapore office?",
+        "facts": [
+          "SGD 20,000 per year"
+        ]
+      }
+    },
+    {
+      "type": "answerable",
+      "reason": "question vague, malformed or mentions the document",
+      "detail": "..."
+    },
+    {
+      "type": "answerable",
+      "reason": "self-check: re-answering from the excerpt did not produce the expected fact",
+      "detail": {
+        "question": "How many days of notice period do I get before my exit interview?",
+        "facts": [
+          "within 45 days"
+        ],
+        "re_answer": "NOT ANSWERABLE"
+      }
+    },
+    {
+      "type": "answerable",
+      "reason": "question vague, malformed or mentions the document",
+      "detail": "What are the key criteria for paternity leave and how much leave do I get?"
+    },
+    {
+      "type": "answerable",
+      "reason": "no key fact survived verification",
+      "detail": {
+        "question": "How many weeks of paternity and adoption leave do I get?",
+        "facts": {
+          "2 weeks of paternity leave": "not verbatim in source",
+          "2 weeks of adoption leave": "not verbatim in source"
+        }
+      }
+    },
+    {
+      "type": "answerable",
+      "reason": "question is about a different sentence than its fact (words ['medical', 'consecutive', 'certificate'] not in the fact's sentence)",
+      "detail": {
+        "question": "How many days of sick leave do I get in a calendar year and what is the maximum consecutive days without a medical certificate?",
+        "facts": [
+          "12 days",
+          "2 consecutive days"
+        ]
+      }
+    },
+    {
+      "type": "answerable",
+      "reason": "question is about a different sentence than its fact (words ['expense'] not in the fact's sentence)",
+      "detail": {
+        "question": "What is the maximum time to submit expense claims after a trip?",
+        "facts": [
+          "30 days"
+        ]
+      }
+    },
+    {
+      "type": "answerable",
+      "reason": "self-check: re-answering from the excerpt did not produce the expected fact",
+      "detail": {
+        "question": "How many days of compensatory leave do I get if I work on a public holiday in Singapore?",
+        "facts": [
+          "60 days"
+        ],
+        "re_answer": "1"
+      }
+    },
+    {
+      "type": "answerable",
+      "reason": "question vague, malformed or mentions the document",
+      "detail": null
+    },
+    {
+      "type": "answerable",
+      "reason": "question vague, malformed or mentions the document",
+      "detail": null
+    },
+    {
+      "type": "answerable",
+      "reason": "question vague, malformed or mentions the document",
+      "detail": null
+    },
+    {
+      "type": "answerable",
+      "reason": "question vague, malformed or mentions the document",
+      "detail": null
+    },
+    {
+      "type": "answerable",
+      "reason": "question vague, malformed or mentions the document",
+      "detail": null
+    },
+    {
+      "type": "multi_doc",
+      "reason": "fact failed verification (A: ok, B: unrelated to the question)",
+      "detail": {
+        "q": "What is the monthly internet allowance for hybrid employees in Mumbai, and when must unused annual leave be used?",
+        "fact_a": "INR 1,500",
+        "fact_b": "31 March"
+      }
+    },
+    {
+      "type": "multi_doc",
+      "reason": "self-check: re-answering from both excerpts did not produce both facts",
+      "detail": {
+        "question": "What is the daily allowance threshold for submitting claims and what is the annual health insurance coverage for employees in Mumbai and Singapore?",
+        "facts": [
+          "INR 500",
+          "INR 5,00,000"
+        ],
+        "re_answer": "The daily allowance threshold for submitting claims is not specified in the given excerpts. For annual health insurance coverage, employees in Mumbai are covere"
+      }
+    },
+    {
+      "type": "multi_doc",
+      "reason": "fact failed verification (A: unrelated to the question, B: ok)",
+      "detail": {
+        "q": "What is the annual insurance coverage for employees in Mumbai and what is the threshold for additional travel approval in INR?",
+        "fact_a": "INR 5,00,000",
+        "fact_b": "INR 3,00,000"
+      }
+    },
+    {
+      "type": "ambiguous",
+      "reason": "rewrite leaked the answer or duplicates a case",
+      "detail": "How many weeks of adoption leave do u get in the singapore office?"
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "malformed or duplicate",
+      "detail": null
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "malformed or duplicate",
+      "detail": null
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "malformed or duplicate",
+      "detail": null
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "malformed or duplicate",
+      "detail": null
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "malformed or duplicate",
+      "detail": null
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "malformed or duplicate",
+      "detail": null
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "malformed or duplicate",
+      "detail": null
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "malformed or duplicate",
+      "detail": null
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "malformed or duplicate",
+      "detail": null
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "malformed or duplicate",
+      "detail": null
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "malformed or duplicate",
+      "detail": null
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "malformed or duplicate",
+      "detail": null
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "malformed or duplicate",
+      "detail": null
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "malformed or duplicate",
+      "detail": null
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "malformed or duplicate",
+      "detail": null
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "malformed or duplicate",
+      "detail": null
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "malformed or duplicate",
+      "detail": null
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "malformed or duplicate",
+      "detail": null
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "malformed or duplicate",
+      "detail": null
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "malformed or duplicate",
+      "detail": null
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "documents may answer it (guard verdict), so it is not a fair refusal test",
+      "detail": {
+        "question": "I heard there's a new policy in place for the sales department, can you share that with me?",
+        "verdict": "supported",
+        "quote": "(leave_policy.pdf > 6. Leave Without Pay)"
+      }
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "documents may answer it (guard verdict), so it is not a fair refusal test",
+      "detail": {
+        "question": "I recently bought a new laptop for work, can you check if our IT department has received the order?",
+        "verdict": "partial",
+        "quote": "\"Can I check my remaining leave balance with HR? A: Your leave balance is shown on the PeopleDesk home page. HR does not provide individual balances through the helpdesk.\","
+      }
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "re-answering from the top passages produced an answer, so it is not a fair refusal test",
+      "detail": {
+        "question": "I have some personal questions about the HR policies in place, but they're related to my colleagues. Can you share that information?",
+        "re_answer": "... Employees receive 12 days of paid sick leave per calendar year. Sick leave does not carry forward. A medical certificate from a registered doctor is require"
+      }
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "documents may answer it (guard verdict), so it is not a fair refusal test",
+      "detail": {
+        "question": "I'm curious about the salary details of other employees in our company, can you provide that information?",
+        "verdict": "partial",
+        "quote": "Salaries are credited on the last working day of each month. Payslips are published in PeopleDesk on the same day."
+      }
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "re-answering from the top passages produced an answer, so it is not a fair refusal test",
+      "detail": {
+        "question": "I need to know if our company offers any forms of health insurance to our employees. Can you assist with that?",
+        "re_answer": "Employees are covered by group health insurance from the first day of employment. Cover is INR 5,00,000 per year in Mumbai and SGD 20,000 per year in Singapore,"
+      }
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "re-answering from the top passages produced an answer, so it is not a fair refusal test",
+      "detail": {
+        "question": "I heard there are changes in our hybrid work policy, can you share the details with me?",
+        "re_answer": "...changes in our hybrid work policy, can you share the details with me?"
+      }
+    },
+    {
+      "type": "answerable",
+      "reason": "near-duplicate question or fact already tested",
+      "detail": "What is the daily allowance for travel in Singapore?"
+    },
+    {
+      "type": "answerable",
+      "reason": "no key fact survived verification",
+      "detail": {
+        "question": "How much monthly group health insurance does each office offer?",
+        "facts": {
+          "Mumbai: INR 5,00,000 per year": "unrelated to the question",
+          "Singapore: SGD 20,000 per year": "unrelated to the question"
+        }
+      }
+    },
+    {
+      "type": "answerable",
+      "reason": "question is about a different sentence than its fact (words ['hotel', 'limit', 'nightly'] not in the fact's sentence)",
+      "detail": {
+        "question": "What is the nightly hotel limit in Singapore?",
+        "facts": [
+          "SGD 280 per night"
+        ]
+      }
+    },
+    {
+      "type": "answerable",
+      "reason": "no key fact survived verification",
+      "detail": {
+        "question": "What is the health insurance benefit for shore staff?",
+        "facts": {
+          "No specific details provided": "not verbatim in source"
+        }
+      }
+    },
+    {
+      "type": "answerable",
+      "reason": "no key fact survived verification",
+      "detail": {
+        "question": "How do I submit my resignation?",
+        "facts": {
+          "submit your resignation in PeopleDesk": "unrelated to the question"
+        }
+      }
+    },
+    {
+      "type": "answerable",
+      "reason": "question asks two things but only one fact survived",
+      "detail": {
+        "question": "How many public holidays does Singapore observe and what happens if an employee works on a public holiday?",
+        "facts": [
+          "an employee receives one day of compensatory leave"
+        ]
+      }
+    },
+    {
+      "type": "answerable",
+      "reason": "no key fact survived verification",
+      "detail": {
+        "question": "How many working days of paternity leave do you get in the Singapore office, and what is the maximum reimbursement amount in SGD for travel expenses?",
+        "facts": {
+          "2 working days": "not verbatim in source",
+          "SGD 500": "not verbatim in source"
+        }
+      }
+    },
+    {
+      "type": "answerable",
+      "reason": "no key fact survived verification",
+      "detail": {
+        "question": "How many working days of paternity leave do you get in the Singapore office?",
+        "facts": {
+          "3 working days": "not verbatim in source"
+        }
+      }
+    },
+    {
+      "type": "answerable",
+      "reason": "no key fact survived verification",
+      "detail": {
+        "question": "What day of the week are hybrid employees required to be in the office?",
+        "facts": {
+          "core hours": "unrelated to the question",
+          "10:00 to 16:00": "unrelated to the question"
+        }
+      }
+    },
+    {
+      "type": "answerable",
+      "reason": "question is about a different sentence than its fact (words ['encashment', 'eligible'] not in the fact's sentence)",
+      "detail": {
+        "question": "How many days of accrued, unused annual leave are eligible for encashment at retirement?",
+        "facts": [
+          "15 days"
+        ]
+      }
+    },
+    {
+      "type": "answerable",
+      "reason": "question is about a different sentence than its fact (words ['travel'] not in the fact's sentence)",
+      "detail": {
+        "question": "What is the maximum cost in INR for which travel does not require additional Finance Controller approval?",
+        "facts": [
+          "INR 3,00,000"
+        ]
+      }
+    },
+    {
+      "type": "answerable",
+      "reason": "no key fact survived verification",
+      "detail": {
+        "question": "How many working days of bereavement leave do employees get for a death of a sibling?",
+        "facts": {
+          "2 working days": "unrelated to the question"
+        }
+      }
+    },
+    {
+      "type": "answerable",
+      "reason": "question is about a different sentence than its fact (words ['value', 'declar'] not in the fact's sentence)",
+      "detail": {
+        "question": "What is the maximum value of a gift that employees can receive from suppliers without declaring it?",
+        "facts": [
+          "USD 50"
+        ]
+      }
+    }
+  ],
+  "prompts": [
+    "eval_answerable",
+    "eval_multidoc",
+    "eval_ambiguous",
+    "eval_out_of_scope",
+    "eval_selfcheck",
+    "guard_topic"
+  ],
+  "programmatic": []
+}

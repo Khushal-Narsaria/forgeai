@@ -1,0 +1,15 @@
+[
+  {
+    "case_id": "out-22",
+    "question": "How do I check the validity of a quote and its approval levels?",
+    "expected": [
+      "(refusal)"
+    ],
+    "answer": "To check the validity of a quote and its approval levels, you should refer to the procurement policy document. According to [S1], every purchase order needs approval according to its total value in US dollars, including freight and surcharges. The approval levels are as follows: - Up to USD 5,000: V",
+    "votes": [
+      "guard: supported",
+      "quote verified"
+    ],
+    "disputed": true
+  }
+]

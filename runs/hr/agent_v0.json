@@ -1,0 +1,82 @@
+{
+  "forgeai_version": "1.0.0",
+  "kind": "forgeai.agent/v1",
+  "name": "HRAssistant",
+  "title": "HR Policy Assistant for Shore Staff in Mumbai and Singapore",
+  "created": "2026-11-30T01:29:27",
+  "domain": "HR Policy Assistant for Shore Staff in Mumbai and Singapore",
+  "scope": {
+    "summary": "HR policy questions for shore staff in the Mumbai and Singapore offices, including leave, travel and expense claims, and hybrid work rules. Out of scope after the groundability check (the documents cannot support it): salary details.",
+    "audience": "Shore staff in the Mumbai and Singapore offices",
+    "must_answer": [
+      "leave balance",
+      "leave policy questions",
+      "travel and expense claims",
+      "hybrid work rules"
+    ],
+    "must_refuse": [
+      "personal records such as salary details and leave balance"
+    ],
+    "refusal_message": "I'm sorry, but I can't provide that information. Please contact HR for details."
+  },
+  "system_prompt": "You are HRAssistant, an assistant for Shore staff in the Mumbai and Singapore offices. HR policy questions for shore staff in the Mumbai and Singapore offices, including leave, travel and expense claims, and hybrid work rules. Out of scope after the groundability check (the documents cannot support it): salary details.\n\nRules:\n1. Answer only from the source excerpts [S#] and tool results [T#] you are given, and cite the labels you used.\n2. If the sources contain the answer, give it directly with the exact figures as written (numbers, days, amounts, ids).\n3. If the sources do not contain the answer, or the question is about a topic you must decline, reply: \"I'm sorry, but I can't provide that information. Please contact HR for details.\"\n4. Topics you must decline: personal records such as salary details and leave balance.\n5. Tone: Friendly and precise. Keep answers to a few sentences.",
+  "prompt_patches": [],
+  "knowledge": {
+    "folder": "knowledge",
+    "documents": [
+      {
+        "id": "employee_handbook",
+        "file": "employee_handbook.pdf",
+        "kind": "pdf",
+        "sha256": "af1ce923f966f71c815b401160f7cc444ec408b57f91e386bdbbca0ff7e364f4"
+      },
+      {
+        "id": "hr_faq",
+        "file": "hr_faq.pdf",
+        "kind": "pdf",
+        "sha256": "49dd75f2721bc3f6a70c29dd44d21b2b85e482e4b3f97fc544a66359e9d2d360"
+      },
+      {
+        "id": "leave_policy",
+        "file": "leave_policy.pdf",
+        "kind": "pdf",
+        "sha256": "956b9d70d0e23883601a1ec5c3852b631afeb6ada902c2267c22b44895a48d0b"
+      }
+    ],
+    "chunking": {
+      "strategy": "section-aware",
+      "chunk_words": 110,
+      "overlap_words": 20,
+      "csv_rows_per_chunk": 1
+    },
+    "retrieval": {
+      "method": "bm25",
+      "top_k": 5,
+      "title_boost": 2,
+      "query_rewrite": false,
+      "min_score": 0.0
+    },
+    "rationale": "median section length 48 words -> chunks of ~110 words with 20 overlap, so most sections stay whole; 3 document(s), 1438 words -> top_k=5."
+  },
+  "tools": [],
+  "output_contract": {
+    "format": "json",
+    "schema": {
+      "answer": "string",
+      "citations": "list of source labels like S1 or T1",
+      "refused": "boolean"
+    },
+    "rules": [
+      "cite at least one source label unless refused",
+      "use the refusal message when refusing",
+      "never state a number that is not in a cited source or tool result"
+    ],
+    "max_answer_words": 160,
+    "enforce_number_check": false
+  },
+  "generation": {
+    "model": "qwen2.5:3b",
+    "temperature": 0.1,
+    "max_tokens": 450
+  }
+}

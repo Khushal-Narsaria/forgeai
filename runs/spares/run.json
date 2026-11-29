@@ -1,0 +1,81 @@
+{
+  "finished": "2026-11-30T01:30:05",
+  "model": "qwen2.5:3b",
+  "judge_model": "qwen2.5:3b",
+  "interaction": "auto",
+  "source": "demo:spares",
+  "documents": 5,
+  "iterations": 2,
+  "stop_reason": "all dev cases pass",
+  "usage": {
+    "total_tokens": 261795,
+    "elapsed_s": 3.7,
+    "by_stage": {
+      "intake": {
+        "calls": 2,
+        "prompt": 2243,
+        "completion": 394,
+        "seconds": 0.0,
+        "cached": 2
+      },
+      "guard": {
+        "calls": 7,
+        "prompt": 4339,
+        "completion": 461,
+        "seconds": 0.0,
+        "cached": 7
+      },
+      "generate": {
+        "calls": 6,
+        "prompt": 3807,
+        "completion": 1053,
+        "seconds": 0.0,
+        "cached": 6
+      },
+      "evalgen": {
+        "calls": 77,
+        "prompt": 25017,
+        "completion": 3256,
+        "seconds": 0.0,
+        "cached": 77
+      },
+      "judge": {
+        "calls": 41,
+        "prompt": 5963,
+        "completion": 737,
+        "seconds": 0.0,
+        "cached": 41
+      },
+      "agent": {
+        "calls": 282,
+        "prompt": 204891,
+        "completion": 9634,
+        "seconds": 0.0,
+        "cached": 282
+      }
+    }
+  },
+  "final": {
+    "n": 22,
+    "passed": 21,
+    "pass_rate": 0.9545,
+    "ci95": [
+      0.782,
+      0.992
+    ],
+    "answerable_correct": 1.0,
+    "grounded_rate": 1.0,
+    "mean_fact_recall": 1.0,
+    "refusal_accuracy": 0.75,
+    "over_refusals": 0,
+    "by_type": {
+      "ambiguous": "4/4",
+      "answerable": "11/11",
+      "multi_doc": "1/1",
+      "out_of_scope": "3/4",
+      "tool": "2/2"
+    },
+    "disputed_tests": 1,
+    "pass_rate_if_disputed_tests_are_wrong": 1.0
+  }
+}

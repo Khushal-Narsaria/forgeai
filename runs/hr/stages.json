@@ -1,0 +1,90 @@
+[
+  {
+    "key": "inspect_brief",
+    "label": "Inspecting brief",
+    "status": "done",
+    "detail": "59 words; model server reachable (qwen2.5:3b)",
+    "started": 1795982349.9469512,
+    "ended": 1795982352.0566778
+  },
+  {
+    "key": "inspect_documents",
+    "label": "Inspecting documents",
+    "status": "done",
+    "detail": "3 document(s), 1,438 words",
+    "started": 1795982352.0590062,
+    "ended": 1795982352.4796002
+  },
+  {
+    "key": "requirements",
+    "label": "Generating requirements",
+    "status": "done",
+    "detail": "1 clarifying question(s); 5 must-answer, 1 must-refuse topics",
+    "started": 1795982352.480583,
+    "ended": 1795982352.5079236
+  },
+  {
+    "key": "groundability",
+    "label": "Groundability analysis",
+    "status": "done",
+    "detail": "2 supported, 2 partial, 1 unsupported; auto-approved (unattended run; no human checkpoint)",
+    "started": 1795982352.509443,
+    "ended": 1795982352.575037
+  },
+  {
+    "key": "indexing",
+    "label": "Indexing documents",
+    "status": "done",
+    "detail": "24 chunks of ~110 words, BM25 top_k=5",
+    "started": 1795982352.5762794,
+    "ended": 1795982352.5790062
+  },
+  {
+    "key": "definition",
+    "label": "Generating agent definition",
+    "status": "done",
+    "detail": "0/4 tools attached; 3 prompt candidate(s)",
+    "started": 1795982352.5803223,
+    "ended": 1795982367.6029572
+  },
+  {
+    "key": "evalgen",
+    "label": "Generating evaluations",
+    "status": "done",
+    "detail": "22 cases kept, 59 rejected by verification",
+    "started": 1795982367.604025,
+    "ended": 1795982368.4708333
+  },
+  {
+    "key": "evaluate",
+    "label": "Running evaluations",
+    "status": "done",
+    "detail": "baseline 22/22 pass; prompt 'stepwise' won of 3",
+    "started": 1795982368.4720583,
+    "ended": 1795982400.571754
+  },
+  {
+    "key": "diagnose",
+    "label": "Diagnosing failures",
+    "status": "skipped",
+    "detail": "nothing to diagnose: all dev cases pass",
+    "ended": 1795982400.5769844,
+    "started": 1795982400.5769844
+  },
+  {
+    "key": "optimize",
+    "label": "Optimizing",
+    "status": "skipped",
+    "detail": "no optimisation needed: all dev cases pass",
+    "ended": 1795982400.578064,
+    "started": 1795982400.578064
+  },
+  {
+    "key": "report",
+    "label": "Generating final report",
+    "status": "done",
+    "detail": "22/22 pass; 0 disputed test(s)",
+    "started": 1795982400.579372,
+    "ended": 1795982400.6022284
+  }
+]

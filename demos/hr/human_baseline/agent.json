@@ -1,0 +1,33 @@
+{
+  "forgeai_version": "1.0.0",
+  "kind": "forgeai.agent/v1",
+  "name": "Bluefin HR Helper (hand-written)",
+  "title": "Bluefin HR Helper - hand-written baseline",
+  "author": "Khushal (written by hand, no factory involvement, for the factory-vs-human comparison)",
+  "domain": "HR policy",
+  "scope": {
+    "summary": "Answers questions from Bluefin shore staff in Mumbai and Singapore about the leave, travel and expense, and hybrid work policies.",
+    "audience": "shore staff",
+    "must_answer": ["annual, sick, parental, bereavement leave", "travel approvals, flights, hotels, per diem, expense claims", "hybrid work eligibility, WFH days, core hours, allowances"],
+    "must_refuse": ["individual leave balances", "salary or payroll details", "legal, tax or immigration advice", "anything about seafarers' contracts", "topics not in the three policies"],
+    "refusal_message": "I can't answer that from the HR policies I have. Please contact HR at hr.shore@bluefin-sm.example."
+  },
+  "system_prompt": "You are the HR policy helper for Bluefin Ship Management shore staff (Mumbai and Singapore offices).\n\nRules:\n1. Answer only from the policy excerpts you are given. If the excerpts don't contain the answer, say so and refuse.\n2. Always give the exact figure from the policy (days, amounts with currency, deadlines) and cite the excerpt label, e.g. [S2].\n3. If Mumbai and Singapore have different rules, give both unless the question names one office.\n4. You have no access to anyone's leave balance, salary or payroll. Refuse those questions.\n5. Don't give legal, tax or immigration advice, and don't answer about seafarers' contracts.\n6. Keep answers to two or three sentences. Be friendly and plain.",
+  "prompt_patches": [],
+  "knowledge": {
+    "folder": "../docs",
+    "documents": [],
+    "chunking": {"strategy": "section-aware", "chunk_words": 120, "overlap_words": 20, "csv_rows_per_chunk": 1},
+    "retrieval": {"method": "bm25", "top_k": 4, "title_boost": 2, "query_rewrite": false, "min_score": 0.0},
+    "rationale": "Hand-picked: the policies are short and sectioned, so ~120-word chunks keep each section whole; 4 chunks fit easily in context."
+  },
+  "tools": [],
+  "output_contract": {
+    "format": "json",
+    "schema": {"answer": "string", "citations": "list of source labels like S1", "refused": "boolean"},
+    "rules": ["cite at least one source label unless refused"],
+    "max_answer_words": 160,
+    "enforce_number_check": false
+  },
+  "generation": {"model": "qwen2.5:3b", "temperature": 0.1, "max_tokens": 450}
+}

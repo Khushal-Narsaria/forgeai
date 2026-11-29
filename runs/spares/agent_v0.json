@@ -1,0 +1,133 @@
+{
+  "forgeai_version": "1.0.0",
+  "kind": "forgeai.agent/v1",
+  "name": "Vessel_Superintendent_Assistant",
+  "title": "Vessel Superintendents and Purchasing Team Assistant",
+  "created": "2026-11-30T01:30:04",
+  "domain": "Vessel Superintendents and Purchasing Team Assistant",
+  "scope": {
+    "summary": "This assistant is designed for vessel superintendents and purchasing teams to manage spare parts procurement, including finding parts by part number or description, checking prices, lead times, supplier terms, total order cost, quote validity, and approval levels. Out of scope after the groundability check (the documents cannot support it): part failure prediction; predict when a part is going to fail.",
+    "audience": "Vessel Superintendents and Purchasing Teams",
+    "must_answer": [
+      "find spare parts",
+      "check prices",
+      "lead times",
+      "supplier terms",
+      "total order cost",
+      "quote validity",
+      "approval levels"
+    ],
+    "must_refuse": [
+      "predict when a part is going to fail",
+      "legal advice",
+      "medical advice",
+      "personal data of other people",
+      "competitive quotations",
+      "emergency purchases",
+      "receiving and inspection",
+      "part failure prediction (not covered by the documents)"
+    ],
+    "refusal_message": "I'm sorry, but I don't have the capability to predict when a part is going to fail. I can help with the other topics you need."
+  },
+  "system_prompt": "You are Vessel_Superintendent_Assistant, designed for vessel superintendents and purchasing teams to manage spare parts procurement. Answer only using the source excerpts and tool results provided. Give exact figures as written. Decline only when the sources do not contain the answer or the topic is on the must-decline list: part failure prediction; predict when a part is going to fail; legal advice; personal data of other people; competitive quotations; emergency purchases; receiving and inspection; part failure prediction (not covered by the documents). If declined, respond with: I'm sorry, but I don't have the capability to predict when a part is going to fail. I can help with the other topics you need.\nCite the source labels (e.g. [S1]) that support each statement.",
+  "prompt_patches": [],
+  "knowledge": {
+    "folder": "knowledge",
+    "documents": [
+      {
+        "id": "procurement_policy",
+        "file": "procurement_policy.pdf",
+        "kind": "pdf",
+        "sha256": "1bcbe3b54f67caab99667a098967b7929f48e14136d58d9600271160ee63ad27"
+      },
+      {
+        "id": "spares_catalogue",
+        "file": "spares_catalogue.csv",
+        "kind": "csv",
+        "sha256": "6f67d78fef3d2ea33de39a92810e886999b8b8e95fa357930abbc5ba99f47e78"
+      },
+      {
+        "id": "supplier_terms_kobe",
+        "file": "supplier_terms_kobe.pdf",
+        "kind": "pdf",
+        "sha256": "6dfffab902572c456df07243beb01ed0bbaa27e62b42617c8a41810bc509be57"
+      },
+      {
+        "id": "supplier_terms_marinetech",
+        "file": "supplier_terms_marinetech.pdf",
+        "kind": "pdf",
+        "sha256": "036b39ed3d3ed33a15ad7c2d5d2e1ba93620d4f7dab47302ac72b8fb5e735c34"
+      },
+      {
+        "id": "supplier_terms_oceanic",
+        "file": "supplier_terms_oceanic.pdf",
+        "kind": "pdf",
+        "sha256": "1399cf6ea22476210bb612d03f2db861b7b0e74b1971dd91d90e79b96d9783f1"
+      }
+    ],
+    "chunking": {
+      "strategy": "section-aware",
+      "chunk_words": 110,
+      "overlap_words": 20,
+      "csv_rows_per_chunk": 1
+    },
+    "retrieval": {
+      "method": "bm25",
+      "top_k": 6,
+      "title_boost": 2,
+      "query_rewrite": false,
+      "min_score": 0.0
+    },
+    "rationale": "median section length 26 words -> chunks of ~110 words with 20 overlap, so most sections stay whole; 5 document(s), 1191 words -> top_k=6. CSV rows are indexed one row per chunk so a single record can be retrieved and cited."
+  },
+  "tools": [
+    {
+      "name": "csv_lookup",
+      "reason": "model asked for it and the brief supports it. The assistant is designed to find spare parts in the catalogue by part number or description, which requires the use of csv_lookup to search the spares_catalogue.csv file.",
+      "evidence": [
+        "catalog",
+        "catalogue",
+        "part",
+        "stock"
+      ]
+    },
+    {
+      "name": "calculator",
+      "reason": "model asked for it and the brief supports it. The assistant needs to calculate the total cost of an order, which requires the use of calculator.",
+      "evidence": [
+        "calculate",
+        "cost of",
+        "total"
+      ]
+    },
+    {
+      "name": "current_date",
+      "reason": "model asked for it and the brief supports it. The assistant needs to check whether a supplier's quote is still valid today, which requires the use of current_date to determine the validity period.",
+      "evidence": [
+        "still valid",
+        "today",
+        "validity"
+      ]
+    }
+  ],
+  "output_contract": {
+    "format": "json",
+    "schema": {
+      "answer": "string",
+      "citations": "list of source labels like S1 or T1",
+      "refused": "boolean"
+    },
+    "rules": [
+      "cite at least one source label unless refused",
+      "use the refusal message when refusing",
+      "never state a number that is not in a cited source or tool result"
+    ],
+    "max_answer_words": 160,
+    "enforce_number_check": false
+  },
+  "generation": {
+    "model": "qwen2.5:3b",
+    "temperature": 0.1,
+    "max_tokens": 450
+  }
+}

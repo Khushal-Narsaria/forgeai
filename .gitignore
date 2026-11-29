@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.cache/
+.uploads/
+scratch_runs/
+scratch_runs_*.log
+runs_demos.log
+.pytest_cache/
+ui/node_modules/
+.claude/settings.local.json
+.claude/

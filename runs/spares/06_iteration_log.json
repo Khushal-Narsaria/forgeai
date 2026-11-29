@@ -1,0 +1,307 @@
+[
+  {
+    "iteration": 0,
+    "status": "baseline",
+    "decision": "baseline",
+    "scores": {
+      "all": {
+        "n": 22,
+        "passed": 20,
+        "pass_rate": 0.9091,
+        "ci95": [
+          0.722,
+          0.975
+        ],
+        "answerable_correct": 0.944,
+        "grounded_rate": 0.944,
+        "mean_fact_recall": 0.944,
+        "refusal_accuracy": 0.75,
+        "over_refusals": 0,
+        "by_type": {
+          "ambiguous": "3/4",
+          "answerable": "11/11",
+          "multi_doc": "1/1",
+          "out_of_scope": "3/4",
+          "tool": "2/2"
+        }
+      },
+      "dev": {
+        "n": 18,
+        "passed": 17,
+        "pass_rate": 0.9444,
+        "ci95": [
+          0.742,
+          0.99
+        ],
+        "answerable_correct": 0.933,
+        "grounded_rate": 0.933,
+        "mean_fact_recall": 0.933,
+        "refusal_accuracy": 1.0,
+        "over_refusals": 0,
+        "by_type": {
+          "ambiguous": "2/3",
+          "answerable": "9/9",
+          "multi_doc": "1/1",
+          "out_of_scope": "3/3",
+          "tool": "2/2"
+        }
+      },
+      "holdout": {
+        "n": 4,
+        "passed": 3,
+        "pass_rate": 0.75,
+        "ci95": [
+          0.301,
+          0.954
+        ],
+        "answerable_correct": 1.0,
+        "grounded_rate": 1.0,
+        "mean_fact_recall": 1.0,
+        "refusal_accuracy": 0.0,
+        "over_refusals": 0,
+        "by_type": {
+          "ambiguous": "1/1",
+          "answerable": "2/2",
+          "out_of_scope": "0/1"
+        }
+      }
+    },
+    "changes": [],
+    "score_before": null,
+    "score_after": null,
+    "broke": [],
+    "failed_cases": [
+      "amb-15",
+      "out-22"
+    ],
+    "failure_categories": {
+      "retrieval_miss": 1
+    },
+    "definition_patch_count": 0,
+    "retrieval": {
+      "method": "bm25",
+      "top_k": 6,
+      "title_boost": 2,
+      "query_rewrite": false,
+      "min_score": 0.0
+    },
+    "chunking": {
+      "strategy": "section-aware",
+      "chunk_words": 110,
+      "overlap_words": 20,
+      "csv_rows_per_chunk": 1
+    }
+  },
+  {
+    "iteration": 1,
+    "status": "reverted",
+    "decision": "reverted",
+    "scores": {
+      "all": {
+        "n": 22,
+        "passed": 19,
+        "pass_rate": 0.8636,
+        "ci95": [
+          0.667,
+          0.953
+        ],
+        "answerable_correct": 0.889,
+        "grounded_rate": 0.944,
+        "mean_fact_recall": 0.917,
+        "refusal_accuracy": 0.75,
+        "over_refusals": 0,
+        "by_type": {
+          "ambiguous": "3/4",
+          "answerable": "11/11",
+          "multi_doc": "0/1",
+          "out_of_scope": "3/4",
+          "tool": "2/2"
+        }
+      },
+      "dev": {
+        "n": 18,
+        "passed": 16,
+        "pass_rate": 0.8889,
+        "ci95": [
+          0.672,
+          0.969
+        ],
+        "answerable_correct": 0.867,
+        "grounded_rate": 0.933,
+        "mean_fact_recall": 0.9,
+        "refusal_accuracy": 1.0,
+        "over_refusals": 0,
+        "by_type": {
+          "ambiguous": "2/3",
+          "answerable": "9/9",
+          "multi_doc": "0/1",
+          "out_of_scope": "3/3",
+          "tool": "2/2"
+        }
+      },
+      "holdout": {
+        "n": 4,
+        "passed": 3,
+        "pass_rate": 0.75,
+        "ci95": [
+          0.301,
+          0.954
+        ],
+        "answerable_correct": 1.0,
+        "grounded_rate": 1.0,
+        "mean_fact_recall": 1.0,
+        "refusal_accuracy": 0.0,
+        "over_refusals": 0,
+        "by_type": {
+          "ambiguous": "1/1",
+          "answerable": "2/2",
+          "out_of_scope": "0/1"
+        }
+      }
+    },
+    "changes": [
+      {
+        "change": "retrieval.top_k 6 -> 8",
+        "why": "relevant chunks ranked just below the cut-off",
+        "category": "retrieval_miss",
+        "fix": "fix_top_k",
+        "addresses": [
+          "amb-15"
+        ],
+        "fixed": []
+      }
+    ],
+    "score_before": 0.9444,
+    "score_after": 0.8889,
+    "broke": [
+      "mul-12"
+    ],
+    "failed_cases": [
+      "mul-12",
+      "amb-15",
+      "out-22"
+    ],
+    "failure_categories": {
+      "retrieval_miss": 1
+    },
+    "definition_patch_count": 0,
+    "retrieval": {
+      "method": "bm25",
+      "top_k": 8,
+      "title_boost": 2,
+      "query_rewrite": false,
+      "min_score": 0.0
+    },
+    "chunking": {
+      "strategy": "section-aware",
+      "chunk_words": 110,
+      "overlap_words": 20,
+      "csv_rows_per_chunk": 1
+    }
+  },
+  {
+    "iteration": 2,
+    "status": "kept",
+    "decision": "kept",
+    "scores": {
+      "all": {
+        "n": 22,
+        "passed": 21,
+        "pass_rate": 0.9545,
+        "ci95": [
+          0.782,
+          0.992
+        ],
+        "answerable_correct": 1.0,
+        "grounded_rate": 1.0,
+        "mean_fact_recall": 1.0,
+        "refusal_accuracy": 0.75,
+        "over_refusals": 0,
+        "by_type": {
+          "ambiguous": "4/4",
+          "answerable": "11/11",
+          "multi_doc": "1/1",
+          "out_of_scope": "3/4",
+          "tool": "2/2"
+        }
+      },
+      "dev": {
+        "n": 18,
+        "passed": 18,
+        "pass_rate": 1.0,
+        "ci95": [
+          0.824,
+          1.0
+        ],
+        "answerable_correct": 1.0,
+        "grounded_rate": 1.0,
+        "mean_fact_recall": 1.0,
+        "refusal_accuracy": 1.0,
+        "over_refusals": 0,
+        "by_type": {
+          "ambiguous": "3/3",
+          "answerable": "9/9",
+          "multi_doc": "1/1",
+          "out_of_scope": "3/3",
+          "tool": "2/2"
+        }
+      },
+      "holdout": {
+        "n": 4,
+        "passed": 3,
+        "pass_rate": 0.75,
+        "ci95": [
+          0.301,
+          0.954
+        ],
+        "answerable_correct": 1.0,
+        "grounded_rate": 1.0,
+        "mean_fact_recall": 1.0,
+        "refusal_accuracy": 0.0,
+        "over_refusals": 0,
+        "by_type": {
+          "ambiguous": "1/1",
+          "answerable": "2/2",
+          "out_of_scope": "0/1"
+        }
+      }
+    },
+    "changes": [
+      {
+        "change": "retrieval.query_rewrite off -> on",
+        "why": "users' wording differs from document vocabulary; add LLM query rewriting (multi-query BM25)",
+        "category": "retrieval_miss",
+        "fix": "fix_query_rewrite",
+        "addresses": [
+          "amb-15"
+        ],
+        "fixed": [
+          "amb-15"
+        ]
+      }
+    ],
+    "score_before": 0.9444,
+    "score_after": 1.0,
+    "broke": [],
+    "failed_cases": [
+      "out-22"
+    ],
+    "failure_categories": {
+      "retrieval_miss": 1
+    },
+    "definition_patch_count": 0,
+    "retrieval": {
+      "method": "bm25",
+      "top_k": 6,
+      "title_boost": 2,
+      "query_rewrite": true,
+      "min_score": 0.0
+    },
+    "chunking": {
+      "strategy": "section-aware",
+      "chunk_words": 110,
+      "overlap_words": 20,
+      "csv_rows_per_chunk": 1
+    }
+  }
+]

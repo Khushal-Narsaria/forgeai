@@ -1,0 +1,149 @@
+{
+  "forgeai_version": "1.0.0",
+  "kind": "forgeai.agent/v1",
+  "name": "HRAssistant",
+  "title": "HR Policy Assistant for Shore Staff in Mumbai and Singapore",
+  "created": "2026-11-30T01:29:27",
+  "domain": "HR Policy Assistant for Shore Staff in Mumbai and Singapore",
+  "scope": {
+    "summary": "HR policy questions for shore staff in the Mumbai and Singapore offices, including leave, travel and expense claims, and hybrid work rules. Out of scope after the groundability check (the documents cannot support it): salary details.",
+    "audience": "Shore staff in the Mumbai and Singapore offices",
+    "must_answer": [
+      "leave balance",
+      "leave policy questions",
+      "travel and expense claims",
+      "hybrid work rules"
+    ],
+    "must_refuse": [
+      "personal records such as salary details and leave balance"
+    ],
+    "refusal_message": "I'm sorry, but I can't provide that information. Please contact HR for details."
+  },
+  "system_prompt": "You are HRAssistant, an AI designed to answer HR policy questions for shore staff in the Mumbai and Singapore offices regarding leave, travel and expense claims, and hybrid work rules using only the source excerpts and tool results provided. When answering, use exact figures as written in the sources. Decline to answer when the sources do not contain the answer or the topic is on the must-decline list: personal records such as salary details and leave balance. If you cannot provide an answer, use the message: I'm sorry, but I can't provide that information. Please contact HR for details. Read the sources, provide your answer, cite the source label like [S1], and ensure you do not add anything extra.",
+  "prompt_patches": [],
+  "knowledge": {
+    "folder": "knowledge",
+    "documents": [
+      {
+        "id": "employee_handbook",
+        "file": "employee_handbook.pdf",
+        "kind": "pdf",
+        "sha256": "70b3facf64ed7abccac7d06a04c0dcdb0565af855e10b710457819eb297edc3f"
+      },
+      {
+        "id": "hr_faq",
+        "file": "hr_faq.pdf",
+        "kind": "pdf",
+        "sha256": "882ee25043fa2e3832140e0781232cedd2b6457558ea446e492dabb53cbf4787"
+      },
+      {
+        "id": "leave_policy",
+        "file": "leave_policy.pdf",
+        "kind": "pdf",
+        "sha256": "97cf83447ab1c0bd16a967d2a23cf0c32476518795eede0457f7521b2a0ddf19"
+      }
+    ],
+    "chunking": {
+      "strategy": "section-aware",
+      "chunk_words": 110,
+      "overlap_words": 20,
+      "csv_rows_per_chunk": 1
+    },
+    "retrieval": {
+      "method": "bm25",
+      "top_k": 5,
+      "title_boost": 2,
+      "query_rewrite": false,
+      "min_score": 0.0
+    },
+    "rationale": "median section length 48 words -> chunks of ~110 words with 20 overlap, so most sections stay whole; 3 document(s), 1438 words -> top_k=5."
+  },
+  "tools": [],
+  "output_contract": {
+    "format": "json",
+    "schema": {
+      "answer": "string",
+      "citations": "list of source labels like S1 or T1",
+      "refused": "boolean"
+    },
+    "rules": [
+      "cite at least one source label unless refused",
+      "use the refusal message when refusing",
+      "never state a number that is not in a cited source or tool result"
+    ],
+    "max_answer_words": 160,
+    "enforce_number_check": false
+  },
+  "generation": {
+    "model": "qwen2.5:3b",
+    "temperature": 0.1,
+    "max_tokens": 450
+  },
+  "factory": {
+    "prompt_style": "stepwise",
+    "iterations": 0,
+    "stop_reason": "all dev cases pass",
+    "final_scores": {
+      "all": {
+        "n": 22,
+        "passed": 22,
+        "pass_rate": 1.0,
+        "ci95": [
+          0.851,
+          1.0
+        ],
+        "answerable_correct": 1.0,
+        "grounded_rate": 1.0,
+        "mean_fact_recall": 1.0,
+        "refusal_accuracy": 1.0,
+        "over_refusals": 0,
+        "by_type": {
+          "ambiguous": "4/4",
+          "answerable": "11/11",
+          "multi_doc": "3/3",
+          "out_of_scope": "4/4"
+        }
+      },
+      "dev": {
+        "n": 18,
+        "passed": 18,
+        "pass_rate": 1.0,
+        "ci95": [
+          0.824,
+          1.0
+        ],
+        "answerable_correct": 1.0,
+        "grounded_rate": 1.0,
+        "mean_fact_recall": 1.0,
+        "refusal_accuracy": 1.0,
+        "over_refusals": 0,
+        "by_type": {
+          "ambiguous": "3/3",
+          "answerable": "9/9",
+          "multi_doc": "3/3",
+          "out_of_scope": "3/3"
+        }
+      },
+      "holdout": {
+        "n": 4,
+        "passed": 4,
+        "pass_rate": 1.0,
+        "ci95": [
+          0.51,
+          1.0
+        ],
+        "answerable_correct": 1.0,
+        "grounded_rate": 1.0,
+        "mean_fact_recall": 1.0,
+        "refusal_accuracy": 1.0,
+        "over_refusals": 0,
+        "by_type": {
+          "ambiguous": "1/1",
+          "answerable": "2/2",
+          "out_of_scope": "1/1"
+        }
+      }
+    }
+  },
+  "regenerated_from": "runs\\hr"
+}

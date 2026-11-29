@@ -1,0 +1,208 @@
+{
+  "agent_name": "Vessel_Superintendent_Assistant",
+  "title": "Vessel Superintendents and Purchasing Team Assistant",
+  "scope": "This assistant is designed for vessel superintendents and purchasing teams to manage spare parts procurement, including finding parts by part number or description, checking prices, lead times, supplier terms, total order cost, quote validity, and approval levels. Out of scope after the groundability check (the documents cannot support it): part failure prediction; predict when a part is going to fail.",
+  "audience": "Vessel Superintendents and Purchasing Teams",
+  "tone": "Professional and Efficient",
+  "language": "English",
+  "requested_capabilities": [
+    "find spare parts by part number or description",
+    "check prices of spare parts",
+    "check lead times for spare parts",
+    "compare supplier terms for spare parts",
+    "calculate total cost of an order",
+    "check quote validity for spare parts",
+    "determine approval level for purchase orders",
+    "predict when a part is going to fail"
+  ],
+  "must_answer_topics": [
+    "find spare parts",
+    "check prices",
+    "lead times",
+    "supplier terms",
+    "total order cost",
+    "quote validity",
+    "approval levels"
+  ],
+  "must_refuse_topics": [
+    "predict when a part is going to fail",
+    "legal advice",
+    "medical advice",
+    "personal data of other people",
+    "competitive quotations",
+    "emergency purchases",
+    "receiving and inspection",
+    "part failure prediction (not covered by the documents)"
+  ],
+  "refusal_message": "I'm sorry, but I don't have the capability to predict when a part is going to fail. I can help with the other topics you need.",
+  "success_criteria": [
+    "The assistant successfully handles all requested capabilities without exceeding the scope of the provided documents and documents' limitations."
+  ],
+  "brief": "Build an assistant for our vessel superintendents and purchasing team. They should be able to find spare parts in the catalogue by part number or description, check prices, lead times and which supplier stocks them, compare supplier terms like payment, warranty and quote validity, work out the total cost of an order, check whether a supplier's quote is still valid today, and tell them which approval level a purchase needs. It would also be great if it could predict when a part is going to fail.",
+  "clarifications": [
+    {
+      "question": "Should the assistant decline the request to predict when a part is going to fail, as the documents do not provide this information?",
+      "answer": "Predictions about part failure are not supported.",
+      "source": "assumption"
+    }
+  ],
+  "assumptions": [
+    "Predictions about part failure are not supported."
+  ],
+  "documents": [
+    {
+      "id": "procurement_policy",
+      "name": "procurement_policy.pdf",
+      "kind": "pdf",
+      "words": 306,
+      "pages": 1
+    },
+    {
+      "id": "spares_catalogue",
+      "name": "spares_catalogue.csv",
+      "kind": "csv",
+      "words": 205,
+      "columns": [
+        "part_no",
+        "description",
+        "equipment",
+        "maker",
+        "unit",
+        "unit_price_usd",
+        "supplier_code",
+        "lead_time_days",
+        "min_order_qty",
+        "criticality",
+        "stock_location"
+      ],
+      "rows": 36
+    },
+    {
+      "id": "supplier_terms_kobe",
+      "name": "supplier_terms_kobe.pdf",
+      "kind": "pdf",
+      "words": 195,
+      "pages": 1
+    },
+    {
+      "id": "supplier_terms_marinetech",
+      "name": "supplier_terms_marinetech.pdf",
+      "kind": "pdf",
+      "words": 243,
+      "pages": 1
+    },
+    {
+      "id": "supplier_terms_oceanic",
+      "name": "supplier_terms_oceanic.pdf",
+      "kind": "pdf",
+      "words": 242,
+      "pages": 1
+    }
+  ],
+  "requested_capabilities_supported": [
+    "find spare parts by part number or description",
+    "check prices of spare parts",
+    "check lead times for spare parts",
+    "compare supplier terms for spare parts",
+    "calculate total cost of an order",
+    "check quote validity for spare parts",
+    "determine approval level for purchase orders"
+  ],
+  "groundability": {
+    "topics": [
+      {
+        "topic": "check prices",
+        "coverage": 0.5,
+        "evidence_doc": null,
+        "verdict": "partial",
+        "method": "llm-quote-not-found-downgraded",
+        "reason": "Quotes are valid for 21 calendar days. Prices are in US dollars.",
+        "quote": ""
+      },
+      {
+        "topic": "lead times",
+        "coverage": 1.0,
+        "evidence_doc": "spares_catalogue.csv",
+        "verdict": "supported",
+        "method": "llm+quote-verified",
+        "reason": "The excerpt provides specific lead times for different parts, which is relevant to the topic of lead times.",
+        "quote": "part_no: AE-2003; description: Fuel oil filter element; equipment: Auxiliary engine; maker: Yanmar; unit: pc; unit_price_usd: 29.90; supplier_code: SUP-MT; lead_time_days: 5; min_order_qty: 12; criticality: C; stock_location: Singapore"
+      },
+      {
+        "topic": "supplier terms",
+        "coverage": 1.0,
+        "evidence_doc": "supplier_terms_marinetech.pdf",
+        "verdict": "supported",
+        "method": "llm+quote-verified",
+        "reason": "Payment terms and early payment discount details are provided.",
+        "quote": "Payment is due net 45 days from the invoice date. A 2% early payment discount applies if the invoice is paid within 10 days."
+      },
+      {
+        "topic": "quote validity",
+        "coverage": 0.5,
+        "evidence_doc": "supplier_terms_kobe.pdf",
+        "verdict": "supported",
+        "method": "llm+quote-verified",
+        "reason": "Quotations are valid for 21 calendar days.",
+        "quote": "Quotations are valid for 21 calendar days."
+      },
+      {
+        "topic": "approval levels",
+        "coverage": 1.0,
+        "evidence_doc": "procurement_policy.pdf",
+        "verdict": "supported",
+        "method": "llm+quote-verified",
+        "reason": "The excerpts provide specific approval levels for purchase orders.",
+        "quote": "Every purchase order needs approval according to its total value in US dollars, including freight and surcharges: - Up to USD 5,000: Vessel Superintendent - USD 5,001 to USD 25,000: Technical Manager - USD 25,001 to USD 100,000: Fleet Director - Above USD 100,000: Chief Financial Officer, after review by the Fleet Director"
+      },
+      {
+        "topic": "find spare parts",
+        "coverage": 0.67,
+        "evidence_doc": null,
+        "verdict": "partial",
+        "method": "llm-quote-not-found-downgraded",
+        "reason": "Contains information about critical spares and their handling.",
+        "quote": ""
+      },
+      {
+        "topic": "total order cost",
+        "coverage": 1.0,
+        "evidence_doc": null,
+        "verdict": "partial",
+        "method": "lexical-override (100% of topic words found)",
+        "reason": "None of the excerpts provide information about total order cost or any related details.",
+        "quote": ""
+      },
+      {
+        "topic": "part failure prediction",
+        "coverage": 0.33,
+        "evidence_doc": null,
+        "verdict": "unsupported",
+        "method": "deterministic",
+        "reason": "needs an action or a private system ('predict'), which no document or registry tool provides"
+      },
+      {
+        "topic": "predict when a part is going to fail",
+        "coverage": 0.25,
+        "evidence_doc": null,
+        "verdict": "unsupported",
+        "method": "deterministic",
+        "reason": "needs an action or a private system ('predict'), which no document or registry tool provides"
+      }
+    ],
+    "flags": [
+      "'check prices' is only partly covered by the documents; answers will be limited to what is written.",
+      "'find spare parts' is only partly covered by the documents; answers will be limited to what is written.",
+      "'total order cost' is only partly covered by the documents; answers will be limited to what is written.",
+      "'part failure prediction' is requested but the documents cannot support it: needs an action or a private system ('predict'), which no document or registry tool provides. The agent will be told to decline it instead of guessing.",
+      "'predict when a part is going to fail' is requested but the documents cannot support it: needs an action or a private system ('predict'), which no document or registry tool provides. The agent will be told to decline it instead of guessing."
+    ],
+    "summary": {
+      "supported": 4,
+      "partial": 3,
+      "tool": 0,
+      "unsupported": 2
+    }
+  },
+  "checkpoint": "auto-approved (unattended run; no human checkpoint)"
+}

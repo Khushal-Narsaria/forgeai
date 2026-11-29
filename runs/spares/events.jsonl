@@ -1,0 +1,76 @@
+{"t": "01:30:01", "stage": "inspect_brief", "msg": "--- Inspecting brief"}
+{"t": "01:30:03", "stage": "inspect_documents", "msg": "--- Inspecting documents"}
+{"t": "01:30:03", "stage": "inspect_documents", "msg": "5 document(s): procurement_policy.pdf (pdf, 306 words), spares_catalogue.csv (csv, 205 words), supplier_terms_kobe.pdf (pdf, 195 words), supplier_terms_marinetech.pdf (pdf, 243 words), supplier_terms_oceanic.pdf (pdf, 242 words)"}
+{"t": "01:30:03", "stage": "requirements", "msg": "--- Generating requirements"}
+{"t": "01:30:03", "stage": "requirements", "msg": "intake: drafting clarifying questions"}
+{"t": "01:30:03", "stage": "requirements", "msg": "intake: 1 question(s) for the requester (auto mode)"}
+{"t": "01:30:03", "stage": "requirements", "msg": "intake: writing requirements"}
+{"t": "01:30:03", "stage": "groundability", "msg": "--- Groundability analysis"}
+{"t": "01:30:04", "stage": "groundability", "msg": "guard: 'check prices' -> partial (llm-quote-not-found-downgraded)"}
+{"t": "01:30:04", "stage": "groundability", "msg": "guard: 'lead times' -> supported (llm+quote-verified)"}
+{"t": "01:30:04", "stage": "groundability", "msg": "guard: 'supplier terms' -> supported (llm+quote-verified)"}
+{"t": "01:30:04", "stage": "groundability", "msg": "guard: 'quote validity' -> supported (llm+quote-verified)"}
+{"t": "01:30:04", "stage": "groundability", "msg": "guard: 'approval levels' -> supported (llm+quote-verified)"}
+{"t": "01:30:04", "stage": "groundability", "msg": "guard: 'find spare parts' -> partial (llm-quote-not-found-downgraded)"}
+{"t": "01:30:04", "stage": "groundability", "msg": "guard: 'total order cost' -> partial (lexical-override (100% of topic words found))"}
+{"t": "01:30:04", "stage": "groundability", "msg": "guard: 'part failure prediction' -> unsupported (deterministic)"}
+{"t": "01:30:04", "stage": "groundability", "msg": "guard: 'predict when a part is going to fail' -> unsupported (deterministic)"}
+{"t": "01:30:04", "stage": "groundability", "msg": "requirements auto-approved (unattended run; no human checkpoint)"}
+{"t": "01:30:04", "stage": "indexing", "msg": "--- Indexing documents"}
+{"t": "01:30:04", "stage": "indexing", "msg": "retrieval: median section length 26 words -> chunks of ~110 words with 20 overlap, so most sections stay whole; 5 document(s), 1191 words -> top_k=6. CSV rows are indexed one row per chunk so a single record can be retrieved and cited."}
+{"t": "01:30:04", "stage": "definition", "msg": "--- Generating agent definition"}
+{"t": "01:30:04", "stage": "definition", "msg": "generate: tool csv_lookup: ATTACH - model asked for it and the brief supports it"}
+{"t": "01:30:04", "stage": "definition", "msg": "generate: tool calculator: ATTACH - model asked for it and the brief supports it"}
+{"t": "01:30:04", "stage": "definition", "msg": "generate: tool weather: skip - nothing in the brief mentions weather or sea/port conditions"}
+{"t": "01:30:04", "stage": "definition", "msg": "generate: tool current_date: ATTACH - model asked for it and the brief supports it"}
+{"t": "01:30:04", "stage": "definition", "msg": "generate: prompt candidate 'strict' (121 words, generated, 1 repair(s))"}
+{"t": "01:30:04", "stage": "definition", "msg": "generate: 'stepwise' draft 1 rejected: echoes the requirements block (refusal message:)"}
+{"t": "01:30:04", "stage": "definition", "msg": "generate: 'stepwise' draft 2 rejected: echoes the requirements block (refusal message:)"}
+{"t": "01:30:04", "stage": "definition", "msg": "generate: prompt candidate 'stepwise' (148 words, generated, 0 repair(s))"}
+{"t": "01:30:04", "stage": "definition", "msg": "generate: prompt candidate 'helpdesk' (126 words, generated, 1 repair(s))"}
+{"t": "01:30:04", "stage": "evalgen", "msg": "--- Generating evaluations"}
+{"t": "01:30:04", "stage": "evalgen", "msg": "evalgen: answerable questions"}
+{"t": "01:30:04", "stage": "evalgen", "msg": "evalgen: multi-document questions"}
+{"t": "01:30:04", "stage": "evalgen", "msg": "evalgen: ambiguous rewrites"}
+{"t": "01:30:04", "stage": "evalgen", "msg": "evalgen: out-of-scope questions"}
+{"t": "01:30:04", "stage": "evalgen", "msg": "evalgen: 22 cases kept {'answerable': 11, 'multi_doc': 1, 'ambiguous': 4, 'tool': 2, 'out_of_scope': 4}, 49 rejected by verification"}
+{"t": "01:30:04", "stage": "evaluate", "msg": "--- Running evaluations"}
+{"t": "01:30:04", "stage": "evaluate", "msg": "judge audit: 16/16 controls correct -> LLM judge ON"}
+{"t": "01:30:04", "stage": "evaluate", "msg": "prompt 'strict': 5/22 cases run, 5 passing (0s)"}
+{"t": "01:30:04", "stage": "evaluate", "msg": "prompt 'strict': 10/22 cases run, 10 passing (0s)"}
+{"t": "01:30:04", "stage": "evaluate", "msg": "prompt 'strict': 15/22 cases run, 14 passing (0s)"}
+{"t": "01:30:04", "stage": "evaluate", "msg": "prompt 'strict': 20/22 cases run, 19 passing (0s)"}
+{"t": "01:30:04", "stage": "evaluate", "msg": "prompt 'strict': 22/22 cases run, 20 passing (0s)"}
+{"t": "01:30:04", "stage": "evaluate", "msg": "prompt 'stepwise': 5/22 cases run, 5 passing (0s)"}
+{"t": "01:30:04", "stage": "evaluate", "msg": "prompt 'stepwise': 10/22 cases run, 10 passing (0s)"}
+{"t": "01:30:04", "stage": "evaluate", "msg": "prompt 'stepwise': 15/22 cases run, 14 passing (0s)"}
+{"t": "01:30:04", "stage": "evaluate", "msg": "prompt 'stepwise': 20/22 cases run, 19 passing (0s)"}
+{"t": "01:30:04", "stage": "evaluate", "msg": "prompt 'stepwise': 22/22 cases run, 20 passing (0s)"}
+{"t": "01:30:04", "stage": "evaluate", "msg": "prompt 'helpdesk': 5/22 cases run, 5 passing (0s)"}
+{"t": "01:30:04", "stage": "evaluate", "msg": "prompt 'helpdesk': 10/22 cases run, 10 passing (0s)"}
+{"t": "01:30:04", "stage": "evaluate", "msg": "prompt 'helpdesk': 15/22 cases run, 13 passing (0s)"}
+{"t": "01:30:04", "stage": "evaluate", "msg": "prompt 'helpdesk': 20/22 cases run, 18 passing (0s)"}
+{"t": "01:30:04", "stage": "evaluate", "msg": "prompt 'helpdesk': 22/22 cases run, 20 passing (0s)"}
+{"t": "01:30:04", "stage": "evaluate", "msg": "baseline: prompt 'strict' selected - dev 94%"}
+{"t": "01:30:04", "stage": "diagnose", "msg": "--- Diagnosing failures"}
+{"t": "01:30:04", "stage": "diagnose", "msg": "iteration 1 dev failures: retrieval_miss x1"}
+{"t": "01:30:04", "stage": "optimize", "msg": "--- Optimizing"}
+{"t": "01:30:04", "stage": "optimize", "msg": "fix: retrieval.top_k 6 -> 8"}
+{"t": "01:30:04", "stage": "optimize", "msg": "iter 1: 5/22 cases run, 5 passing (0s)"}
+{"t": "01:30:04", "stage": "optimize", "msg": "iter 1: 10/22 cases run, 10 passing (0s)"}
+{"t": "01:30:04", "stage": "optimize", "msg": "iter 1: 15/22 cases run, 13 passing (0s)"}
+{"t": "01:30:04", "stage": "optimize", "msg": "iter 1: 20/22 cases run, 18 passing (0s)"}
+{"t": "01:30:04", "stage": "optimize", "msg": "iter 1: 22/22 cases run, 19 passing (0s)"}
+{"t": "01:30:04", "stage": "optimize", "msg": "dev 94% -> 89%: reverted"}
+{"t": "01:30:04", "stage": "diagnose", "msg": "--- Diagnosing failures"}
+{"t": "01:30:04", "stage": "diagnose", "msg": "iteration 2 dev failures: retrieval_miss x1"}
+{"t": "01:30:04", "stage": "diagnose", "msg": "fix: retrieval.query_rewrite off -> on"}
+{"t": "01:30:04", "stage": "diagnose", "msg": "iter 2: 5/22 cases run, 5 passing (0s)"}
+{"t": "01:30:04", "stage": "diagnose", "msg": "iter 2: 10/22 cases run, 10 passing (0s)"}
+{"t": "01:30:04", "stage": "diagnose", "msg": "iter 2: 15/22 cases run, 15 passing (0s)"}
+{"t": "01:30:04", "stage": "diagnose", "msg": "iter 2: 20/22 cases run, 20 passing (0s)"}
+{"t": "01:30:04", "stage": "diagnose", "msg": "iter 2: 22/22 cases run, 21 passing (0s)"}
+{"t": "01:30:04", "stage": "diagnose", "msg": "dev 94% -> 100%: kept"}
+{"t": "01:30:05", "stage": "report", "msg": "--- Generating final report"}
+{"t": "01:30:05", "stage": "report", "msg": "dispute audit: out-22 (refusal test) guard=supported -> DISPUTED (documents answer it)"}
+{"t": "01:30:05", "stage": "report", "msg": "done: 21/22 pass - see REPORT.md"}

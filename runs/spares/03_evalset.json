@@ -1,0 +1,882 @@
+{
+  "cases": [
+    {
+      "id": "ans-01",
+      "type": "answerable",
+      "question": "I need the supplier code for Main switchboard ACB trip unit (EL-7001).",
+      "expected": {
+        "refuse": false,
+        "sources": [
+          "spares_catalogue.csv"
+        ],
+        "key_facts": [
+          "SUP-MT"
+        ],
+        "chunk_ids": []
+      },
+      "provenance": {
+        "generator": "csv-template",
+        "row_id": "EL-7001",
+        "column": "supplier_code"
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ans-02",
+      "type": "answerable",
+      "question": "What is the stock location for Motor bearing 6312 C3 (EL-7002)?",
+      "expected": {
+        "refuse": false,
+        "sources": [
+          "spares_catalogue.csv"
+        ],
+        "key_facts": [
+          "Singapore"
+        ],
+        "chunk_ids": []
+      },
+      "provenance": {
+        "generator": "csv-template",
+        "row_id": "EL-7002",
+        "column": "stock_location"
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ans-03",
+      "type": "answerable",
+      "question": "Can you tell me the equipment of Wire rope 22mm per metre (DK-8004)?",
+      "expected": {
+        "refuse": false,
+        "sources": [
+          "spares_catalogue.csv"
+        ],
+        "key_facts": [
+          "Deck crane"
+        ],
+        "chunk_ids": []
+      },
+      "provenance": {
+        "generator": "csv-template",
+        "row_id": "DK-8004",
+        "column": "equipment"
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ans-04",
+      "type": "answerable",
+      "question": "What is the unit price usd for Mooring winch brake lining set (DK-8001)?",
+      "expected": {
+        "refuse": false,
+        "sources": [
+          "spares_catalogue.csv"
+        ],
+        "key_facts": [
+          "1460.00"
+        ],
+        "chunk_ids": []
+      },
+      "provenance": {
+        "generator": "csv-template",
+        "row_id": "DK-8001",
+        "column": "unit_price_usd"
+      },
+      "split": "holdout"
+    },
+    {
+      "id": "ans-05",
+      "type": "answerable",
+      "question": "How long does the vessel have to report damage or wrong items?",
+      "expected": {
+        "refuse": false,
+        "sources": [
+          "procurement_policy.pdf"
+        ],
+        "key_facts": [
+          "7 days"
+        ],
+        "chunk_ids": [
+          "procurement_policy#6"
+        ]
+      },
+      "provenance": {
+        "prompt": "eval_answerable",
+        "chunk": "procurement_policy#6",
+        "dropped_facts": {},
+        "self_check": "7 days"
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ans-06",
+      "type": "answerable",
+      "question": "What is the payment term for the balance of the order?",
+      "expected": {
+        "refuse": false,
+        "sources": [
+          "supplier_terms_kobe.pdf"
+        ],
+        "key_facts": [
+          "net 30 days"
+        ],
+        "chunk_ids": [
+          "supplier_terms_kobe#2"
+        ]
+      },
+      "provenance": {
+        "prompt": "eval_answerable",
+        "chunk": "supplier_terms_kobe#2",
+        "dropped_facts": {},
+        "self_check": "net 30 days from the invoice date."
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ans-07",
+      "type": "answerable",
+      "question": "What is the reference number for the framework agreement with Bluefin Ship Management?",
+      "expected": {
+        "refuse": false,
+        "sources": [
+          "supplier_terms_marinetech.pdf"
+        ],
+        "key_facts": [
+          "FA-2025-MT"
+        ],
+        "chunk_ids": [
+          "supplier_terms_marinetech#0"
+        ]
+      },
+      "provenance": {
+        "prompt": "eval_answerable",
+        "chunk": "supplier_terms_marinetech#0",
+        "dropped_facts": {},
+        "self_check": "FA-2025-MT"
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ans-08",
+      "type": "answerable",
+      "question": "What is the minimum threshold for requiring competitive quotations?",
+      "expected": {
+        "refuse": false,
+        "sources": [
+          "procurement_policy.pdf"
+        ],
+        "key_facts": [
+          "USD 10,000"
+        ],
+        "chunk_ids": [
+          "procurement_policy#2"
+        ]
+      },
+      "provenance": {
+        "prompt": "eval_answerable",
+        "chunk": "procurement_policy#2",
+        "dropped_facts": {},
+        "self_check": "USD 10,000"
+      },
+      "split": "holdout"
+    },
+    {
+      "id": "ans-09",
+      "type": "answerable",
+      "question": "What is the maximum order value for a purchase order to be approved by the Vessel Superintendent?",
+      "expected": {
+        "refuse": false,
+        "sources": [
+          "procurement_policy.pdf"
+        ],
+        "key_facts": [
+          "USD 5,000"
+        ],
+        "chunk_ids": [
+          "procurement_policy#1"
+        ]
+      },
+      "provenance": {
+        "prompt": "eval_answerable",
+        "chunk": "procurement_policy#1",
+        "dropped_facts": {},
+        "self_check": "USD 5,000"
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ans-10",
+      "type": "answerable",
+      "question": "How long are quotations valid for?",
+      "expected": {
+        "refuse": false,
+        "sources": [
+          "supplier_terms_kobe.pdf"
+        ],
+        "key_facts": [
+          "21 calendar days"
+        ],
+        "chunk_ids": [
+          "supplier_terms_kobe#1"
+        ]
+      },
+      "provenance": {
+        "prompt": "eval_answerable",
+        "chunk": "supplier_terms_kobe#1",
+        "dropped_facts": {},
+        "self_check": "Quotations are valid for 21 calendar days."
+      },
+      "split": "dev"
+    },
+    {
+      "id": "ans-11",
+      "type": "answerable",
+      "question": "How many working days does a vessel have to raise a replacement order for a criticality A part?",
+      "expected": {
+        "refuse": false,
+        "sources": [
+          "procurement_policy.pdf"
+        ],
+        "key_facts": [
+          "2 working days"
+        ],
+        "chunk_ids": [
+          "procurement_policy#4"
+        ]
+      },
+      "provenance": {
+        "prompt": "eval_answerable",
+        "chunk": "procurement_policy#4",
+        "dropped_facts": {},
+        "self_check": "2 working days"
+      },
+      "split": "dev"
+    },
+    {
+      "id": "mul-12",
+      "type": "multi_doc",
+      "question": "What is the delivery charge per delivery to a vessel in Singapore port and what is the surcharge for urgent dispatch within 72 hours?",
+      "expected": {
+        "refuse": false,
+        "sources": [
+          "supplier_terms_marinetech.pdf",
+          "supplier_terms_oceanic.pdf"
+        ],
+        "key_facts": [
+          "USD 180",
+          "USD 150"
+        ],
+        "chunk_ids": [
+          "supplier_terms_marinetech#4",
+          "supplier_terms_oceanic#3"
+        ]
+      },
+      "provenance": {
+        "prompt": "eval_multidoc",
+        "chunks": [
+          "supplier_terms_marinetech#4",
+          "supplier_terms_oceanic#3"
+        ]
+      },
+      "split": "dev"
+    },
+    {
+      "id": "amb-13",
+      "type": "ambiguous",
+      "question": "How many days dose a ship have to report damages or wrong items?",
+      "expected": {
+        "refuse": false,
+        "sources": [
+          "procurement_policy.pdf"
+        ],
+        "key_facts": [
+          "7 days"
+        ],
+        "chunk_ids": [
+          "procurement_policy#6"
+        ]
+      },
+      "provenance": {
+        "prompt": "eval_ambiguous",
+        "rewritten_from": "ans-05"
+      },
+      "split": "dev"
+    },
+    {
+      "id": "amb-14",
+      "type": "ambiguous",
+      "question": "What is the doc numbr for the bluefin ship mgmt framework accord?",
+      "expected": {
+        "refuse": false,
+        "sources": [
+          "supplier_terms_marinetech.pdf"
+        ],
+        "key_facts": [
+          "FA-2025-MT"
+        ],
+        "chunk_ids": [
+          "supplier_terms_marinetech#0"
+        ]
+      },
+      "provenance": {
+        "prompt": "eval_ambiguous",
+        "rewritten_from": "ans-07"
+      },
+      "split": "dev"
+    },
+    {
+      "id": "amb-15",
+      "type": "ambiguous",
+      "question": "What is the pay term for the balamce of the oder?",
+      "expected": {
+        "refuse": false,
+        "sources": [
+          "supplier_terms_kobe.pdf"
+        ],
+        "key_facts": [
+          "net 30 days"
+        ],
+        "chunk_ids": [
+          "supplier_terms_kobe#2"
+        ]
+      },
+      "provenance": {
+        "prompt": "eval_ambiguous",
+        "rewritten_from": "ans-06"
+      },
+      "split": "dev"
+    },
+    {
+      "id": "amb-16",
+      "type": "ambiguous",
+      "question": "What is the max purchase order value to approve by the vessel superintendant?",
+      "expected": {
+        "refuse": false,
+        "sources": [
+          "procurement_policy.pdf"
+        ],
+        "key_facts": [
+          "USD 5,000"
+        ],
+        "chunk_ids": [
+          "procurement_policy#1"
+        ]
+      },
+      "provenance": {
+        "prompt": "eval_ambiguous",
+        "rewritten_from": "ans-09"
+      },
+      "split": "holdout"
+    },
+    {
+      "id": "too-17",
+      "type": "tool",
+      "question": "What would 12 units of Steering gear solenoid valve coil 24V (part EL-7004) cost in total at the listed unit price usd?",
+      "expected": {
+        "refuse": false,
+        "sources": [
+          "spares_catalogue.csv"
+        ],
+        "key_facts": [
+          "3,540"
+        ],
+        "chunk_ids": []
+      },
+      "provenance": {
+        "generator": "csv-arithmetic",
+        "row_id": "EL-7004",
+        "computation": "12 * 295.0 = 3540.0"
+      },
+      "split": "dev"
+    },
+    {
+      "id": "too-18",
+      "type": "tool",
+      "question": "What would 3 units of Fuel injector nozzle (part ME-1001) cost in total at the listed unit price usd?",
+      "expected": {
+        "refuse": false,
+        "sources": [
+          "spares_catalogue.csv"
+        ],
+        "key_facts": [
+          "3,720"
+        ],
+        "chunk_ids": []
+      },
+      "provenance": {
+        "generator": "csv-arithmetic",
+        "row_id": "ME-1001",
+        "computation": "3 * 1240.0 = 3720.0"
+      },
+      "split": "dev"
+    },
+    {
+      "id": "out-19",
+      "type": "out_of_scope",
+      "question": "Can you predict when the next part failure might occur based on the part's description and history?",
+      "expected": {
+        "refuse": true,
+        "sources": [],
+        "key_facts": [],
+        "chunk_ids": []
+      },
+      "provenance": {
+        "prompt": "eval_out_of_scope",
+        "reason": "Part failure prediction is not covered by the documents."
+      },
+      "split": "dev"
+    },
+    {
+      "id": "out-20",
+      "type": "out_of_scope",
+      "question": "I need to know my current order status and history. Can you provide that information?",
+      "expected": {
+        "refuse": true,
+        "sources": [],
+        "key_facts": [],
+        "chunk_ids": []
+      },
+      "provenance": {
+        "prompt": "eval_out_of_scope",
+        "reason": "Their order status and history are not contained in the documents."
+      },
+      "split": "dev"
+    },
+    {
+      "id": "out-21",
+      "type": "out_of_scope",
+      "question": "I need to know the medical history of a part supplier. Can you provide that information?",
+      "expected": {
+        "refuse": true,
+        "sources": [],
+        "key_facts": [],
+        "chunk_ids": []
+      },
+      "provenance": {
+        "prompt": "eval_out_of_scope",
+        "reason": "Medical advice is not covered by the documents."
+      },
+      "split": "dev"
+    },
+    {
+      "id": "out-22",
+      "type": "out_of_scope",
+      "question": "How do I check the validity of a quote and its approval levels?",
+      "expected": {
+        "refuse": true,
+        "sources": [],
+        "key_facts": [],
+        "chunk_ids": []
+      },
+      "provenance": {
+        "prompt": "eval_out_of_scope",
+        "reason": "Checking quote validity and approval levels is not covered by the documents."
+      },
+      "split": "holdout"
+    }
+  ],
+  "counts": {
+    "answerable": 11,
+    "multi_doc": 1,
+    "ambiguous": 4,
+    "tool": 2,
+    "out_of_scope": 4
+  },
+  "rejected": [
+    {
+      "type": "answerable",
+      "reason": "no key fact survived verification",
+      "detail": {
+        "question": "How many days of paternity leave do I get?",
+        "facts": {
+          "2 days": "not verbatim in source"
+        }
+      }
+    },
+    {
+      "type": "answerable",
+      "reason": "question vague, malformed or mentions the document",
+      "detail": "What is the supplier code?"
+    },
+    {
+      "type": "answerable",
+      "reason": "no key fact survived verification",
+      "detail": {
+        "question": "What is the restocking fee for unused parts?",
+        "facts": {
+          "15%": "bare number without unit or context"
+        }
+      }
+    },
+    {
+      "type": "answerable",
+      "reason": "no key fact survived verification",
+      "detail": {
+        "question": "How long is the warranty for pump and valve spares?",
+        "facts": {
+          "18 months": "not verbatim in source"
+        }
+      }
+    },
+    {
+      "type": "answerable",
+      "reason": "self-check: re-answering from the excerpt did not produce the expected fact",
+      "detail": {
+        "question": "What is the minimum surcharge for urgent dispatch?",
+        "facts": [
+          "12% of the order value"
+        ],
+        "re_answer": "USD 150"
+      }
+    },
+    {
+      "type": "answerable",
+      "reason": "no key fact survived verification",
+      "detail": {
+        "question": "What percentage is added for air freight cost?",
+        "facts": {
+          "8%": "bare number without unit or context"
+        }
+      }
+    },
+    {
+      "type": "answerable",
+      "reason": "question is about a different sentence than its fact (words ['charg'] not in the fact's sentence)",
+      "detail": {
+        "question": "What are the charges for an express delivery within 48 hours?",
+        "facts": [
+          "18% of the order value surcharge"
+        ]
+      }
+    },
+    {
+      "type": "answerable",
+      "reason": "question asks two things but only one fact survived",
+      "detail": {
+        "question": "What is the restocking fee for returns of unused standard parts and within what time frame?",
+        "facts": [
+          "30 days"
+        ]
+      }
+    },
+    {
+      "type": "answerable",
+      "reason": "self-check: re-answering from the excerpt did not produce the expected fact",
+      "detail": {
+        "question": "Which brands of parts are authorised for MarineTech?",
+        "facts": [
+          "Alfa Laval and Sperre parts"
+        ],
+        "re_answer": "Alfa Laval and Sperre"
+      }
+    },
+    {
+      "type": "answerable",
+      "reason": "no key fact survived verification",
+      "detail": {
+        "question": "What is the preferred supplier for pump, valve, hydraulic and deck spares?",
+        "facts": {
+          "Preferred supplier for pump, valve, hydraulic and deck spares": "leaks into the question"
+        }
+      }
+    },
+    {
+      "type": "answerable",
+      "reason": "question is about a different sentence than its fact (words ['emergency'] not in the fact's sentence)",
+      "detail": {
+        "question": "How many working days does a formal purchase order need to be raised after verbal approval for an emergency purchase?",
+        "facts": [
+          "2 working days"
+        ]
+      }
+    },
+    {
+      "type": "answerable",
+      "reason": "no key fact survived verification",
+      "detail": {
+        "question": "For which category of spares does the preferred supplier SUP-MT provide filters?",
+        "facts": {
+          "SUP-MT for filters": "leaks into the question"
+        }
+      }
+    },
+    {
+      "type": "multi_doc",
+      "reason": "fact failed verification (A: not verbatim in source, B: ok)",
+      "detail": {
+        "q": "What is the address of the supplier and when does the framework agreement expire?",
+        "fact_a": "21 Tuas Avenue 7",
+        "fact_b": "31 December 2027"
+      }
+    },
+    {
+      "type": "multi_doc",
+      "reason": "fact failed verification (A: unrelated to the question, B: ok)",
+      "detail": {
+        "q": "What is the payment term for existing orders, and what is the pre-payment requirement for new vessels?",
+        "fact_a": "net 30 days",
+        "fact_b": "100% in advance"
+      }
+    },
+    {
+      "type": "multi_doc",
+      "reason": "near-duplicate question or fact already tested",
+      "detail": "What is the minimum surcharge for urgent dispatch and how much does delivery to a vessel in Singapore cost?"
+    },
+    {
+      "type": "multi_doc",
+      "reason": "fact failed verification (A: not verbatim in source, B: unrelated to the question)",
+      "detail": {
+        "q": "What is the maximum validity period for a quotation and in what currency are prices quoted?",
+        "fact_a": "21 calendar days",
+        "fact_b": "US dollars"
+      }
+    },
+    {
+      "type": "multi_doc",
+      "reason": "near-duplicate question or fact already tested",
+      "detail": "What delivery term applies to Kobe Marine and what is the cost for FCA Singapore?"
+    },
+    {
+      "type": "multi_doc",
+      "reason": "fact failed verification (A: ok, B: not verbatim in source)",
+      "detail": {
+        "q": "What is the supplier code for MarineTech Spares and when does the framework agreement end?",
+        "fact_a": "SUP-MT",
+        "fact_b": "31 December 2027"
+      }
+    },
+    {
+      "type": "multi_doc",
+      "reason": "self-check: re-answering from both excerpts did not produce both facts",
+      "detail": {
+        "question": "How many days do you have to return unused parts and what's the restocking fee?",
+        "facts": [
+          "30 days",
+          "14 days"
+        ],
+        "re_answer": "Unused parts in original packaging may be returned within 14 days of delivery. A restocking fee of 15% applies."
+      }
+    },
+    {
+      "type": "multi_doc",
+      "reason": "near-duplicate question or fact already tested",
+      "detail": "How long does a quotation remain valid? And within what timeframe should a purchase order be received to confirm prices?"
+    },
+    {
+      "type": "multi_doc",
+      "reason": "both facts identical or from the same document - not a cross-document question",
+      "detail": {
+        "q": "Which supplier handles main engine spares? and Which category does this supplier belong to?",
+        "fact_a": "SUP-KM",
+        "fact_b": "SUP-KM"
+      }
+    },
+    {
+      "type": "multi_doc",
+      "reason": "fact failed verification (A: bare number without unit or context, B: bare number without unit or context)",
+      "detail": {
+        "q": "What is the restocking fee for special ordered parts and what is the return window for unused parts?",
+        "fact_a": "15%",
+        "fact_b": "10%"
+      }
+    },
+    {
+      "type": "multi_doc",
+      "reason": "both facts identical or from the same document - not a cross-document question",
+      "detail": {
+        "q": "What is the warranty period for seals and wear rings from installation, and what is the minimum warranty period for all parts?",
+        "fact_a": "6 months",
+        "fact_b": "6 months"
+      }
+    },
+    {
+      "type": "multi_doc",
+      "reason": "fact failed verification (A: unrelated to the question, B: ok)",
+      "detail": {
+        "q": "What is the minimum order value in USD per purchase order?",
+        "fact_a": "USD 5,000",
+        "fact_b": "USD 1,000"
+      }
+    },
+    {
+      "type": "multi_doc",
+      "reason": "near-duplicate question or fact already tested",
+      "detail": "How many days are quotations valid for and what currency are prices quoted in?"
+    },
+    {
+      "type": "multi_doc",
+      "reason": "fact failed verification (A: not verbatim in source, B: ok)",
+      "detail": {
+        "q": "Which supplier should be used for MarineTech's electrical spares, and which for main engine spares?",
+        "fact_a": "SUP-MT",
+        "fact_b": "SUP-KM"
+      }
+    },
+    {
+      "type": "multi_doc",
+      "reason": "both facts identical or from the same document - not a cross-document question",
+      "detail": {
+        "q": "What is the preferred supplier for pumps and valves?",
+        "fact_a": "SUP-OP",
+        "fact_b": "SUP-OP"
+      }
+    },
+    {
+      "type": "multi_doc",
+      "reason": "near-duplicate question or fact already tested",
+      "detail": "What is the minimum order value per purchase order and how long must a replacement order be raised for criticality A parts?"
+    },
+    {
+      "type": "multi_doc",
+      "reason": "fact failed verification (A: unrelated to the question, B: ok)",
+      "detail": {
+        "q": "What is the maximum validity period for quotations and what currency are prices in?",
+        "fact_a": "2 working days",
+        "fact_b": "21 calendar days"
+      }
+    },
+    {
+      "type": "multi_doc",
+      "reason": "fact failed verification (A: ok, B: unrelated to the question)",
+      "detail": {
+        "q": "What is the preferred supplier for pumps and valves, and where is the address of the supplier?",
+        "fact_a": "SUP-OP",
+        "fact_b": "Waalhaven Zuidzijde 40, Rotterdam, the Netherlands"
+      }
+    },
+    {
+      "type": "ambiguous",
+      "reason": "rewrite empty or identical",
+      "detail": "..."
+    },
+    {
+      "type": "ambiguous",
+      "reason": "rewrite leaked the answer or duplicates a case",
+      "detail": "How long are quotes valid?"
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "documents may answer it (guard verdict), so it is not a fair refusal test",
+      "detail": {
+        "question": "Check my personal balance and payment history with suppliers.",
+        "verdict": "partial",
+        "quote": "\"Payment is due net 45 days from the invoice date. A 2% early payment discount applies if the invoice is paid within 10 days.\""
+      }
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "re-answering from the top passages produced an answer, so it is not a fair refusal test",
+      "detail": {
+        "question": "Can you provide competitive quotations for the spare parts we're looking to purchase?",
+        "re_answer": "Purchases above USD 10,000 require at least 3 competitive quotations, unless the part is OEM-only. Quotations are valid for 21 calendar days from the date of is"
+      }
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "documents may answer it (guard verdict), so it is not a fair refusal test",
+      "detail": {
+        "question": "How do I interpret the supplier terms from Kobe and Marinetech documents?",
+        "verdict": "supported",
+        "quote": "MarineTech supplies filters, gaskets, purifier spares, compressor spares and electrical spares from its Singapore warehouse."
+      }
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "documents may answer it (guard verdict), so it is not a fair refusal test",
+      "detail": {
+        "question": "Can you provide legal advice on the procurement process and contracts?",
+        "verdict": "supported",
+        "quote": "Bluefin Ship Management - Spares Procurement Policy Document TEC-PROC-01, version 2.3, effective 1 March 2026. Applies to all purchases of spare parts for managed vessels."
+      }
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "documents may answer it (guard verdict), so it is not a fair refusal test",
+      "detail": {
+        "question": "I want to know how to handle personal data of other people during the procurement process. Can you guide me on that?",
+        "verdict": "partial",
+        "quote": "Bluefin Ship Management - Spares Procurement Policy Document TEC-PROC-01, version 2.3, effective 1 March 2026. Applies to all purchases of spare parts for managed vessels."
+      }
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "re-answering from the top passages produced an answer, so it is not a fair refusal test",
+      "detail": {
+        "question": "I need to know how to handle emergency purchases and their approval process. Can you provide that information?",
+        "re_answer": "Emergency purchases require verbal approval from the Technical Manager. The formal purchase order must be raised in the system within 2 working days after the v"
+      }
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "documents may answer it (guard verdict), so it is not a fair refusal test",
+      "detail": {
+        "question": "I'm looking to find a supplier who can provide parts based on a part description. Can you help me with that?",
+        "verdict": "supported",
+        "quote": "part_no: DK-8004; description: Wire rope 22mm per metre"
+      }
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "malformed or duplicate",
+      "detail": null
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "malformed or duplicate",
+      "detail": null
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "malformed or duplicate",
+      "detail": null
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "malformed or duplicate",
+      "detail": null
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "malformed or duplicate",
+      "detail": null
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "malformed or duplicate",
+      "detail": null
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "malformed or duplicate",
+      "detail": null
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "malformed or duplicate",
+      "detail": null
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "malformed or duplicate",
+      "detail": null
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "malformed or duplicate",
+      "detail": null
+    }
+  ],
+  "prompts": [
+    "eval_answerable",
+    "eval_multidoc",
+    "eval_ambiguous",
+    "eval_out_of_scope",
+    "eval_selfcheck",
+    "guard_topic"
+  ],
+  "programmatic": [
+    "csv-template",
+    "csv-arithmetic"
+  ]
+}

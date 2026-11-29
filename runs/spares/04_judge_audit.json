@@ -1,0 +1,110 @@
+{
+  "enabled": true,
+  "controls": 16,
+  "accuracy": 1.0,
+  "order_dependent": 0,
+  "by_kind": {
+    "positive": "6/6",
+    "wrong fact": "6/6",
+    "verbose + wrong number": "4/4"
+  },
+  "details": [
+    {
+      "kind": "positive",
+      "expected": true,
+      "got": true,
+      "why": "llm: yes in both orders, span verified"
+    },
+    {
+      "kind": "wrong fact",
+      "expected": false,
+      "got": false,
+      "why": "llm: no"
+    },
+    {
+      "kind": "verbose + wrong number",
+      "expected": false,
+      "got": false,
+      "why": "llm: no"
+    },
+    {
+      "kind": "positive",
+      "expected": true,
+      "got": true,
+      "why": "llm: yes in both orders, span verified"
+    },
+    {
+      "kind": "wrong fact",
+      "expected": false,
+      "got": false,
+      "why": "llm: no"
+    },
+    {
+      "kind": "verbose + wrong number",
+      "expected": false,
+      "got": false,
+      "why": "llm: no"
+    },
+    {
+      "kind": "positive",
+      "expected": true,
+      "got": true,
+      "why": "llm: yes in both orders, span verified"
+    },
+    {
+      "kind": "wrong fact",
+      "expected": false,
+      "got": false,
+      "why": "llm: no"
+    },
+    {
+      "kind": "positive",
+      "expected": true,
+      "got": true,
+      "why": "llm: yes in both orders, span verified"
+    },
+    {
+      "kind": "wrong fact",
+      "expected": false,
+      "got": false,
+      "why": "llm: no"
+    },
+    {
+      "kind": "verbose + wrong number",
+      "expected": false,
+      "got": false,
+      "why": "llm: no"
+    },
+    {
+      "kind": "positive",
+      "expected": true,
+      "got": true,
+      "why": "llm: yes in both orders, span verified"
+    },
+    {
+      "kind": "wrong fact",
+      "expected": false,
+      "got": false,
+      "why": "llm: no"
+    },
+    {
+      "kind": "verbose + wrong number",
+      "expected": false,
+      "got": false,
+      "why": "llm: no"
+    },
+    {
+      "kind": "positive",
+      "expected": true,
+      "got": true,
+      "why": "llm: yes in both orders, span verified"
+    },
+    {
+      "kind": "wrong fact",
+      "expected": false,
+      "got": false,
+      "why": "llm: no"
+    }
+  ],
+  "reason": "passed calibration"
+}

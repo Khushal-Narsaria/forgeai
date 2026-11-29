@@ -1,0 +1,37 @@
+part_no,description,equipment,maker,unit,unit_price_usd,supplier_code,lead_time_days,min_order_qty,criticality,stock_location
+ME-1001,Fuel injector nozzle,Main engine,MAN B&W,pc,1240.00,SUP-KM,28,2,A,Kobe
+ME-1002,Exhaust valve spindle,Main engine,MAN B&W,pc,6850.00,SUP-KM,45,1,A,Kobe
+ME-1003,Piston ring set (one cylinder),Main engine,MAN B&W,set,2310.00,SUP-KM,35,1,A,Kobe
+ME-1004,Cylinder liner O-ring kit,Main engine,MAN B&W,kit,186.50,SUP-MT,10,5,B,Singapore
+ME-1005,Starting air valve overhaul kit,Main engine,MAN B&W,kit,940.00,SUP-KM,30,1,A,Kobe
+ME-1006,Fuel pump plunger and barrel,Main engine,MAN B&W,set,3975.00,SUP-KM,42,1,A,Kobe
+AE-2001,Turbocharger cartridge,Auxiliary engine,Yanmar,pc,8420.00,SUP-KM,60,1,A,Kobe
+AE-2002,Lube oil filter element,Auxiliary engine,Yanmar,pc,38.75,SUP-MT,5,12,C,Singapore
+AE-2003,Fuel oil filter element,Auxiliary engine,Yanmar,pc,29.90,SUP-MT,5,12,C,Singapore
+AE-2004,Cylinder head gasket,Auxiliary engine,Yanmar,pc,112.00,SUP-MT,7,4,B,Singapore
+AE-2005,Connecting rod bearing shell pair,Auxiliary engine,Yanmar,pair,264.00,SUP-KM,21,2,B,Kobe
+AE-2006,Thermostat element 71C,Auxiliary engine,Yanmar,pc,95.40,SUP-MT,7,2,C,Singapore
+PU-3001,Centrifugal pump mechanical seal 45mm,Cooling SW pump,Shinko,pc,412.00,SUP-OP,14,2,B,Rotterdam
+PU-3002,Impeller bronze 280mm,Cooling SW pump,Shinko,pc,1580.00,SUP-OP,30,1,B,Rotterdam
+PU-3003,Wear ring set,Cooling SW pump,Shinko,set,226.00,SUP-OP,14,1,C,Rotterdam
+PU-3004,Ballast pump shaft sleeve,Ballast pump,Naniwa,pc,348.00,SUP-OP,21,1,B,Rotterdam
+PU-3005,Fire pump mechanical seal 38mm,Emergency fire pump,Shinko,pc,389.00,SUP-OP,14,2,A,Rotterdam
+PU-3006,Gear pump repair kit,Fuel transfer pump,IMO,kit,655.00,SUP-OP,18,1,B,Rotterdam
+VA-4001,Butterfly valve seat DN200,Ballast system,Tomoe,pc,298.00,SUP-OP,12,2,B,Rotterdam
+VA-4002,Globe valve repair kit DN50,Steam system,Kitz,kit,145.00,SUP-OP,10,2,C,Rotterdam
+VA-4003,Safety valve spring 10 bar,Air receiver,Herose,pc,176.00,SUP-OP,15,1,A,Rotterdam
+VA-4004,Quick-closing valve actuator,Fuel oil tank,Kitz,pc,1125.00,SUP-OP,25,1,A,Rotterdam
+PR-5001,Purifier bowl O-ring kit,Fuel oil purifier,Alfa Laval,kit,215.00,SUP-MT,8,2,B,Singapore
+PR-5002,Purifier vertical shaft bearing,Fuel oil purifier,Alfa Laval,pc,780.00,SUP-MT,20,1,A,Singapore
+PR-5003,Purifier gravity disc set,Fuel oil purifier,Alfa Laval,set,330.00,SUP-MT,12,1,B,Singapore
+CO-6001,Air compressor valve plate assembly,Main air compressor,Sperre,pc,690.00,SUP-MT,18,1,A,Singapore
+CO-6002,Compressor piston ring set,Main air compressor,Sperre,set,248.00,SUP-MT,14,1,B,Singapore
+CO-6003,Compressor unloader kit,Main air compressor,Sperre,kit,410.00,SUP-MT,16,1,B,Singapore
+EL-7001,Main switchboard ACB trip unit,Electrical,Terasaki,pc,4280.00,SUP-MT,40,1,A,Singapore
+EL-7002,Motor bearing 6312 C3,Electrical,SKF,pc,64.00,SUP-MT,6,4,C,Singapore
+EL-7003,Emergency light LED fitting,Electrical,Glamox,pc,138.00,SUP-MT,9,6,C,Singapore
+EL-7004,Steering gear solenoid valve coil 24V,Steering gear,Rexroth,pc,295.00,SUP-OP,20,2,A,Rotterdam
+DK-8001,Mooring winch brake lining set,Deck machinery,Kawasaki,set,1460.00,SUP-KM,32,1,A,Kobe
+DK-8002,Hydraulic hose assembly 1in 2m,Deck crane,Parker,pc,122.00,SUP-OP,8,4,B,Rotterdam
+DK-8003,Crane slewing bearing seal kit,Deck crane,Liebherr,kit,870.00,SUP-OP,28,1,B,Rotterdam
+DK-8004,Wire rope 22mm per metre,Deck crane,Bridon,m,18.40,SUP-OP,12,50,B,Rotterdam

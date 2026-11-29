@@ -1,0 +1,7 @@
+{
+  "created": "2026-11-30T01:30:01",
+  "source": "demo:spares",
+  "interaction": "auto",
+  "model": "qwen2.5:3b",
+  "status": "finished"
+}

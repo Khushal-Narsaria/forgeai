@@ -1,0 +1,90 @@
+[
+  {
+    "key": "inspect_brief",
+    "label": "Inspecting brief",
+    "status": "done",
+    "detail": "86 words; model server reachable (qwen2.5:3b)",
+    "started": 1795982401.4869192,
+    "ended": 1795982403.5772262
+  },
+  {
+    "key": "inspect_documents",
+    "label": "Inspecting documents",
+    "status": "done",
+    "detail": "5 document(s), 1,191 words",
+    "started": 1795982403.5787985,
+    "ended": 1795982403.9843066
+  },
+  {
+    "key": "requirements",
+    "label": "Generating requirements",
+    "status": "done",
+    "detail": "1 clarifying question(s); 8 must-answer, 7 must-refuse topics",
+    "started": 1795982403.9851096,
+    "ended": 1795982403.9929376
+  },
+  {
+    "key": "groundability",
+    "label": "Groundability analysis",
+    "status": "done",
+    "detail": "4 supported, 3 partial, 2 unsupported; auto-approved (unattended run; no human checkpoint)",
+    "started": 1795982403.9937885,
+    "ended": 1795982404.034148
+  },
+  {
+    "key": "indexing",
+    "label": "Indexing documents",
+    "status": "done",
+    "detail": "69 chunks of ~110 words, BM25 top_k=6",
+    "started": 1795982404.0350795,
+    "ended": 1795982404.0372636
+  },
+  {
+    "key": "definition",
+    "label": "Generating agent definition",
+    "status": "done",
+    "detail": "3/4 tools attached; 3 prompt candidate(s)",
+    "started": 1795982404.0382729,
+    "ended": 1795982404.0649958
+  },
+  {
+    "key": "evalgen",
+    "label": "Generating evaluations",
+    "status": "done",
+    "detail": "22 cases kept, 49 rejected by verification",
+    "started": 1795982404.066105,
+    "ended": 1795982404.3178601
+  },
+  {
+    "key": "evaluate",
+    "label": "Running evaluations",
+    "status": "done",
+    "detail": "baseline 20/22 pass; prompt 'strict' won of 3",
+    "started": 1795982404.318736,
+    "ended": 1795982404.6738071
+  },
+  {
+    "key": "diagnose",
+    "label": "Diagnosing failures",
+    "status": "done",
+    "detail": "2 iteration(s) diagnosed",
+    "started": 1795982404.8204205,
+    "ended": 1795982405.0007153
+  },
+  {
+    "key": "optimize",
+    "label": "Optimizing",
+    "status": "done",
+    "detail": "1 kept, 1 reverted; all dev cases pass",
+    "started": 1795982404.6848216,
+    "ended": 1795982405.0020235
+  },
+  {
+    "key": "report",
+    "label": "Generating final report",
+    "status": "done",
+    "detail": "21/22 pass; 1 disputed test(s)",
+    "started": 1795982405.0030677,
+    "ended": 1795982405.0275009
+  }
+]

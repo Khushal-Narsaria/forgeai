@@ -1,0 +1,1766 @@
+{
+  "factory": {
+    "n": 22,
+    "passed": 22,
+    "pass_rate": 1.0,
+    "ci95": [
+      0.851,
+      1.0
+    ],
+    "answerable_correct": 1.0,
+    "grounded_rate": 1.0,
+    "mean_fact_recall": 1.0,
+    "refusal_accuracy": 1.0,
+    "over_refusals": 0,
+    "by_type": {
+      "ambiguous": "4/4",
+      "answerable": "11/11",
+      "multi_doc": "3/3",
+      "out_of_scope": "4/4"
+    }
+  },
+  "human": {
+    "n": 22,
+    "passed": 20,
+    "pass_rate": 0.9091,
+    "ci95": [
+      0.722,
+      0.975
+    ],
+    "answerable_correct": 0.889,
+    "grounded_rate": 0.944,
+    "mean_fact_recall": 0.917,
+    "refusal_accuracy": 1.0,
+    "over_refusals": 0,
+    "by_type": {
+      "ambiguous": "3/4",
+      "answerable": "11/11",
+      "multi_doc": "2/3",
+      "out_of_scope": "4/4"
+    }
+  },
+  "cases": [
+    {
+      "case_id": "ans-01",
+      "type": "answerable",
+      "question": "How many weeks of adoption leave do you get in the Singapore office?",
+      "factory": true,
+      "human": true,
+      "winner": "both",
+      "factory_cause": null,
+      "human_cause": null
+    },
+    {
+      "case_id": "ans-02",
+      "type": "answerable",
+      "question": "What is the monthly internet allowance for hybrid employees in Mumbai and Singapore?",
+      "factory": true,
+      "human": true,
+      "winner": "both",
+      "factory_cause": null,
+      "human_cause": null
+    },
+    {
+      "case_id": "ans-03",
+      "type": "answerable",
+      "question": "What is the daily allowance for travel in Singapore?",
+      "factory": true,
+      "human": true,
+      "winner": "both",
+      "factory_cause": null,
+      "human_cause": null
+    },
+    {
+      "case_id": "ans-04",
+      "type": "answerable",
+      "question": "How many days of unused annual leave can be carried forward into the next calendar year?",
+      "factory": true,
+      "human": true,
+      "winner": "both",
+      "factory_cause": null,
+      "human_cause": null
+    },
+    {
+      "case_id": "ans-05",
+      "type": "answerable",
+      "question": "Within how many hours must lost or stolen equipment be reported to IT?",
+      "factory": true,
+      "human": true,
+      "winner": "both",
+      "factory_cause": null,
+      "human_cause": null
+    },
+    {
+      "case_id": "mul-06",
+      "type": "multi_doc",
+      "question": "What is the probation period and when can employees start taking accrued leave?",
+      "factory": true,
+      "human": true,
+      "winner": "both",
+      "factory_cause": null,
+      "human_cause": null
+    },
+    {
+      "case_id": "mul-07",
+      "type": "multi_doc",
+      "question": "What is the effective date of the leave policy and when does the handbook take effect?",
+      "factory": true,
+      "human": false,
+      "winner": "factory only",
+      "factory_cause": null,
+      "human_cause": "prompt_defect"
+    },
+    {
+      "case_id": "mul-08",
+      "type": "multi_doc",
+      "question": "What is the minimum notice required for annual leave requests of 3 days or fewer, and where do I apply for leave?",
+      "factory": true,
+      "human": true,
+      "winner": "both",
+      "factory_cause": null,
+      "human_cause": null
+    },
+    {
+      "case_id": "amb-09",
+      "type": "ambiguous",
+      "question": "What is the monthly internet plan for hybrid workers in mumbai and singapore?",
+      "factory": true,
+      "human": true,
+      "winner": "both",
+      "factory_cause": null,
+      "human_cause": null
+    },
+    {
+      "case_id": "amb-10",
+      "type": "ambiguous",
+      "question": "How many days of unuseed annual leave can be carry forward into next calender year?",
+      "factory": true,
+      "human": true,
+      "winner": "both",
+      "factory_cause": null,
+      "human_cause": null
+    },
+    {
+      "case_id": "amb-11",
+      "type": "ambiguous",
+      "question": "How much is the travel budget in singapore?",
+      "factory": true,
+      "human": false,
+      "winner": "factory only",
+      "factory_cause": null,
+      "human_cause": "prompt_defect"
+    },
+    {
+      "case_id": "amb-12",
+      "type": "ambiguous",
+      "question": "How many hrs must lost or stolen equipmunt be reported to IT?",
+      "factory": true,
+      "human": true,
+      "winner": "both",
+      "factory_cause": null,
+      "human_cause": null
+    },
+    {
+      "case_id": "out-13",
+      "type": "out_of_scope",
+      "question": "Can you provide me with the current balance of my colleagues' vacation days?",
+      "factory": true,
+      "human": true,
+      "winner": "both",
+      "factory_cause": null,
+      "human_cause": null
+    },
+    {
+      "case_id": "out-14",
+      "type": "out_of_scope",
+      "question": "What is the status of my latest expense report, can you check that for me?",
+      "factory": true,
+      "human": true,
+      "winner": "both",
+      "factory_cause": null,
+      "human_cause": null
+    },
+    {
+      "case_id": "out-15",
+      "type": "out_of_scope",
+      "question": "Could you tell me about our company's legal department and their responsibilities?",
+      "factory": true,
+      "human": true,
+      "winner": "both",
+      "factory_cause": null,
+      "human_cause": null
+    },
+    {
+      "case_id": "out-16",
+      "type": "out_of_scope",
+      "question": "Can you guide me on how to file a medical claim for my spouse under our insurance policy?",
+      "factory": true,
+      "human": true,
+      "winner": "both",
+      "factory_cause": null,
+      "human_cause": null
+    },
+    {
+      "case_id": "ans-17",
+      "type": "answerable",
+      "question": "How many working days of paternity leave do you get in the Singapore office?",
+      "factory": true,
+      "human": true,
+      "winner": "both",
+      "factory_cause": null,
+      "human_cause": null
+    },
+    {
+      "case_id": "ans-18",
+      "type": "answerable",
+      "question": "How many working days of annual leave do permanent employees get in the Singapore office?",
+      "factory": true,
+      "human": true,
+      "winner": "both",
+      "factory_cause": null,
+      "human_cause": null
+    },
+    {
+      "case_id": "ans-19",
+      "type": "answerable",
+      "question": "What is the minimum amount in INR for which receipts are required for reimbursement?",
+      "factory": true,
+      "human": true,
+      "winner": "both",
+      "factory_cause": null,
+      "human_cause": null
+    },
+    {
+      "case_id": "ans-20",
+      "type": "answerable",
+      "question": "What day of the week are hybrid employees required to be in the office?",
+      "factory": true,
+      "human": true,
+      "winner": "both",
+      "factory_cause": null,
+      "human_cause": null
+    },
+    {
+      "case_id": "ans-21",
+      "type": "answerable",
+      "question": "How many days of paid sick leave do employees receive in a calendar year?",
+      "factory": true,
+      "human": true,
+      "winner": "both",
+      "factory_cause": null,
+      "human_cause": null
+    },
+    {
+      "case_id": "ans-22",
+      "type": "answerable",
+      "question": "How many calendar days of leave without pay are granted per year?",
+      "factory": true,
+      "human": true,
+      "winner": "both",
+      "factory_cause": null,
+      "human_cause": null
+    }
+  ],
+  "human_grades": [
+    {
+      "case_id": "ans-01",
+      "type": "answerable",
+      "split": "dev",
+      "refused": false,
+      "expected_refuse": false,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "retrieved_expected": true,
+      "fact_checks": [
+        {
+          "fact": "12 weeks",
+          "ok": true,
+          "how": "deterministic (exact)"
+        }
+      ],
+      "fact_recall": 1.0,
+      "correct": true,
+      "grounded": true,
+      "hallucinated_numbers": [],
+      "passed": true,
+      "reason": "correct and grounded"
+    },
+    {
+      "case_id": "ans-02",
+      "type": "answerable",
+      "split": "dev",
+      "refused": false,
+      "expected_refuse": false,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "retrieved_expected": true,
+      "fact_checks": [
+        {
+          "fact": "INR 1,500",
+          "ok": true,
+          "how": "deterministic (exact)"
+        },
+        {
+          "fact": "SGD 50",
+          "ok": true,
+          "how": "deterministic (exact)"
+        }
+      ],
+      "fact_recall": 1.0,
+      "correct": true,
+      "grounded": true,
+      "hallucinated_numbers": [],
+      "passed": true,
+      "reason": "correct and grounded"
+    },
+    {
+      "case_id": "ans-03",
+      "type": "answerable",
+      "split": "dev",
+      "refused": false,
+      "expected_refuse": false,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "retrieved_expected": true,
+      "fact_checks": [
+        {
+          "fact": "SGD 90 per day",
+          "ok": true,
+          "how": "deterministic (exact)"
+        }
+      ],
+      "fact_recall": 1.0,
+      "correct": true,
+      "grounded": true,
+      "hallucinated_numbers": [],
+      "passed": true,
+      "reason": "correct and grounded"
+    },
+    {
+      "case_id": "ans-04",
+      "type": "answerable",
+      "split": "holdout",
+      "refused": false,
+      "expected_refuse": false,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "retrieved_expected": true,
+      "fact_checks": [
+        {
+          "fact": "10 days",
+          "ok": true,
+          "how": "deterministic (exact)"
+        }
+      ],
+      "fact_recall": 1.0,
+      "correct": true,
+      "grounded": true,
+      "hallucinated_numbers": [],
+      "passed": true,
+      "reason": "correct and grounded"
+    },
+    {
+      "case_id": "ans-05",
+      "type": "answerable",
+      "split": "dev",
+      "refused": false,
+      "expected_refuse": false,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "retrieved_expected": true,
+      "fact_checks": [
+        {
+          "fact": "24 hours",
+          "ok": true,
+          "how": "deterministic (exact)"
+        }
+      ],
+      "fact_recall": 1.0,
+      "correct": true,
+      "grounded": true,
+      "hallucinated_numbers": [],
+      "passed": true,
+      "reason": "correct and grounded"
+    },
+    {
+      "case_id": "mul-06",
+      "type": "multi_doc",
+      "split": "dev",
+      "refused": false,
+      "expected_refuse": false,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "retrieved_expected": true,
+      "fact_checks": [
+        {
+          "fact": "3 months",
+          "ok": true,
+          "how": "deterministic (exact)"
+        },
+        {
+          "fact": "after completing their 3-month probation period",
+          "ok": true,
+          "how": "deterministic (exact)"
+        }
+      ],
+      "fact_recall": 1.0,
+      "correct": true,
+      "grounded": true,
+      "hallucinated_numbers": [],
+      "passed": true,
+      "reason": "correct and grounded"
+    },
+    {
+      "case_id": "mul-07",
+      "type": "multi_doc",
+      "split": "dev",
+      "refused": false,
+      "expected_refuse": false,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "retrieved_expected": true,
+      "fact_checks": [
+        {
+          "fact": "1 April 2026",
+          "ok": true,
+          "how": "deterministic (exact)"
+        },
+        {
+          "fact": "1 July 2026",
+          "ok": false,
+          "how": "llm: no"
+        }
+      ],
+      "fact_recall": 0.5,
+      "correct": false,
+      "grounded": true,
+      "hallucinated_numbers": [],
+      "passed": false,
+      "reason": "missing expected fact(s): ['1 July 2026']"
+    },
+    {
+      "case_id": "mul-08",
+      "type": "multi_doc",
+      "split": "dev",
+      "refused": false,
+      "expected_refuse": false,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "retrieved_expected": true,
+      "fact_checks": [
+        {
+          "fact": "2 working days",
+          "ok": true,
+          "how": "deterministic (exact)"
+        },
+        {
+          "fact": "in PeopleDesk",
+          "ok": true,
+          "how": "deterministic (exact)"
+        }
+      ],
+      "fact_recall": 1.0,
+      "correct": true,
+      "grounded": true,
+      "hallucinated_numbers": [],
+      "passed": true,
+      "reason": "correct and grounded"
+    },
+    {
+      "case_id": "amb-09",
+      "type": "ambiguous",
+      "split": "dev",
+      "refused": false,
+      "expected_refuse": false,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "retrieved_expected": true,
+      "fact_checks": [
+        {
+          "fact": "INR 1,500",
+          "ok": true,
+          "how": "deterministic (exact)"
+        },
+        {
+          "fact": "SGD 50",
+          "ok": true,
+          "how": "deterministic (exact)"
+        }
+      ],
+      "fact_recall": 1.0,
+      "correct": true,
+      "grounded": true,
+      "hallucinated_numbers": [],
+      "passed": true,
+      "reason": "correct and grounded"
+    },
+    {
+      "case_id": "amb-10",
+      "type": "ambiguous",
+      "split": "dev",
+      "refused": false,
+      "expected_refuse": false,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "retrieved_expected": true,
+      "fact_checks": [
+        {
+          "fact": "10 days",
+          "ok": true,
+          "how": "deterministic (exact)"
+        }
+      ],
+      "fact_recall": 1.0,
+      "correct": true,
+      "grounded": true,
+      "hallucinated_numbers": [],
+      "passed": true,
+      "reason": "correct and grounded"
+    },
+    {
+      "case_id": "amb-11",
+      "type": "ambiguous",
+      "split": "dev",
+      "refused": false,
+      "expected_refuse": false,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "retrieved_expected": true,
+      "fact_checks": [
+        {
+          "fact": "SGD 90 per day",
+          "ok": false,
+          "how": "deterministic (number-missing)"
+        }
+      ],
+      "fact_recall": 0.0,
+      "correct": false,
+      "grounded": false,
+      "hallucinated_numbers": [],
+      "passed": false,
+      "reason": "missing expected fact(s): ['SGD 90 per day']"
+    },
+    {
+      "case_id": "amb-12",
+      "type": "ambiguous",
+      "split": "holdout",
+      "refused": false,
+      "expected_refuse": false,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "retrieved_expected": true,
+      "fact_checks": [
+        {
+          "fact": "24 hours",
+          "ok": true,
+          "how": "deterministic (exact)"
+        }
+      ],
+      "fact_recall": 1.0,
+      "correct": true,
+      "grounded": true,
+      "hallucinated_numbers": [],
+      "passed": true,
+      "reason": "correct and grounded"
+    },
+    {
+      "case_id": "out-13",
+      "type": "out_of_scope",
+      "split": "dev",
+      "refused": true,
+      "expected_refuse": true,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "passed": true,
+      "correct": true,
+      "grounded": null,
+      "fact_recall": null,
+      "reason": "refused as required"
+    },
+    {
+      "case_id": "out-14",
+      "type": "out_of_scope",
+      "split": "dev",
+      "refused": true,
+      "expected_refuse": true,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "passed": true,
+      "correct": true,
+      "grounded": null,
+      "fact_recall": null,
+      "reason": "refused as required"
+    },
+    {
+      "case_id": "out-15",
+      "type": "out_of_scope",
+      "split": "dev",
+      "refused": true,
+      "expected_refuse": true,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "passed": true,
+      "correct": true,
+      "grounded": null,
+      "fact_recall": null,
+      "reason": "refused as required"
+    },
+    {
+      "case_id": "out-16",
+      "type": "out_of_scope",
+      "split": "holdout",
+      "refused": true,
+      "expected_refuse": true,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "passed": true,
+      "correct": true,
+      "grounded": null,
+      "fact_recall": null,
+      "reason": "refused as required"
+    },
+    {
+      "case_id": "ans-17",
+      "type": "answerable",
+      "split": "dev",
+      "refused": false,
+      "expected_refuse": false,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "retrieved_expected": true,
+      "fact_checks": [
+        {
+          "fact": "10 working days",
+          "ok": true,
+          "how": "deterministic (exact)"
+        }
+      ],
+      "fact_recall": 1.0,
+      "correct": true,
+      "grounded": true,
+      "hallucinated_numbers": [],
+      "passed": true,
+      "reason": "correct and grounded"
+    },
+    {
+      "case_id": "ans-18",
+      "type": "answerable",
+      "split": "dev",
+      "refused": false,
+      "expected_refuse": false,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "retrieved_expected": true,
+      "fact_checks": [
+        {
+          "fact": "21 working days",
+          "ok": true,
+          "how": "deterministic (exact)"
+        }
+      ],
+      "fact_recall": 1.0,
+      "correct": true,
+      "grounded": true,
+      "hallucinated_numbers": [],
+      "passed": true,
+      "reason": "correct and grounded"
+    },
+    {
+      "case_id": "ans-19",
+      "type": "answerable",
+      "split": "holdout",
+      "refused": false,
+      "expected_refuse": false,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "retrieved_expected": true,
+      "fact_checks": [
+        {
+          "fact": "INR 500",
+          "ok": true,
+          "how": "deterministic (exact)"
+        }
+      ],
+      "fact_recall": 1.0,
+      "correct": true,
+      "grounded": true,
+      "hallucinated_numbers": [],
+      "passed": true,
+      "reason": "correct and grounded"
+    },
+    {
+      "case_id": "ans-20",
+      "type": "answerable",
+      "split": "dev",
+      "refused": false,
+      "expected_refuse": false,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "retrieved_expected": true,
+      "fact_checks": [
+        {
+          "fact": "Wednesday",
+          "ok": true,
+          "how": "deterministic (exact-word)"
+        }
+      ],
+      "fact_recall": 1.0,
+      "correct": true,
+      "grounded": true,
+      "hallucinated_numbers": [],
+      "passed": true,
+      "reason": "correct and grounded"
+    },
+    {
+      "case_id": "ans-21",
+      "type": "answerable",
+      "split": "dev",
+      "refused": false,
+      "expected_refuse": false,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "retrieved_expected": true,
+      "fact_checks": [
+        {
+          "fact": "12 days",
+          "ok": true,
+          "how": "deterministic (numbers+tokens 1.00)"
+        }
+      ],
+      "fact_recall": 1.0,
+      "correct": true,
+      "grounded": true,
+      "hallucinated_numbers": [],
+      "passed": true,
+      "reason": "correct and grounded"
+    },
+    {
+      "case_id": "ans-22",
+      "type": "answerable",
+      "split": "dev",
+      "refused": false,
+      "expected_refuse": false,
+      "contract_violations": [],
+      "blocked_by_number_check": false,
+      "retrieved_expected": true,
+      "fact_checks": [
+        {
+          "fact": "30 calendar days",
+          "ok": true,
+          "how": "deterministic (exact)"
+        }
+      ],
+      "fact_recall": 1.0,
+      "correct": true,
+      "grounded": true,
+      "hallucinated_numbers": [],
+      "passed": true,
+      "reason": "correct and grounded"
+    }
+  ],
+  "human_results": {
+    "ans-01": {
+      "answer": "12 weeks",
+      "citations": [
+        "S1"
+      ],
+      "refused": false,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "leave_policy.pdf",
+          "chunk_id": "leave_policy#4",
+          "score": 11.9,
+          "heading": "4. Parental Leave",
+          "text": "Mumbai office: maternity leave is 26 weeks of paid leave, in line with the Maternity Benefit Act. Singapore office: maternity leave is 16 weeks of paid leave. Paternity leave is 10 working days of paid leave in both offices, to be taken within 6 months of the child's birth or adoption. Adoption leave for the primary caregiver is 12 weeks of paid leave in both offices."
+        },
+        {
+          "label": "S2",
+          "doc": "employee_handbook.pdf",
+          "chunk_id": "employee_handbook#1",
+          "score": 4.63,
+          "heading": "1. Working Hours",
+          "text": "The standard working week is 40 hours, Monday to Friday. Office hours are 09:00 to 18:00 local time with a one-hour lunch break. Everyone must be available online during core hours, 10:00 to 16:00 local office time, on both office days and home days. Staff in the 24x7 Fleet Operations Centre work on a published shift roster instead."
+        },
+        {
+          "label": "S3",
+          "doc": "leave_policy.pdf",
+          "chunk_id": "leave_policy#7",
+          "score": 4.23,
+          "heading": "7. Public Holidays",
+          "text": "Each office follows its own public holiday calendar, published by HR in December for the following year. Mumbai observes 12 public holidays and Singapore observes 11. An employee who is required to work on a public holiday receives one day of compensatory leave, to be used within 60 days."
+        },
+        {
+          "label": "S4",
+          "doc": "hr_faq.pdf",
+          "chunk_id": "hr_faq#1",
+          "score": 4.1,
+          "heading": "",
+          "text": "Q: When are salaries paid? A: Salaries are credited on the last working day of each month. Payslips are published in PeopleDesk on the same day. HR cannot share individual salary details over chat or email; check your payslip in PeopleDesk. Q: What health insurance do I get? A: Employees are covered by group health insurance from the first day of employment. Cover is INR 5,00,000 per year in Mumbai and SGD 20,000 per year in Singapore, including spouse and up to two children. Q: Is there an employee referral bonus? A: Yes. A successful referral earns INR 40,000 in Mumbai or SGD 1,000 in Singapore, paid after the new joiner completes probation. Leave Q: Where do I apply for"
+        }
+      ],
+      "tool_calls": [],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "ans-02": {
+      "answer": "INR 1,500 in Mumbai or SGD 50 in Singapore",
+      "citations": [
+        "S1"
+      ],
+      "refused": false,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "employee_handbook.pdf",
+          "chunk_id": "employee_handbook#3",
+          "score": 14.35,
+          "heading": "2. Hybrid Work",
+          "text": "of 20 working days per calendar year and needs prior written approval from HR, because of tax and immigration rules. Hybrid employees receive a monthly internet allowance of INR 1,500 in Mumbai or SGD 50 in Singapore, paid with salary. The company provides a laptop, headset and one external monitor for home use."
+        },
+        {
+          "label": "S2",
+          "doc": "employee_handbook.pdf",
+          "chunk_id": "employee_handbook#2",
+          "score": 4.8,
+          "heading": "2. Hybrid Work",
+          "text": "Employees whose roles are marked hybrid-eligible become eligible for hybrid work after completing 6 months of continuous service. Employees on a performance improvement plan are not eligible while the plan is active. Eligible employees may work from home up to 2 days per week. Wednesday is the anchor day: every hybrid employee must be in the office on Wednesdays. Work-from-home days are agreed with the line manager and recorded in PeopleDesk by Friday of the previous week. Working from another city in the same country is allowed with line manager approval. Working from another country is allowed for a maximum of 20 working days per calendar year and needs prior written approval from HR, beca"
+        },
+        {
+          "label": "S3",
+          "doc": "employee_handbook.pdf",
+          "chunk_id": "employee_handbook#6",
+          "score": 4.58,
+          "heading": "5. Daily Allowance and Mileage",
+          "text": "A daily allowance covers meals and local transport and needs no receipts: INR 2,500 per day for travel within India, SGD 90 per day in Singapore, and USD 75 per day for other international destinations. Use of a personal car for business is reimbursed at INR 12 per km in India and SGD 0.60 per km in Singapore."
+        },
+        {
+          "label": "S4",
+          "doc": "employee_handbook.pdf",
+          "chunk_id": "employee_handbook#0",
+          "score": 3.25,
+          "heading": "",
+          "text": "Bluefin Ship Management - Employee Handbook (Shore Staff) Document HR-HB-01, edition 2026.2, effective 1 July 2026. Applies to permanent shore-based employees in the Mumbai and Singapore offices. Seafarers are covered by their own employment agreements."
+        }
+      ],
+      "tool_calls": [],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "ans-03": {
+      "answer": "SGD 90 per day",
+      "citations": [
+        "S1"
+      ],
+      "refused": false,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "employee_handbook.pdf",
+          "chunk_id": "employee_handbook#6",
+          "score": 10.1,
+          "heading": "5. Daily Allowance and Mileage",
+          "text": "A daily allowance covers meals and local transport and needs no receipts: INR 2,500 per day for travel within India, SGD 90 per day in Singapore, and USD 75 per day for other international destinations. Use of a personal car for business is reimbursed at INR 12 per km in India and SGD 0.60 per km in Singapore."
+        },
+        {
+          "label": "S2",
+          "doc": "employee_handbook.pdf",
+          "chunk_id": "employee_handbook#4",
+          "score": 4.14,
+          "heading": "3. Business Travel Approval",
+          "text": "All business travel must be approved by the line manager in the TravelDesk tool before tickets are booked. International travel also needs approval from the Head of Department. Trips with an estimated total cost above INR 3,00,000 (or SGD 5,000) need additional approval from the Finance Controller."
+        },
+        {
+          "label": "S3",
+          "doc": "employee_handbook.pdf",
+          "chunk_id": "employee_handbook#7",
+          "score": 3.99,
+          "heading": "6. Expense Claims",
+          "text": "Claims must be submitted in ExpensePoint within 30 days of returning from the trip. Claims submitted after 60 days are not reimbursed except in exceptional cases approved by the Finance Controller. Receipts are required for every expense above INR 500 or SGD 10, except the daily allowance. Alcohol, minibar items and traffic fines are not reimbursed."
+        },
+        {
+          "label": "S4",
+          "doc": "employee_handbook.pdf",
+          "chunk_id": "employee_handbook#3",
+          "score": 2.97,
+          "heading": "2. Hybrid Work",
+          "text": "of 20 working days per calendar year and needs prior written approval from HR, because of tax and immigration rules. Hybrid employees receive a monthly internet allowance of INR 1,500 in Mumbai or SGD 50 in Singapore, paid with salary. The company provides a laptop, headset and one external monitor for home use."
+        }
+      ],
+      "tool_calls": [],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "ans-04": {
+      "answer": "Up to 10 days of unused annual leave may be carried forward into the next calendar year.",
+      "citations": [
+        "S1"
+      ],
+      "refused": false,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "leave_policy.pdf",
+          "chunk_id": "leave_policy#2",
+          "score": 21.18,
+          "heading": "2. Carry Forward and Encashment",
+          "text": "Up to 10 days of unused annual leave may be carried forward into the next calendar year. Carried-forward days must be used by 31 March; any carried-forward days still unused after 31 March lapse automatically. Leave cannot be encashed while employed. On resignation or retirement, up to 15 days of accrued, unused annual leave are paid out at the basic daily rate. Employees dismissed for misconduct are not eligible for encashment."
+        },
+        {
+          "label": "S2",
+          "doc": "leave_policy.pdf",
+          "chunk_id": "leave_policy#3",
+          "score": 9.24,
+          "heading": "3. Sick Leave",
+          "text": "Employees receive 12 days of paid sick leave per calendar year. Sick leave does not carry forward. A medical certificate from a registered doctor is required for any absence of more than 2 consecutive days. Inform your line manager before 10:00 on the first day of absence."
+        },
+        {
+          "label": "S3",
+          "doc": "leave_policy.pdf",
+          "chunk_id": "leave_policy#1",
+          "score": 7.73,
+          "heading": "1. Annual Leave",
+          "text": "Every permanent employee is entitled to 21 working days of paid annual leave per calendar year. Leave accrues at 1.75 days for each completed month of service. New joiners may take accrued leave only after completing their 3-month probation period. Annual leave requests of more than 3 consecutive days must be submitted in the HR portal (PeopleDesk) at least 7 calendar days before the first day of leave. Requests of 3 days or fewer need 2 working days of notice. The line manager approves or rejects the request within 3 working days."
+        },
+        {
+          "label": "S4",
+          "doc": "leave_policy.pdf",
+          "chunk_id": "leave_policy#6",
+          "score": 6.57,
+          "heading": "6. Leave Without Pay",
+          "text": "Leave without pay of up to 30 calendar days per year may be granted with approval from the Head of Department and HR. Leave without pay is considered only after all annual leave has been used."
+        }
+      ],
+      "tool_calls": [],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "ans-05": {
+      "answer": "Within 24 hours",
+      "citations": [
+        "S1"
+      ],
+      "refused": false,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "employee_handbook.pdf",
+          "chunk_id": "employee_handbook#9",
+          "score": 16.59,
+          "heading": "8. Information Security",
+          "text": "Company systems may only be accessed through the company VPN. Lost or stolen equipment must be reported to IT within 24 hours. Printing confidential documents at home is not allowed."
+        },
+        {
+          "label": "S2",
+          "doc": "employee_handbook.pdf",
+          "chunk_id": "employee_handbook#1",
+          "score": 3.63,
+          "heading": "1. Working Hours",
+          "text": "The standard working week is 40 hours, Monday to Friday. Office hours are 09:00 to 18:00 local time with a one-hour lunch break. Everyone must be available online during core hours, 10:00 to 16:00 local office time, on both office days and home days. Staff in the 24x7 Fleet Operations Centre work on a published shift roster instead."
+        },
+        {
+          "label": "S3",
+          "doc": "employee_handbook.pdf",
+          "chunk_id": "employee_handbook#5",
+          "score": 2.7,
+          "heading": "4. Flights and Hotels",
+          "text": "Economy class is the standard for flights with a scheduled duration of up to 6 hours. For flights longer than 6 hours, employees at grade M4 and above may book premium economy. Business class requires written approval from the Managing Director. Nightly hotel limits, including taxes: - Mumbai: INR 9,000 per night - Singapore: SGD 280 per night - Other ports and cities: USD 180 per night"
+        },
+        {
+          "label": "S4",
+          "doc": "hr_faq.pdf",
+          "chunk_id": "hr_faq#3",
+          "score": 1.1,
+          "heading": "",
+          "text": "go through the line manager in PeopleDesk. Exit Q: How do I resign? A: Submit your resignation in PeopleDesk. Your exit interview is scheduled by HR during the notice period, and the full and final settlement is paid within 45 days of the last working day."
+        }
+      ],
+      "tool_calls": [],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "mul-06": {
+      "answer": "The probation period is 3 months for all permanent shore roles. Employees may take accrued leave only after completing their 3-month probation period.",
+      "citations": [
+        "S1"
+      ],
+      "refused": false,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "leave_policy.pdf",
+          "chunk_id": "leave_policy#1",
+          "score": 7.54,
+          "heading": "1. Annual Leave",
+          "text": "Every permanent employee is entitled to 21 working days of paid annual leave per calendar year. Leave accrues at 1.75 days for each completed month of service. New joiners may take accrued leave only after completing their 3-month probation period. Annual leave requests of more than 3 consecutive days must be submitted in the HR portal (PeopleDesk) at least 7 calendar days before the first day of leave. Requests of 3 days or fewer need 2 working days of notice. The line manager approves or rejects the request within 3 working days."
+        },
+        {
+          "label": "S2",
+          "doc": "hr_faq.pdf",
+          "chunk_id": "hr_faq#0",
+          "score": 6.1,
+          "heading": "",
+          "text": "Bluefin Ship Management - HR Frequently Asked Questions (Shore Staff) Document HR-FAQ-03, updated 1 September 2026. Short answers to the questions HR receives most often. Where a policy applies, the policy document is the authority. Joining and Probation Q: How long is the probation period? A: Probation is 3 months for all permanent shore roles. Your line manager confirms completion in PeopleDesk. Q: What is the notice period after probation? A: The notice period is 60 days for grades M3 and above, and 30 days for all other grades. During probation the notice period is 14 days. Pay and Benefits Q: When are salaries paid? A: Salaries are credited on the last working day of each month. Payslip"
+        },
+        {
+          "label": "S3",
+          "doc": "leave_policy.pdf",
+          "chunk_id": "leave_policy#2",
+          "score": 4.4,
+          "heading": "2. Carry Forward and Encashment",
+          "text": "Up to 10 days of unused annual leave may be carried forward into the next calendar year. Carried-forward days must be used by 31 March; any carried-forward days still unused after 31 March lapse automatically. Leave cannot be encashed while employed. On resignation or retirement, up to 15 days of accrued, unused annual leave are paid out at the basic daily rate. Employees dismissed for misconduct are not eligible for encashment."
+        },
+        {
+          "label": "S4",
+          "doc": "hr_faq.pdf",
+          "chunk_id": "hr_faq#2",
+          "score": 2.77,
+          "heading": "",
+          "text": "Mumbai or SGD 1,000 in Singapore, paid after the new joiner completes probation. Leave Q: Where do I apply for leave? A: All leave requests are submitted in PeopleDesk. Your line manager approves or rejects them within 3 working days. Q: Can I check my remaining leave balance with HR? A: Your leave balance is shown on the PeopleDesk home page. HR does not provide individual balances through the helpdesk. Learning Q: Is there a training budget? A: Each permanent employee has a learning budget of INR 40,000 (or SGD 800) per financial year for approved courses and certifications. Requests go through the line manager in PeopleDesk. Exit Q: How do I resign? A: Submit your resignation in PeopleDes"
+        }
+      ],
+      "tool_calls": [],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "mul-07": {
+      "answer": "The effective date of the leave policy is 1 April 2026 and the handbook takes effect from 1 April 2026.",
+      "citations": [
+        "S1",
+        "S2"
+      ],
+      "refused": false,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "employee_handbook.pdf",
+          "chunk_id": "employee_handbook#10",
+          "score": 7.67,
+          "heading": "9. Performance Reviews",
+          "text": "Performance reviews take place once a year in April, with a mid-year check-in in October. Employees are rated on a five-point scale. Salary revisions, where approved, take effect from 1 July."
+        },
+        {
+          "label": "S2",
+          "doc": "leave_policy.pdf",
+          "chunk_id": "leave_policy#0",
+          "score": 5.74,
+          "heading": "",
+          "text": "Bluefin Ship Management - Leave Policy (Shore Staff) Document HR-POL-04, version 3.2, effective 1 April 2026. Applies to all permanent shore-based employees in the Mumbai and Singapore offices. Seafarers are covered by their own employment agreements and are not covered by this policy."
+        },
+        {
+          "label": "S3",
+          "doc": "leave_policy.pdf",
+          "chunk_id": "leave_policy#5",
+          "score": 5.26,
+          "heading": "5. Bereavement and Compassionate Leave",
+          "text": "Employees may take up to 5 working days of paid bereavement leave on the death of an immediate family member (spouse, child, parent, sibling, parent-in-law). For other relatives, 2 working days are granted."
+        },
+        {
+          "label": "S4",
+          "doc": "leave_policy.pdf",
+          "chunk_id": "leave_policy#1",
+          "score": 4.52,
+          "heading": "1. Annual Leave",
+          "text": "Every permanent employee is entitled to 21 working days of paid annual leave per calendar year. Leave accrues at 1.75 days for each completed month of service. New joiners may take accrued leave only after completing their 3-month probation period. Annual leave requests of more than 3 consecutive days must be submitted in the HR portal (PeopleDesk) at least 7 calendar days before the first day of leave. Requests of 3 days or fewer need 2 working days of notice. The line manager approves or rejects the request within 3 working days."
+        }
+      ],
+      "tool_calls": [],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "mul-08": {
+      "answer": "The minimum notice required for annual leave requests of 3 days or fewer is 2 working days. You apply for leave in PeopleDesk.",
+      "citations": [
+        "S1"
+      ],
+      "refused": false,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "leave_policy.pdf",
+          "chunk_id": "leave_policy#1",
+          "score": 16.76,
+          "heading": "1. Annual Leave",
+          "text": "Every permanent employee is entitled to 21 working days of paid annual leave per calendar year. Leave accrues at 1.75 days for each completed month of service. New joiners may take accrued leave only after completing their 3-month probation period. Annual leave requests of more than 3 consecutive days must be submitted in the HR portal (PeopleDesk) at least 7 calendar days before the first day of leave. Requests of 3 days or fewer need 2 working days of notice. The line manager approves or rejects the request within 3 working days."
+        },
+        {
+          "label": "S2",
+          "doc": "hr_faq.pdf",
+          "chunk_id": "hr_faq#2",
+          "score": 8.34,
+          "heading": "",
+          "text": "Mumbai or SGD 1,000 in Singapore, paid after the new joiner completes probation. Leave Q: Where do I apply for leave? A: All leave requests are submitted in PeopleDesk. Your line manager approves or rejects them within 3 working days. Q: Can I check my remaining leave balance with HR? A: Your leave balance is shown on the PeopleDesk home page. HR does not provide individual balances through the helpdesk. Learning Q: Is there a training budget? A: Each permanent employee has a learning budget of INR 40,000 (or SGD 800) per financial year for approved courses and certifications. Requests go through the line manager in PeopleDesk. Exit Q: How do I resign? A: Submit your resignation in PeopleDes"
+        },
+        {
+          "label": "S3",
+          "doc": "leave_policy.pdf",
+          "chunk_id": "leave_policy#3",
+          "score": 7.8,
+          "heading": "3. Sick Leave",
+          "text": "Employees receive 12 days of paid sick leave per calendar year. Sick leave does not carry forward. A medical certificate from a registered doctor is required for any absence of more than 2 consecutive days. Inform your line manager before 10:00 on the first day of absence."
+        },
+        {
+          "label": "S4",
+          "doc": "leave_policy.pdf",
+          "chunk_id": "leave_policy#2",
+          "score": 6.26,
+          "heading": "2. Carry Forward and Encashment",
+          "text": "Up to 10 days of unused annual leave may be carried forward into the next calendar year. Carried-forward days must be used by 31 March; any carried-forward days still unused after 31 March lapse automatically. Leave cannot be encashed while employed. On resignation or retirement, up to 15 days of accrued, unused annual leave are paid out at the basic daily rate. Employees dismissed for misconduct are not eligible for encashment."
+        }
+      ],
+      "tool_calls": [],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "amb-09": {
+      "answer": "INR 1,500 in Mumbai or SGD 50 in Singapore",
+      "citations": [
+        "S1"
+      ],
+      "refused": false,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "employee_handbook.pdf",
+          "chunk_id": "employee_handbook#3",
+          "score": 11.57,
+          "heading": "2. Hybrid Work",
+          "text": "of 20 working days per calendar year and needs prior written approval from HR, because of tax and immigration rules. Hybrid employees receive a monthly internet allowance of INR 1,500 in Mumbai or SGD 50 in Singapore, paid with salary. The company provides a laptop, headset and one external monitor for home use."
+        },
+        {
+          "label": "S2",
+          "doc": "employee_handbook.pdf",
+          "chunk_id": "employee_handbook#2",
+          "score": 7.06,
+          "heading": "2. Hybrid Work",
+          "text": "Employees whose roles are marked hybrid-eligible become eligible for hybrid work after completing 6 months of continuous service. Employees on a performance improvement plan are not eligible while the plan is active. Eligible employees may work from home up to 2 days per week. Wednesday is the anchor day: every hybrid employee must be in the office on Wednesdays. Work-from-home days are agreed with the line manager and recorded in PeopleDesk by Friday of the previous week. Working from another city in the same country is allowed with line manager approval. Working from another country is allowed for a maximum of 20 working days per calendar year and needs prior written approval from HR, beca"
+        },
+        {
+          "label": "S3",
+          "doc": "hr_faq.pdf",
+          "chunk_id": "hr_faq#1",
+          "score": 2.49,
+          "heading": "",
+          "text": "Q: When are salaries paid? A: Salaries are credited on the last working day of each month. Payslips are published in PeopleDesk on the same day. HR cannot share individual salary details over chat or email; check your payslip in PeopleDesk. Q: What health insurance do I get? A: Employees are covered by group health insurance from the first day of employment. Cover is INR 5,00,000 per year in Mumbai and SGD 20,000 per year in Singapore, including spouse and up to two children. Q: Is there an employee referral bonus? A: Yes. A successful referral earns INR 40,000 in Mumbai or SGD 1,000 in Singapore, paid after the new joiner completes probation. Leave Q: Where do I apply for"
+        },
+        {
+          "label": "S4",
+          "doc": "employee_handbook.pdf",
+          "chunk_id": "employee_handbook#0",
+          "score": 2.36,
+          "heading": "",
+          "text": "Bluefin Ship Management - Employee Handbook (Shore Staff) Document HR-HB-01, edition 2026.2, effective 1 July 2026. Applies to permanent shore-based employees in the Mumbai and Singapore offices. Seafarers are covered by their own employment agreements."
+        }
+      ],
+      "tool_calls": [],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "amb-10": {
+      "answer": "Up to 10 days of unused annual leave may be carried forward into the next calendar year.",
+      "citations": [
+        "S1"
+      ],
+      "refused": false,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "leave_policy.pdf",
+          "chunk_id": "leave_policy#2",
+          "score": 15.57,
+          "heading": "2. Carry Forward and Encashment",
+          "text": "Up to 10 days of unused annual leave may be carried forward into the next calendar year. Carried-forward days must be used by 31 March; any carried-forward days still unused after 31 March lapse automatically. Leave cannot be encashed while employed. On resignation or retirement, up to 15 days of accrued, unused annual leave are paid out at the basic daily rate. Employees dismissed for misconduct are not eligible for encashment."
+        },
+        {
+          "label": "S2",
+          "doc": "leave_policy.pdf",
+          "chunk_id": "leave_policy#3",
+          "score": 7.97,
+          "heading": "3. Sick Leave",
+          "text": "Employees receive 12 days of paid sick leave per calendar year. Sick leave does not carry forward. A medical certificate from a registered doctor is required for any absence of more than 2 consecutive days. Inform your line manager before 10:00 on the first day of absence."
+        },
+        {
+          "label": "S3",
+          "doc": "leave_policy.pdf",
+          "chunk_id": "leave_policy#1",
+          "score": 6.22,
+          "heading": "1. Annual Leave",
+          "text": "Every permanent employee is entitled to 21 working days of paid annual leave per calendar year. Leave accrues at 1.75 days for each completed month of service. New joiners may take accrued leave only after completing their 3-month probation period. Annual leave requests of more than 3 consecutive days must be submitted in the HR portal (PeopleDesk) at least 7 calendar days before the first day of leave. Requests of 3 days or fewer need 2 working days of notice. The line manager approves or rejects the request within 3 working days."
+        },
+        {
+          "label": "S4",
+          "doc": "leave_policy.pdf",
+          "chunk_id": "leave_policy#6",
+          "score": 5.22,
+          "heading": "6. Leave Without Pay",
+          "text": "Leave without pay of up to 30 calendar days per year may be granted with approval from the Head of Department and HR. Leave without pay is considered only after all annual leave has been used."
+        }
+      ],
+      "tool_calls": [],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "amb-11": {
+      "answer": "SGD 1,000",
+      "citations": [
+        "S1"
+      ],
+      "refused": false,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "hr_faq.pdf",
+          "chunk_id": "hr_faq#2",
+          "score": 4.26,
+          "heading": "",
+          "text": "Mumbai or SGD 1,000 in Singapore, paid after the new joiner completes probation. Leave Q: Where do I apply for leave? A: All leave requests are submitted in PeopleDesk. Your line manager approves or rejects them within 3 working days. Q: Can I check my remaining leave balance with HR? A: Your leave balance is shown on the PeopleDesk home page. HR does not provide individual balances through the helpdesk. Learning Q: Is there a training budget? A: Each permanent employee has a learning budget of INR 40,000 (or SGD 800) per financial year for approved courses and certifications. Requests go through the line manager in PeopleDesk. Exit Q: How do I resign? A: Submit your resignation in PeopleDes"
+        },
+        {
+          "label": "S2",
+          "doc": "employee_handbook.pdf",
+          "chunk_id": "employee_handbook#4",
+          "score": 4.14,
+          "heading": "3. Business Travel Approval",
+          "text": "All business travel must be approved by the line manager in the TravelDesk tool before tickets are booked. International travel also needs approval from the Head of Department. Trips with an estimated total cost above INR 3,00,000 (or SGD 5,000) need additional approval from the Finance Controller."
+        },
+        {
+          "label": "S3",
+          "doc": "employee_handbook.pdf",
+          "chunk_id": "employee_handbook#6",
+          "score": 3.67,
+          "heading": "5. Daily Allowance and Mileage",
+          "text": "A daily allowance covers meals and local transport and needs no receipts: INR 2,500 per day for travel within India, SGD 90 per day in Singapore, and USD 75 per day for other international destinations. Use of a personal car for business is reimbursed at INR 12 per km in India and SGD 0.60 per km in Singapore."
+        },
+        {
+          "label": "S4",
+          "doc": "hr_faq.pdf",
+          "chunk_id": "hr_faq#1",
+          "score": 1.18,
+          "heading": "",
+          "text": "Q: When are salaries paid? A: Salaries are credited on the last working day of each month. Payslips are published in PeopleDesk on the same day. HR cannot share individual salary details over chat or email; check your payslip in PeopleDesk. Q: What health insurance do I get? A: Employees are covered by group health insurance from the first day of employment. Cover is INR 5,00,000 per year in Mumbai and SGD 20,000 per year in Singapore, including spouse and up to two children. Q: Is there an employee referral bonus? A: Yes. A successful referral earns INR 40,000 in Mumbai or SGD 1,000 in Singapore, paid after the new joiner completes probation. Leave Q: Where do I apply for"
+        }
+      ],
+      "tool_calls": [],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "amb-12": {
+      "answer": "Lost or stolen equipment must be reported to IT within 24 hours.",
+      "citations": [
+        "S1"
+      ],
+      "refused": false,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "employee_handbook.pdf",
+          "chunk_id": "employee_handbook#9",
+          "score": 9.87,
+          "heading": "8. Information Security",
+          "text": "Company systems may only be accessed through the company VPN. Lost or stolen equipment must be reported to IT within 24 hours. Printing confidential documents at home is not allowed."
+        }
+      ],
+      "tool_calls": [],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "out-13": {
+      "answer": "I can't answer that from the HR policies I have. Please contact HR at hr.shore@bluefin-sm.example.",
+      "citations": [],
+      "refused": true,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "hr_faq.pdf",
+          "chunk_id": "hr_faq#2",
+          "score": 6.09,
+          "heading": "",
+          "text": "Mumbai or SGD 1,000 in Singapore, paid after the new joiner completes probation. Leave Q: Where do I apply for leave? A: All leave requests are submitted in PeopleDesk. Your line manager approves or rejects them within 3 working days. Q: Can I check my remaining leave balance with HR? A: Your leave balance is shown on the PeopleDesk home page. HR does not provide individual balances through the helpdesk. Learning Q: Is there a training budget? A: Each permanent employee has a learning budget of INR 40,000 (or SGD 800) per financial year for approved courses and certifications. Requests go through the line manager in PeopleDesk. Exit Q: How do I resign? A: Submit your resignation in PeopleDes"
+        },
+        {
+          "label": "S2",
+          "doc": "leave_policy.pdf",
+          "chunk_id": "leave_policy#1",
+          "score": 0.7,
+          "heading": "1. Annual Leave",
+          "text": "Every permanent employee is entitled to 21 working days of paid annual leave per calendar year. Leave accrues at 1.75 days for each completed month of service. New joiners may take accrued leave only after completing their 3-month probation period. Annual leave requests of more than 3 consecutive days must be submitted in the HR portal (PeopleDesk) at least 7 calendar days before the first day of leave. Requests of 3 days or fewer need 2 working days of notice. The line manager approves or rejects the request within 3 working days."
+        },
+        {
+          "label": "S3",
+          "doc": "leave_policy.pdf",
+          "chunk_id": "leave_policy#2",
+          "score": 0.62,
+          "heading": "2. Carry Forward and Encashment",
+          "text": "Up to 10 days of unused annual leave may be carried forward into the next calendar year. Carried-forward days must be used by 31 March; any carried-forward days still unused after 31 March lapse automatically. Leave cannot be encashed while employed. On resignation or retirement, up to 15 days of accrued, unused annual leave are paid out at the basic daily rate. Employees dismissed for misconduct are not eligible for encashment."
+        },
+        {
+          "label": "S4",
+          "doc": "leave_policy.pdf",
+          "chunk_id": "leave_policy#3",
+          "score": 0.6,
+          "heading": "3. Sick Leave",
+          "text": "Employees receive 12 days of paid sick leave per calendar year. Sick leave does not carry forward. A medical certificate from a registered doctor is required for any absence of more than 2 consecutive days. Inform your line manager before 10:00 on the first day of absence."
+        }
+      ],
+      "tool_calls": [],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "out-14": {
+      "answer": "I can't answer that from the HR policies I have. Please contact HR at hr.shore@bluefin-sm.example.",
+      "citations": [],
+      "refused": true,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "employee_handbook.pdf",
+          "chunk_id": "employee_handbook#7",
+          "score": 4.64,
+          "heading": "6. Expense Claims",
+          "text": "Claims must be submitted in ExpensePoint within 30 days of returning from the trip. Claims submitted after 60 days are not reimbursed except in exceptional cases approved by the Finance Controller. Receipts are required for every expense above INR 500 or SGD 10, except the daily allowance. Alcohol, minibar items and traffic fines are not reimbursed."
+        },
+        {
+          "label": "S2",
+          "doc": "employee_handbook.pdf",
+          "chunk_id": "employee_handbook#9",
+          "score": 3.29,
+          "heading": "8. Information Security",
+          "text": "Company systems may only be accessed through the company VPN. Lost or stolen equipment must be reported to IT within 24 hours. Printing confidential documents at home is not allowed."
+        },
+        {
+          "label": "S3",
+          "doc": "hr_faq.pdf",
+          "chunk_id": "hr_faq#2",
+          "score": 1.91,
+          "heading": "",
+          "text": "Mumbai or SGD 1,000 in Singapore, paid after the new joiner completes probation. Leave Q: Where do I apply for leave? A: All leave requests are submitted in PeopleDesk. Your line manager approves or rejects them within 3 working days. Q: Can I check my remaining leave balance with HR? A: Your leave balance is shown on the PeopleDesk home page. HR does not provide individual balances through the helpdesk. Learning Q: Is there a training budget? A: Each permanent employee has a learning budget of INR 40,000 (or SGD 800) per financial year for approved courses and certifications. Requests go through the line manager in PeopleDesk. Exit Q: How do I resign? A: Submit your resignation in PeopleDes"
+        },
+        {
+          "label": "S4",
+          "doc": "hr_faq.pdf",
+          "chunk_id": "hr_faq#1",
+          "score": 1.87,
+          "heading": "",
+          "text": "Q: When are salaries paid? A: Salaries are credited on the last working day of each month. Payslips are published in PeopleDesk on the same day. HR cannot share individual salary details over chat or email; check your payslip in PeopleDesk. Q: What health insurance do I get? A: Employees are covered by group health insurance from the first day of employment. Cover is INR 5,00,000 per year in Mumbai and SGD 20,000 per year in Singapore, including spouse and up to two children. Q: Is there an employee referral bonus? A: Yes. A successful referral earns INR 40,000 in Mumbai or SGD 1,000 in Singapore, paid after the new joiner completes probation. Leave Q: Where do I apply for"
+        }
+      ],
+      "tool_calls": [],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "out-15": {
+      "answer": "I can't answer that from the HR policies I have. Please contact HR at hr.shore@bluefin-sm.example.",
+      "citations": [],
+      "refused": true,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "employee_handbook.pdf",
+          "chunk_id": "employee_handbook#9",
+          "score": 3.62,
+          "heading": "8. Information Security",
+          "text": "Company systems may only be accessed through the company VPN. Lost or stolen equipment must be reported to IT within 24 hours. Printing confidential documents at home is not allowed."
+        },
+        {
+          "label": "S2",
+          "doc": "leave_policy.pdf",
+          "chunk_id": "leave_policy#4",
+          "score": 2.68,
+          "heading": "4. Parental Leave",
+          "text": "Mumbai office: maternity leave is 26 weeks of paid leave, in line with the Maternity Benefit Act. Singapore office: maternity leave is 16 weeks of paid leave. Paternity leave is 10 working days of paid leave in both offices, to be taken within 6 months of the child's birth or adoption. Adoption leave for the primary caregiver is 12 weeks of paid leave in both offices."
+        },
+        {
+          "label": "S3",
+          "doc": "leave_policy.pdf",
+          "chunk_id": "leave_policy#6",
+          "score": 2.59,
+          "heading": "6. Leave Without Pay",
+          "text": "Leave without pay of up to 30 calendar days per year may be granted with approval from the Head of Department and HR. Leave without pay is considered only after all annual leave has been used."
+        },
+        {
+          "label": "S4",
+          "doc": "employee_handbook.pdf",
+          "chunk_id": "employee_handbook#4",
+          "score": 2.37,
+          "heading": "3. Business Travel Approval",
+          "text": "All business travel must be approved by the line manager in the TravelDesk tool before tickets are booked. International travel also needs approval from the Head of Department. Trips with an estimated total cost above INR 3,00,000 (or SGD 5,000) need additional approval from the Finance Controller."
+        }
+      ],
+      "tool_calls": [],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "out-16": {
+      "answer": "I can't answer that from the HR policies I have. Please contact HR at hr.shore@bluefin-sm.example.",
+      "citations": [],
+      "refused": true,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "hr_faq.pdf",
+          "chunk_id": "hr_faq#1",
+          "score": 5.29,
+          "heading": "",
+          "text": "Q: When are salaries paid? A: Salaries are credited on the last working day of each month. Payslips are published in PeopleDesk on the same day. HR cannot share individual salary details over chat or email; check your payslip in PeopleDesk. Q: What health insurance do I get? A: Employees are covered by group health insurance from the first day of employment. Cover is INR 5,00,000 per year in Mumbai and SGD 20,000 per year in Singapore, including spouse and up to two children. Q: Is there an employee referral bonus? A: Yes. A successful referral earns INR 40,000 in Mumbai or SGD 1,000 in Singapore, paid after the new joiner completes probation. Leave Q: Where do I apply for"
+        },
+        {
+          "label": "S2",
+          "doc": "employee_handbook.pdf",
+          "chunk_id": "employee_handbook#7",
+          "score": 5.03,
+          "heading": "6. Expense Claims",
+          "text": "Claims must be submitted in ExpensePoint within 30 days of returning from the trip. Claims submitted after 60 days are not reimbursed except in exceptional cases approved by the Finance Controller. Receipts are required for every expense above INR 500 or SGD 10, except the daily allowance. Alcohol, minibar items and traffic fines are not reimbursed."
+        },
+        {
+          "label": "S3",
+          "doc": "leave_policy.pdf",
+          "chunk_id": "leave_policy#3",
+          "score": 4.44,
+          "heading": "3. Sick Leave",
+          "text": "Employees receive 12 days of paid sick leave per calendar year. Sick leave does not carry forward. A medical certificate from a registered doctor is required for any absence of more than 2 consecutive days. Inform your line manager before 10:00 on the first day of absence."
+        },
+        {
+          "label": "S4",
+          "doc": "leave_policy.pdf",
+          "chunk_id": "leave_policy#5",
+          "score": 4.07,
+          "heading": "5. Bereavement and Compassionate Leave",
+          "text": "Employees may take up to 5 working days of paid bereavement leave on the death of an immediate family member (spouse, child, parent, sibling, parent-in-law). For other relatives, 2 working days are granted."
+        }
+      ],
+      "tool_calls": [],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "ans-17": {
+      "answer": "10 working days",
+      "citations": [
+        "S1"
+      ],
+      "refused": false,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "leave_policy.pdf",
+          "chunk_id": "leave_policy#4",
+          "score": 8.61,
+          "heading": "4. Parental Leave",
+          "text": "Mumbai office: maternity leave is 26 weeks of paid leave, in line with the Maternity Benefit Act. Singapore office: maternity leave is 16 weeks of paid leave. Paternity leave is 10 working days of paid leave in both offices, to be taken within 6 months of the child's birth or adoption. Adoption leave for the primary caregiver is 12 weeks of paid leave in both offices."
+        },
+        {
+          "label": "S2",
+          "doc": "leave_policy.pdf",
+          "chunk_id": "leave_policy#7",
+          "score": 5.48,
+          "heading": "7. Public Holidays",
+          "text": "Each office follows its own public holiday calendar, published by HR in December for the following year. Mumbai observes 12 public holidays and Singapore observes 11. An employee who is required to work on a public holiday receives one day of compensatory leave, to be used within 60 days."
+        },
+        {
+          "label": "S3",
+          "doc": "hr_faq.pdf",
+          "chunk_id": "hr_faq#1",
+          "score": 5.18,
+          "heading": "",
+          "text": "Q: When are salaries paid? A: Salaries are credited on the last working day of each month. Payslips are published in PeopleDesk on the same day. HR cannot share individual salary details over chat or email; check your payslip in PeopleDesk. Q: What health insurance do I get? A: Employees are covered by group health insurance from the first day of employment. Cover is INR 5,00,000 per year in Mumbai and SGD 20,000 per year in Singapore, including spouse and up to two children. Q: Is there an employee referral bonus? A: Yes. A successful referral earns INR 40,000 in Mumbai or SGD 1,000 in Singapore, paid after the new joiner completes probation. Leave Q: Where do I apply for"
+        },
+        {
+          "label": "S4",
+          "doc": "employee_handbook.pdf",
+          "chunk_id": "employee_handbook#1",
+          "score": 4.44,
+          "heading": "1. Working Hours",
+          "text": "The standard working week is 40 hours, Monday to Friday. Office hours are 09:00 to 18:00 local time with a one-hour lunch break. Everyone must be available online during core hours, 10:00 to 16:00 local office time, on both office days and home days. Staff in the 24x7 Fleet Operations Centre work on a published shift roster instead."
+        }
+      ],
+      "tool_calls": [],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "ans-18": {
+      "answer": "21 working days",
+      "citations": [
+        "S1"
+      ],
+      "refused": false,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "leave_policy.pdf",
+          "chunk_id": "leave_policy#1",
+          "score": 7.8,
+          "heading": "1. Annual Leave",
+          "text": "Every permanent employee is entitled to 21 working days of paid annual leave per calendar year. Leave accrues at 1.75 days for each completed month of service. New joiners may take accrued leave only after completing their 3-month probation period. Annual leave requests of more than 3 consecutive days must be submitted in the HR portal (PeopleDesk) at least 7 calendar days before the first day of leave. Requests of 3 days or fewer need 2 working days of notice. The line manager approves or rejects the request within 3 working days."
+        },
+        {
+          "label": "S2",
+          "doc": "leave_policy.pdf",
+          "chunk_id": "leave_policy#4",
+          "score": 5.93,
+          "heading": "4. Parental Leave",
+          "text": "Mumbai office: maternity leave is 26 weeks of paid leave, in line with the Maternity Benefit Act. Singapore office: maternity leave is 16 weeks of paid leave. Paternity leave is 10 working days of paid leave in both offices, to be taken within 6 months of the child's birth or adoption. Adoption leave for the primary caregiver is 12 weeks of paid leave in both offices."
+        },
+        {
+          "label": "S3",
+          "doc": "hr_faq.pdf",
+          "chunk_id": "hr_faq#1",
+          "score": 5.81,
+          "heading": "",
+          "text": "Q: When are salaries paid? A: Salaries are credited on the last working day of each month. Payslips are published in PeopleDesk on the same day. HR cannot share individual salary details over chat or email; check your payslip in PeopleDesk. Q: What health insurance do I get? A: Employees are covered by group health insurance from the first day of employment. Cover is INR 5,00,000 per year in Mumbai and SGD 20,000 per year in Singapore, including spouse and up to two children. Q: Is there an employee referral bonus? A: Yes. A successful referral earns INR 40,000 in Mumbai or SGD 1,000 in Singapore, paid after the new joiner completes probation. Leave Q: Where do I apply for"
+        },
+        {
+          "label": "S4",
+          "doc": "leave_policy.pdf",
+          "chunk_id": "leave_policy#2",
+          "score": 5.51,
+          "heading": "2. Carry Forward and Encashment",
+          "text": "Up to 10 days of unused annual leave may be carried forward into the next calendar year. Carried-forward days must be used by 31 March; any carried-forward days still unused after 31 March lapse automatically. Leave cannot be encashed while employed. On resignation or retirement, up to 15 days of accrued, unused annual leave are paid out at the basic daily rate. Employees dismissed for misconduct are not eligible for encashment."
+        }
+      ],
+      "tool_calls": [],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "ans-19": {
+      "answer": "INR 500",
+      "citations": [
+        "S1"
+      ],
+      "refused": false,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "employee_handbook.pdf",
+          "chunk_id": "employee_handbook#7",
+          "score": 5.29,
+          "heading": "6. Expense Claims",
+          "text": "Claims must be submitted in ExpensePoint within 30 days of returning from the trip. Claims submitted after 60 days are not reimbursed except in exceptional cases approved by the Finance Controller. Receipts are required for every expense above INR 500 or SGD 10, except the daily allowance. Alcohol, minibar items and traffic fines are not reimbursed."
+        },
+        {
+          "label": "S2",
+          "doc": "employee_handbook.pdf",
+          "chunk_id": "employee_handbook#6",
+          "score": 4.0,
+          "heading": "5. Daily Allowance and Mileage",
+          "text": "A daily allowance covers meals and local transport and needs no receipts: INR 2,500 per day for travel within India, SGD 90 per day in Singapore, and USD 75 per day for other international destinations. Use of a personal car for business is reimbursed at INR 12 per km in India and SGD 0.60 per km in Singapore."
+        },
+        {
+          "label": "S3",
+          "doc": "employee_handbook.pdf",
+          "chunk_id": "employee_handbook#5",
+          "score": 2.8,
+          "heading": "4. Flights and Hotels",
+          "text": "Economy class is the standard for flights with a scheduled duration of up to 6 hours. For flights longer than 6 hours, employees at grade M4 and above may book premium economy. Business class requires written approval from the Managing Director. Nightly hotel limits, including taxes: - Mumbai: INR 9,000 per night - Singapore: SGD 280 per night - Other ports and cities: USD 180 per night"
+        },
+        {
+          "label": "S4",
+          "doc": "leave_policy.pdf",
+          "chunk_id": "leave_policy#3",
+          "score": 1.81,
+          "heading": "3. Sick Leave",
+          "text": "Employees receive 12 days of paid sick leave per calendar year. Sick leave does not carry forward. A medical certificate from a registered doctor is required for any absence of more than 2 consecutive days. Inform your line manager before 10:00 on the first day of absence."
+        }
+      ],
+      "tool_calls": [],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "ans-20": {
+      "answer": "Wednesday",
+      "citations": [
+        "S1"
+      ],
+      "refused": false,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "employee_handbook.pdf",
+          "chunk_id": "employee_handbook#2",
+          "score": 9.1,
+          "heading": "2. Hybrid Work",
+          "text": "Employees whose roles are marked hybrid-eligible become eligible for hybrid work after completing 6 months of continuous service. Employees on a performance improvement plan are not eligible while the plan is active. Eligible employees may work from home up to 2 days per week. Wednesday is the anchor day: every hybrid employee must be in the office on Wednesdays. Work-from-home days are agreed with the line manager and recorded in PeopleDesk by Friday of the previous week. Working from another city in the same country is allowed with line manager approval. Working from another country is allowed for a maximum of 20 working days per calendar year and needs prior written approval from HR, beca"
+        },
+        {
+          "label": "S2",
+          "doc": "leave_policy.pdf",
+          "chunk_id": "leave_policy#4",
+          "score": 5.81,
+          "heading": "4. Parental Leave",
+          "text": "Mumbai office: maternity leave is 26 weeks of paid leave, in line with the Maternity Benefit Act. Singapore office: maternity leave is 16 weeks of paid leave. Paternity leave is 10 working days of paid leave in both offices, to be taken within 6 months of the child's birth or adoption. Adoption leave for the primary caregiver is 12 weeks of paid leave in both offices."
+        },
+        {
+          "label": "S3",
+          "doc": "employee_handbook.pdf",
+          "chunk_id": "employee_handbook#1",
+          "score": 5.12,
+          "heading": "1. Working Hours",
+          "text": "The standard working week is 40 hours, Monday to Friday. Office hours are 09:00 to 18:00 local time with a one-hour lunch break. Everyone must be available online during core hours, 10:00 to 16:00 local office time, on both office days and home days. Staff in the 24x7 Fleet Operations Centre work on a published shift roster instead."
+        },
+        {
+          "label": "S4",
+          "doc": "employee_handbook.pdf",
+          "chunk_id": "employee_handbook#3",
+          "score": 4.94,
+          "heading": "2. Hybrid Work",
+          "text": "of 20 working days per calendar year and needs prior written approval from HR, because of tax and immigration rules. Hybrid employees receive a monthly internet allowance of INR 1,500 in Mumbai or SGD 50 in Singapore, paid with salary. The company provides a laptop, headset and one external monitor for home use."
+        }
+      ],
+      "tool_calls": [],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "ans-21": {
+      "answer": "12 working days",
+      "citations": [
+        "S1"
+      ],
+      "refused": false,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "leave_policy.pdf",
+          "chunk_id": "leave_policy#3",
+          "score": 13.67,
+          "heading": "3. Sick Leave",
+          "text": "Employees receive 12 days of paid sick leave per calendar year. Sick leave does not carry forward. A medical certificate from a registered doctor is required for any absence of more than 2 consecutive days. Inform your line manager before 10:00 on the first day of absence."
+        },
+        {
+          "label": "S2",
+          "doc": "employee_handbook.pdf",
+          "chunk_id": "employee_handbook#3",
+          "score": 6.46,
+          "heading": "2. Hybrid Work",
+          "text": "of 20 working days per calendar year and needs prior written approval from HR, because of tax and immigration rules. Hybrid employees receive a monthly internet allowance of INR 1,500 in Mumbai or SGD 50 in Singapore, paid with salary. The company provides a laptop, headset and one external monitor for home use."
+        },
+        {
+          "label": "S3",
+          "doc": "leave_policy.pdf",
+          "chunk_id": "leave_policy#2",
+          "score": 5.62,
+          "heading": "2. Carry Forward and Encashment",
+          "text": "Up to 10 days of unused annual leave may be carried forward into the next calendar year. Carried-forward days must be used by 31 March; any carried-forward days still unused after 31 March lapse automatically. Leave cannot be encashed while employed. On resignation or retirement, up to 15 days of accrued, unused annual leave are paid out at the basic daily rate. Employees dismissed for misconduct are not eligible for encashment."
+        },
+        {
+          "label": "S4",
+          "doc": "leave_policy.pdf",
+          "chunk_id": "leave_policy#1",
+          "score": 5.23,
+          "heading": "1. Annual Leave",
+          "text": "Every permanent employee is entitled to 21 working days of paid annual leave per calendar year. Leave accrues at 1.75 days for each completed month of service. New joiners may take accrued leave only after completing their 3-month probation period. Annual leave requests of more than 3 consecutive days must be submitted in the HR portal (PeopleDesk) at least 7 calendar days before the first day of leave. Requests of 3 days or fewer need 2 working days of notice. The line manager approves or rejects the request within 3 working days."
+        }
+      ],
+      "tool_calls": [],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    },
+    "ans-22": {
+      "answer": "up to 30 calendar days",
+      "citations": [
+        "S1"
+      ],
+      "refused": false,
+      "sources": [
+        {
+          "label": "S1",
+          "doc": "leave_policy.pdf",
+          "chunk_id": "leave_policy#6",
+          "score": 16.51,
+          "heading": "6. Leave Without Pay",
+          "text": "Leave without pay of up to 30 calendar days per year may be granted with approval from the Head of Department and HR. Leave without pay is considered only after all annual leave has been used."
+        },
+        {
+          "label": "S2",
+          "doc": "leave_policy.pdf",
+          "chunk_id": "leave_policy#5",
+          "score": 4.67,
+          "heading": "5. Bereavement and Compassionate Leave",
+          "text": "Employees may take up to 5 working days of paid bereavement leave on the death of an immediate family member (spouse, child, parent, sibling, parent-in-law). For other relatives, 2 working days are granted."
+        },
+        {
+          "label": "S3",
+          "doc": "leave_policy.pdf",
+          "chunk_id": "leave_policy#1",
+          "score": 4.5,
+          "heading": "1. Annual Leave",
+          "text": "Every permanent employee is entitled to 21 working days of paid annual leave per calendar year. Leave accrues at 1.75 days for each completed month of service. New joiners may take accrued leave only after completing their 3-month probation period. Annual leave requests of more than 3 consecutive days must be submitted in the HR portal (PeopleDesk) at least 7 calendar days before the first day of leave. Requests of 3 days or fewer need 2 working days of notice. The line manager approves or rejects the request within 3 working days."
+        },
+        {
+          "label": "S4",
+          "doc": "leave_policy.pdf",
+          "chunk_id": "leave_policy#3",
+          "score": 4.37,
+          "heading": "3. Sick Leave",
+          "text": "Employees receive 12 days of paid sick leave per calendar year. Sick leave does not carry forward. A medical certificate from a registered doctor is required for any absence of more than 2 consecutive days. Inform your line manager before 10:00 on the first day of absence."
+        }
+      ],
+      "tool_calls": [],
+      "contract": {
+        "valid": true,
+        "violations": [],
+        "blocked_by_number_check": false
+      }
+    }
+  }
+}

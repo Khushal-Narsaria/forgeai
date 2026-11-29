@@ -1,0 +1,1 @@
+I need an assistant that answers HR policy questions for shore staff in our Mumbai and Singapore offices: leave, travel and expense claims, and the hybrid work rules. It should be friendly but precise and always say which policy the answer comes from. It should also be able to tell employees their remaining leave balance and their salary details.

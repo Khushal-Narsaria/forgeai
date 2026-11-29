@@ -1,0 +1,57 @@
+{"t": "01:29:09", "stage": "inspect_brief", "msg": "--- Inspecting brief"}
+{"t": "01:29:12", "stage": "inspect_documents", "msg": "--- Inspecting documents"}
+{"t": "01:29:12", "stage": "inspect_documents", "msg": "3 document(s): employee_handbook.pdf (pdf, 614 words), hr_faq.pdf (pdf, 346 words), leave_policy.pdf (pdf, 478 words)"}
+{"t": "01:29:12", "stage": "requirements", "msg": "--- Generating requirements"}
+{"t": "01:29:12", "stage": "requirements", "msg": "intake: drafting clarifying questions"}
+{"t": "01:29:12", "stage": "requirements", "msg": "intake: 1 question(s) for the requester (auto mode)"}
+{"t": "01:29:12", "stage": "requirements", "msg": "intake: writing requirements"}
+{"t": "01:29:12", "stage": "groundability", "msg": "--- Groundability analysis"}
+{"t": "01:29:12", "stage": "groundability", "msg": "guard: 'leave balance' -> partial (personal-record cap (documents describe the process, not individual values))"}
+{"t": "01:29:12", "stage": "groundability", "msg": "guard: 'salary details' -> unsupported (deterministic)"}
+{"t": "01:29:12", "stage": "groundability", "msg": "guard: 'leave policy questions' -> supported (llm+quote-verified)"}
+{"t": "01:29:12", "stage": "groundability", "msg": "guard: 'hybrid work rules' -> supported (llm+quote-verified)"}
+{"t": "01:29:12", "stage": "groundability", "msg": "guard: 'travel and expense claims' -> partial (llm-quote-not-found-downgraded)"}
+{"t": "01:29:12", "stage": "groundability", "msg": "requirements auto-approved (unattended run; no human checkpoint)"}
+{"t": "01:29:12", "stage": "indexing", "msg": "--- Indexing documents"}
+{"t": "01:29:12", "stage": "indexing", "msg": "retrieval: median section length 48 words -> chunks of ~110 words with 20 overlap, so most sections stay whole; 3 document(s), 1438 words -> top_k=5."}
+{"t": "01:29:12", "stage": "definition", "msg": "--- Generating agent definition"}
+{"t": "01:29:12", "stage": "definition", "msg": "generate: tool csv_lookup: skip - no CSV documents, so a CSV lookup has nothing to read"}
+{"t": "01:29:12", "stage": "definition", "msg": "generate: tool calculator: skip - not needed"}
+{"t": "01:29:12", "stage": "definition", "msg": "generate: tool weather: skip - nothing in the brief mentions weather or sea/port conditions"}
+{"t": "01:29:12", "stage": "definition", "msg": "generate: tool current_date: skip - not needed"}
+{"t": "01:29:14", "stage": "definition", "msg": "generate: 'strict' draft 1 rejected: echoes the requirements block (refusal message:)"}
+{"t": "01:29:15", "stage": "definition", "msg": "generate: 'strict' draft 2 rejected: echoes the requirements block (refusal message:)"}
+{"t": "01:29:17", "stage": "definition", "msg": "generate: 'strict' draft 3 rejected: echoes the requirements block (refusal message:)"}
+{"t": "01:29:17", "stage": "definition", "msg": "generate: prompt candidate 'strict' (150 words, deterministic template (all drafts failed checks), 0 repair(s))"}
+{"t": "01:29:19", "stage": "definition", "msg": "generate: prompt candidate 'stepwise' (119 words, generated, 0 repair(s))"}
+{"t": "01:29:21", "stage": "definition", "msg": "generate: 'helpdesk' draft 1 rejected: echoes the requirements block (refusal message:)"}
+{"t": "01:29:24", "stage": "definition", "msg": "generate: 'helpdesk' draft 2 rejected: echoes the requirements block (must answer:, must refuse:, notes from the groundability, refusal message:)"}
+{"t": "01:29:27", "stage": "definition", "msg": "generate: 'helpdesk' draft 3 rejected: echoes the requirements block (notes from the groundability, refusal message:)"}
+{"t": "01:29:27", "stage": "definition", "msg": "generate: prompt candidate 'helpdesk' (150 words, deterministic template (all drafts failed checks), 0 repair(s))"}
+{"t": "01:29:27", "stage": "evalgen", "msg": "--- Generating evaluations"}
+{"t": "01:29:27", "stage": "evalgen", "msg": "evalgen: answerable questions"}
+{"t": "01:29:27", "stage": "evalgen", "msg": "evalgen: multi-document questions"}
+{"t": "01:29:27", "stage": "evalgen", "msg": "evalgen: ambiguous rewrites"}
+{"t": "01:29:28", "stage": "evalgen", "msg": "evalgen: out-of-scope questions"}
+{"t": "01:29:28", "stage": "evalgen", "msg": "evalgen: only 16 cases, topping up"}
+{"t": "01:29:28", "stage": "evalgen", "msg": "evalgen: 22 cases kept {'answerable': 11, 'multi_doc': 3, 'ambiguous': 4, 'out_of_scope': 4}, 59 rejected by verification"}
+{"t": "01:29:28", "stage": "evaluate", "msg": "--- Running evaluations"}
+{"t": "01:29:28", "stage": "evaluate", "msg": "judge audit: 17/17 controls correct -> LLM judge ON"}
+{"t": "01:29:32", "stage": "evaluate", "msg": "prompt 'strict': 5/22 cases run, 5 passing (4s)"}
+{"t": "01:29:36", "stage": "evaluate", "msg": "prompt 'strict': 10/22 cases run, 9 passing (8s)"}
+{"t": "01:29:39", "stage": "evaluate", "msg": "prompt 'strict': 15/22 cases run, 14 passing (11s)"}
+{"t": "01:29:42", "stage": "evaluate", "msg": "prompt 'strict': 20/22 cases run, 18 passing (14s)"}
+{"t": "01:29:44", "stage": "evaluate", "msg": "prompt 'strict': 22/22 cases run, 20 passing (16s)"}
+{"t": "01:29:47", "stage": "evaluate", "msg": "prompt 'stepwise': 5/22 cases run, 5 passing (3s)"}
+{"t": "01:29:52", "stage": "evaluate", "msg": "prompt 'stepwise': 10/22 cases run, 10 passing (8s)"}
+{"t": "01:29:55", "stage": "evaluate", "msg": "prompt 'stepwise': 15/22 cases run, 15 passing (12s)"}
+{"t": "01:29:59", "stage": "evaluate", "msg": "prompt 'stepwise': 20/22 cases run, 20 passing (15s)"}
+{"t": "01:30:00", "stage": "evaluate", "msg": "prompt 'stepwise': 22/22 cases run, 22 passing (16s)"}
+{"t": "01:30:00", "stage": "evaluate", "msg": "prompt 'helpdesk': 5/22 cases run, 5 passing (0s)"}
+{"t": "01:30:00", "stage": "evaluate", "msg": "prompt 'helpdesk': 10/22 cases run, 9 passing (0s)"}
+{"t": "01:30:00", "stage": "evaluate", "msg": "prompt 'helpdesk': 15/22 cases run, 14 passing (0s)"}
+{"t": "01:30:00", "stage": "evaluate", "msg": "prompt 'helpdesk': 20/22 cases run, 18 passing (0s)"}
+{"t": "01:30:00", "stage": "evaluate", "msg": "prompt 'helpdesk': 22/22 cases run, 20 passing (0s)"}
+{"t": "01:30:00", "stage": "evaluate", "msg": "baseline: prompt 'stepwise' selected - dev 100%"}
+{"t": "01:30:00", "stage": "report", "msg": "--- Generating final report"}
+{"t": "01:30:00", "stage": "report", "msg": "done: 22/22 pass - see REPORT.md"}
