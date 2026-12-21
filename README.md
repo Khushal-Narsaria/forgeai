@@ -1,6 +1,10 @@
-# ForgeAI: the agent that builds agents
+# ForgeAI · Building and evaluating document agents
 
-OceanAI Jr. GenAI Engineer assignment, by **Khushal**.
+[Quick start](#quick-start) · [Screenshots](#screenshots) · [Portfolio](https://khushal-narsaria.github.io/)
+
+Compare the HR agent’s first evaluation with its regression report. Four answers changed after the source documents changed. The report traces those differences to outdated test expectations.
+
+Built by Khushal Narsaria for the OceanAI Junior GenAI Engineer assignment.
 
 ForgeAI takes a one-paragraph brief and a folder of documents, and produces a working, tested agent without anyone touching it. The agent comes with a system prompt, retrieval settings, the tools it needs and nothing else, an output contract, and an eval set generated from the documents. The factory then grades that agent, fixes what fails in at most three targeted steps, and writes a report that says what still breaks.
 
